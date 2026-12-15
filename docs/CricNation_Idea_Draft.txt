@@ -1,0 +1,32 @@
+CricNation
+----------
+
+The idea:
+Create a platform that would allow cricket enthusiasts to do the following:
+
+1. Create their teams' playing XI
+2. Set their most commonly used preferences like leather or tennis ball cricket, morning or afternoon, weekdays or weekends, etc
+3. Look for grounds, reserve it and make payment
+4. Look for balls, accessories, amenities, and book in advance
+5. Allow teams to 
+	a. Score their match offline (consider BLE or WiFi direct / BLE seems to be the one closer to what I am looking for)
+	b. Display DLS Score
+	c. Check the over-rate and warn about the penalties
+	d. Show ICC rules for any dispute resolution. (Check for copyrights to avoid violations)
+6. See stats (Team and Individual stats are made public)
+7. Telecast the match live from the ground using multiple mobiles as transmitters)
+
+This is the core idea of the app. Along with it, the following points are considered in the next phases:
+
+1. A social media profile for all the cricketers in the app
+2. A place to scroll through the best shots of the day or any video snippets of the people they follow
+3. A place to discover and watch matches in any local tournaments
+4. 1 day or 2 day workshops for teams or individuals to learn some basics of cricket (Limited to premium)
+5. Preliminary checks in case of a concussion injury, high heart rate or any other emergencies
+6. Allow teams to check the stats of the ground like average score, bat vs ball to choose first, etc (Limited to premium)
+7. Buy cricket bats or equipment on EMI (needs partnership with some makers)
+8. Conduct tournaments in association with grounds
+9. Identify zones where there is overbooking and look to lease grounds and make it available booking
+10. With the data, we will be able to locate grounds with low bookings. Partner with such grounds, make note of the feedback of teams and draw contracts with the teams
+11. Look for centralizing coaching and training along with ground bookings in future 
+
