@@ -2,6 +2,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/auth/screens/login_screen.dart';
+import '../../features/auth/screens/otp_screen.dart';
+import '../../features/grounds/screens/ground_detail_screen.dart';
+import '../../features/grounds/screens/ground_list_screen.dart';
+import '../../features/home/screens/home_screen.dart';
 import '../../features/shell/owner_shell.dart';
 import '../../features/shell/player_shell.dart';
 import '../../providers/session_provider.dart';
@@ -72,11 +77,11 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.login,
-        builder: (_, _) => const PlaceholderScreen('Login'),
+        builder: (_, _) => const LoginScreen(),
         routes: [
           GoRoute(
             path: 'otp',
-            builder: (_, _) => const PlaceholderScreen('OTP'),
+            builder: (_, _) => const OtpScreen(),
           ),
         ],
       ),
@@ -86,18 +91,18 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.home,
-              builder: (_, _) => const PlaceholderScreen('Home'),
+              builder: (_, _) => const HomeScreen(),
             ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.grounds,
-              builder: (_, _) => const PlaceholderScreen('Grounds'),
+              builder: (_, _) => const GroundListScreen(),
               routes: [
                 GoRoute(
                   path: ':groundId',
                   builder: (_, s) =>
-                      PlaceholderScreen('Ground', details: s.pathParameters['groundId']),
+                      GroundDetailScreen(groundId: s.pathParameters['groundId']!),
                   routes: [
                     GoRoute(
                       path: 'book',
