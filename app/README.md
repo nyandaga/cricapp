@@ -1,17 +1,106 @@
-# cricnation
+# CricNation app (clickable prototype)
 
-A new Flutter project.
+Flutter prototype of the CricNation MVP: players and captains find and book
+cricket grounds in Hyderabad, and ground owners manage sessions and bookings.
+Everything runs on **dummy data in memory** (no backend, no network, no API
+keys). It is also the starting skeleton of the real app.
 
-## Getting Started
+- Spec: `docs/prototype/prototype-brief.md`
+- Deviations from the brief: `docs/prototype/DEVIATIONS.md`
+- Build log: `docs/prototype/PROGRESS.md`
 
-This project is a starting point for a Flutter application.
+## Run it
 
-A few resources to get you started if this is your first Flutter project:
+Requirements: Flutter (stable, built with 3.50.1) and an Android device or
+emulator.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+cd app
+flutter pub get
+flutter run                 # pick your Android device/emulator
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Other commands:
+
+```bash
+flutter analyze             # no issues expected
+flutter test                # unit + widget tests
+flutter build apk --debug   # build/app/outputs/flutter-apk/app-debug.apk
+```
+
+App id `com.cricnation.app`, app name `CricNation`.
+
+## Demo logins
+
+| What | How |
+|---|---|
+| Player (captain Ravi Kumar) | Any 10-digit number, e.g. `9876543210` |
+| Ground owner (Srinivas Rao, Greenfield Cricket Ground) | Phone `9000000002` |
+| OTP | Always `123456` (anything else shows "Incorrect OTP") |
+
+You can also switch between the two sides without logging out:
+**Profile → Demo tools → Switch to Owner mode**, and
+**My ground → Switch to Player mode**.
+
+## Things to try
+
+- **Book a ground**: Grounds → Greenfield → Book a session → pick a date and
+  session → add-ons → checkout → Pay. In the payment sheet, turn on
+  *Simulate failure (Prototype)* to see the error and retry state.
+- **Same booking, other side**: after booking, switch to Owner mode. The
+  booking is in the dashboard alerts and the bookings list.
+- **Block a session**: Owner → Calendar → tap a free session → Block. Switch to
+  Player mode: that session now shows "Unavailable" (and so does Full day,
+  because it overlaps).
+- **Cancel with refund preview**: Bookings → upcoming booking → Cancel.
+  More than 48 h before start refunds 100% of session + add-ons, 24–48 h 50%,
+  under 24 h nothing. The platform fee is never refunded.
+- **Playing XI**: Teams → Gachibowli Gladiators → Edit. Drag to reorder, toggle
+  captain (C) and keeper (WK). Saving needs exactly 11 starters, one captain,
+  one keeper and at most 4 substitutes.
+- **Offline booking**: Owner → Dashboard → Add offline booking (no platform
+  fee, no commission).
+
+Data lives in memory and resets when the app restarts. Dates are generated
+relative to today, so the seed data always looks current.
+
+## Architecture
+
+```
+lib/
+  main.dart, app.dart          ProviderScope, MaterialApp.router
+  core/
+    config/business_config.dart  fee, commission, refund tiers, windows (dummy, [VALIDATE])
+    router/app_router.dart       go_router, StatefulShellRoute per side, auth redirect
+    theme/ utils/ widgets/       theme, ₹ and date helpers, shared widgets
+  data/
+    models/                      plain immutable classes (money is integer paise)
+    repositories/                abstract interfaces only
+    fake/                        in-memory Fake* repositories + seed_data.dart
+  domain/                        pure Dart rules: availability, pricing, commission,
+                                 refunds, owner stats (all unit-tested)
+  providers/                     Riverpod: repositories, data, session, booking draft, actions
+  features/                      auth, home, grounds, booking, teams, profile, owner, shell
+test/                            domain + data unit tests, widget flow tests
+```
+
+Rules of the road:
+
+- Screens read **providers**; providers read **repository interfaces**.
+  `providers/repository_providers.dart` is the only place that knows about the
+  fake data layer, so moving to Supabase means adding `data/supabase/` and
+  changing that one file.
+- Writes go through `providers/actions_provider.dart`, which bumps a revision
+  counter so every provider refetches (this keeps the player and owner views of
+  a booking in sync).
+- Business numbers (₹49 platform fee, 6% commission, 14-day window, 10-minute
+  payment hold, refund tiers) are named constants in
+  `core/config/business_config.dart`.
+- State management is Riverpod `Notifier` / `FutureProvider` (no code
+  generation). Models are plain Dart classes (no freezed, no build_runner).
+
+## Not in the prototype
+
+Backend, real payments (Razorpay is simulated), real OTP, real maps (a
+placeholder panel is shown), scoring, stats, streaming, social, tournaments,
+store and the admin portal.
