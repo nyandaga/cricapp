@@ -518,6 +518,13 @@ class SeedData {
     return result;
   }
 
+  /// A creation time before [date], but never in the future.
+  static DateTime _createdBefore(FakeStore s, DateTime date, int days) {
+    final candidate = date.subtract(Duration(days: days));
+    final latest = s.now.subtract(const Duration(days: 2));
+    return candidate.isBefore(latest) ? candidate : latest;
+  }
+
   static Booking _cancel(Booking b, DateTime cancelledAt) {
     final refund = refundForPlayerCancellation(
       sessionPaise: b.sessionPricePaise,
@@ -555,7 +562,7 @@ class SeedData {
         source: BookingSource.app,
         ballType: ball,
         addons: _addons(s, groundId, addons),
-        createdAt: date.subtract(const Duration(days: 6)),
+        createdAt: _createdBefore(s, date, 6),
         paymentMode: PaymentMode.upi,
       );
     }
@@ -669,7 +676,7 @@ class SeedData {
         source: offline ? BookingSource.ownerManual : BookingSource.app,
         ballType: BallType.leather,
         addons: offline ? const [] : addons,
-        createdAt: date.subtract(Duration(days: 3 + idx % 5)),
+        createdAt: _createdBefore(s, date, 3 + idx % 5),
         paymentMode: offline
             ? (idx.isEven ? PaymentMode.cash : PaymentMode.upi)
             : PaymentMode.upi,

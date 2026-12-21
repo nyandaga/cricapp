@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/models/booking.dart';
+import '../data/models/ground.dart';
+import '../data/models/ground_addon.dart';
+import '../data/models/pricing_rule.dart';
 import '../data/models/playing_xi.dart';
 import '../data/models/preference.dart';
 import '../data/models/team.dart';
@@ -63,6 +66,52 @@ class AppActions {
           rating: rating,
           comment: comment,
         );
+    _changed();
+  }
+
+  // ---- owner --------------------------------------------------------------
+
+  Future<Booking> createManualBooking(ManualBookingRequest r) async =>
+      _done(await _ref.read(bookingRepositoryProvider).createManualBooking(r));
+
+  Future<Booking> markCompleted(String id) async =>
+      _done(await _ref.read(bookingRepositoryProvider).markCompleted(id));
+
+  Future<Booking> markNoShow(String id) async =>
+      _done(await _ref.read(bookingRepositoryProvider).markNoShow(id));
+
+  Future<void> blockSession({
+    required String groundId,
+    required DateTime date,
+    required String reason,
+    String? sessionTemplateId,
+  }) async {
+    await _ref.read(bookingRepositoryProvider).blockSession(
+          groundId: groundId,
+          date: date,
+          reason: reason,
+          sessionTemplateId: sessionTemplateId,
+        );
+    _changed();
+  }
+
+  Future<void> unblockSession(String blockId) async {
+    await _ref.read(bookingRepositoryProvider).unblockSession(blockId);
+    _changed();
+  }
+
+  Future<void> updateGround(Ground ground) async {
+    await _ref.read(groundRepositoryProvider).updateGround(ground);
+    _changed();
+  }
+
+  Future<void> updatePrice(String templateId, DayType type, int paise) async {
+    await _ref.read(groundRepositoryProvider).updatePrice(templateId, type, paise);
+    _changed();
+  }
+
+  Future<void> updateAddon(GroundAddon addon) async {
+    await _ref.read(groundRepositoryProvider).updateAddon(addon);
     _changed();
   }
 

@@ -9,3 +9,7 @@
 7. **Team management permissions:** only the captain or vice-captain sees "Edit" (Playing XI) and "Invite player" on a team. Ravi is captain of Gachibowli Gladiators (can edit) and a plain member of Kondapur Strikers (view only). The brief did not specify who may edit.
 8. **Demo tools section** on Profile is always visible (not tied to `kDebugMode`), so testers using a release APK can still switch to Owner mode. When the demo player switches to Owner mode they see the Greenfield owner dashboard (the owner ground falls back to the first ground).
 9. **Invite player** only records the name and role on the team (the phone is validated but not stored), because phone numbers must never be visible to other players.
+10. **Cancellation policy text is editable by the owner, but refunds always use the default tiers** (48 h / 24 h, constants in `business_config.dart`). Per-ground refund rules are a later phase.
+11. **Owner calendar** shows one week at a time (Mon–Sun) with previous/next week buttons, rather than the 14-day booking window.
+12. **Owner "Block dates"** (date range) blocks whole days and skips days that already have a pending or confirmed booking; the snackbar says how many were skipped.
+13. **Occupancy %** is counted over the atomic sessions (Morning, Afternoon, Evening): a Full day booking fills Morning and Afternoon, and blocked sessions are left out of capacity. Logic and tests are in `lib/domain/owner_stats.dart`.

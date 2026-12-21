@@ -14,6 +14,13 @@ import '../../features/booking/screens/session_picker_screen.dart';
 import '../../features/grounds/screens/ground_detail_screen.dart';
 import '../../features/grounds/screens/ground_list_screen.dart';
 import '../../features/home/screens/home_screen.dart';
+import '../../features/owner/screens/manual_booking_screen.dart';
+import '../../features/owner/screens/owner_booking_detail_screen.dart';
+import '../../features/owner/screens/owner_booking_list_screen.dart';
+import '../../features/owner/screens/owner_calendar_screen.dart';
+import '../../features/owner/screens/owner_dashboard_screen.dart';
+import '../../features/owner/screens/owner_ground_screen.dart';
+import '../../features/owner/screens/owner_payouts_screen.dart';
 import '../../features/profile/screens/help_screen.dart';
 import '../../features/profile/screens/preferences_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
@@ -24,7 +31,6 @@ import '../../features/teams/screens/team_list_screen.dart';
 import '../../features/shell/owner_shell.dart';
 import '../../features/shell/player_shell.dart';
 import '../../providers/session_provider.dart';
-import '../widgets/placeholder_screen.dart';
 
 /// Route paths in one place. Use the helpers for parameterised routes.
 class AppRoutes {
@@ -57,6 +63,13 @@ class AppRoutes {
   static String ownerPayout(String id) => '/owner/payouts/$id';
   static const ownerGround = '/owner/ground';
   static const ownerHelp = '/owner/ground/help';
+}
+
+DateTime? _parseDate(String? text) {
+  if (text == null) return null;
+  final parts = text.split('-').map(int.tryParse).toList();
+  if (parts.length != 3 || parts.contains(null)) return null;
+  return DateTime(parts[0]!, parts[1]!, parts[2]!);
 }
 
 class _SessionRefresh extends ChangeNotifier {
@@ -213,27 +226,31 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.owner,
-              builder: (_, _) => const PlaceholderScreen('Owner dashboard'),
+              builder: (_, _) => const OwnerDashboardScreen(),
             ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.ownerCalendar,
-              builder: (_, _) => const PlaceholderScreen('Owner calendar'),
+              builder: (_, _) => const OwnerCalendarScreen(),
             ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.ownerBookings,
-              builder: (_, _) => const PlaceholderScreen('Owner bookings'),
+              builder: (_, _) => const OwnerBookingListScreen(),
               routes: [
                 GoRoute(
                   path: 'new',
-                  builder: (_, _) => const PlaceholderScreen('Add offline booking'),
+                  builder: (_, s) => ManualBookingScreen(
+                    initialDate: _parseDate(s.uri.queryParameters['date']),
+                    initialSessionId: s.uri.queryParameters['session'],
+                  ),
                 ),
                 GoRoute(
                   path: ':bookingId',
-                  builder: (_, _) => const PlaceholderScreen('Owner booking'),
+                  builder: (_, s) => OwnerBookingDetailScreen(
+                      bookingId: s.pathParameters['bookingId']!),
                 ),
               ],
             ),
@@ -241,11 +258,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.ownerPayouts,
-              builder: (_, _) => const PlaceholderScreen('Payouts'),
+              builder: (_, _) => const OwnerPayoutsScreen(),
               routes: [
                 GoRoute(
                   path: ':payoutId',
-                  builder: (_, _) => const PlaceholderScreen('Payout'),
+                  builder: (_, s) =>
+                      PayoutDetailScreen(payoutId: s.pathParameters['payoutId']!),
                 ),
               ],
             ),
@@ -253,7 +271,7 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.ownerGround,
-              builder: (_, _) => const PlaceholderScreen('Owner ground'),
+              builder: (_, _) => const OwnerGroundScreen(),
               routes: [
                 GoRoute(
                   path: 'help',

@@ -32,6 +32,19 @@ Future<void> login(WidgetTester tester, {String phone = '9876543210'}) async {
 
 Future<void> tapKey(WidgetTester tester, String key) async {
   final finder = find.byKey(Key(key));
+  if (finder.evaluate().isEmpty) {
+    // Lazily built list items below the fold: scroll the page until built.
+    await tester.scrollUntilVisible(
+      finder,
+      300,
+      scrollable: find
+          .byWidgetPredicate(
+              (w) => w is Scrollable && w.axisDirection == AxisDirection.down)
+          .hitTestable()
+          .first,
+      maxScrolls: 80,
+    );
+  }
   await tester.ensureVisible(finder);
   await tester.pumpAndSettle();
   await tester.tap(finder);
