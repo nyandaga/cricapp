@@ -14,6 +14,13 @@ import '../../features/booking/screens/session_picker_screen.dart';
 import '../../features/grounds/screens/ground_detail_screen.dart';
 import '../../features/grounds/screens/ground_list_screen.dart';
 import '../../features/home/screens/home_screen.dart';
+import '../../features/profile/screens/help_screen.dart';
+import '../../features/profile/screens/preferences_screen.dart';
+import '../../features/profile/screens/profile_screen.dart';
+import '../../features/teams/screens/create_team_screen.dart';
+import '../../features/teams/screens/playing_xi_editor_screen.dart';
+import '../../features/teams/screens/team_detail_screen.dart';
+import '../../features/teams/screens/team_list_screen.dart';
 import '../../features/shell/owner_shell.dart';
 import '../../features/shell/player_shell.dart';
 import '../../providers/session_provider.dart';
@@ -161,19 +168,21 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.teams,
-              builder: (_, _) => const PlaceholderScreen('Teams'),
+              builder: (_, _) => const TeamListScreen(),
               routes: [
                 GoRoute(
                   path: 'new',
-                  builder: (_, _) => const PlaceholderScreen('Create team'),
+                  builder: (_, _) => const CreateTeamScreen(),
                 ),
                 GoRoute(
                   path: ':teamId',
-                  builder: (_, _) => const PlaceholderScreen('Team'),
+                  builder: (_, s) =>
+                      TeamDetailScreen(teamId: s.pathParameters['teamId']!),
                   routes: [
                     GoRoute(
                       path: 'xi',
-                      builder: (_, _) => const PlaceholderScreen('Playing XI'),
+                      builder: (_, s) => PlayingXiEditorScreen(
+                          teamId: s.pathParameters['teamId']!),
                     ),
                   ],
                 ),
@@ -183,15 +192,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.profile,
-              builder: (_, _) => const PlaceholderScreen('Profile'),
+              builder: (_, _) => const ProfileScreen(),
               routes: [
                 GoRoute(
                   path: 'preferences',
-                  builder: (_, _) => const PlaceholderScreen('Preferences'),
+                  builder: (_, _) => const PreferencesScreen(),
                 ),
                 GoRoute(
                   path: 'help',
-                  builder: (_, _) => const PlaceholderScreen('Help & support'),
+                  builder: (_, _) => const HelpScreen(),
                 ),
               ],
             ),
@@ -248,7 +257,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 GoRoute(
                   path: 'help',
-                  builder: (_, _) => const PlaceholderScreen('Help & support'),
+                  builder: (_, _) => const HelpScreen(),
                 ),
               ],
             ),

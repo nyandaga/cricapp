@@ -1,6 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/models/booking.dart';
+import '../data/models/playing_xi.dart';
+import '../data/models/preference.dart';
+import '../data/models/team.dart';
+import '../data/models/team_member.dart';
 import '../data/repositories/booking_repository.dart';
 import 'data_providers.dart';
 import 'repository_providers.dart';
@@ -59,6 +63,37 @@ class AppActions {
           rating: rating,
           comment: comment,
         );
+    _changed();
+  }
+
+  // ---- teams and preferences ----------------------------------------------
+
+  Future<Team> createTeam({
+    required String name,
+    required String homeArea,
+    required String captainId,
+    required String captainName,
+  }) async =>
+      _done(await _ref.read(teamRepositoryProvider).createTeam(
+            name: name,
+            homeArea: homeArea,
+            captainId: captainId,
+            captainName: captainName,
+          ));
+
+  Future<Team> addMember(String teamId,
+          {required String name, required PlayerRole role}) async =>
+      _done(await _ref
+          .read(teamRepositoryProvider)
+          .addMember(teamId, name: name, role: role));
+
+  Future<void> savePlayingXi(PlayingXi xi) async {
+    await _ref.read(teamRepositoryProvider).savePlayingXi(xi);
+    _changed();
+  }
+
+  Future<void> savePreference(String userId, Preference preference) async {
+    await _ref.read(preferenceRepositoryProvider).savePreference(userId, preference);
     _changed();
   }
 }

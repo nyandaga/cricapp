@@ -6,3 +6,6 @@
 4. **Payouts include app bookings only** (completed or no-show). Offline bookings are paid to the owner directly, so they have no platform payout.
 5. **Providers refetch via a revision counter** (`dataRevisionProvider`) after every mutation instead of per-provider invalidation. Simple and keeps player and owner views in sync.
 6. **Owner phone visibility:** the booking contact number is shown unmasked only while a booking is `confirmed` (brief section 9.9); completed, cancelled and no-show bookings show it masked.
+7. **Team management permissions:** only the captain or vice-captain sees "Edit" (Playing XI) and "Invite player" on a team. Ravi is captain of Gachibowli Gladiators (can edit) and a plain member of Kondapur Strikers (view only). The brief did not specify who may edit.
+8. **Demo tools section** on Profile is always visible (not tied to `kDebugMode`), so testers using a release APK can still switch to Owner mode. When the demo player switches to Owner mode they see the Greenfield owner dashboard (the owner ground falls back to the first ground).
+9. **Invite player** only records the name and role on the team (the phone is validated but not stored), because phone numbers must never be visible to other players.
