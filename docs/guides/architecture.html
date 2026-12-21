@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CricNation – Architecture for New Developers</title>
+<style>
+  :root {
+    --navy: #0B1F3A; --red: #C8102E; --green: #2E8B57;
+    --ink: #1d2433; --muted: #5b6475; --line: #d9dee7; --bg: #f6f7f9; --card: #ffffff;
+    --navy-soft: #e7ebf2; --green-soft: #e6f3ec; --red-soft: #fbe8eb; --amber-soft: #fff4dc; --amber: #a66b00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  header { background: var(--navy); color: #fff; padding: 36px 24px 28px; }
+  header .wrap { max-width: 1080px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: .2px; }
+  header p { margin: 0; color: #c9d3e3; }
+  header .tag { display: inline-block; margin-top: 14px; background: var(--red); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+  .layout { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 220px 1fr; gap: 28px; padding: 28px 24px 60px; }
+  nav.toc { position: sticky; top: 16px; align-self: start; font-size: 14px; }
+  nav.toc b { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; margin-bottom: 8px; }
+  nav.toc a { display: block; color: var(--ink); text-decoration: none; padding: 5px 10px; border-left: 2px solid var(--line); }
+  nav.toc a:hover { border-left-color: var(--red); color: var(--navy); background: #fff; }
+  main section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin-bottom: 22px; }
+  h2 { margin: 0 0 4px; font-size: 21px; color: var(--navy); }
+  h2 small { font-weight: 500; color: var(--muted); font-size: 13px; margin-left: 6px; }
+  h3 { font-size: 16px; margin: 20px 0 6px; color: var(--navy); }
+  p.lead { color: var(--muted); margin-top: 2px; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+  code { background: var(--navy-soft); padding: 1px 5px; border-radius: 4px; }
+  pre { background: #0f1a2e; color: #dfe7f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; line-height: 1.45; }
+  pre code { background: none; padding: 0; color: inherit; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--navy-soft); color: var(--navy); font-weight: 600; }
+  .diagram { border: 1px solid var(--line); border-radius: 10px; background: #fbfcfd; padding: 10px; margin: 14px 0 6px; overflow-x: auto; }
+  .diagram svg { display: block; width: 100%; height: auto; min-width: 640px; }
+  .caption { font-size: 13px; color: var(--muted); margin: 4px 2px 0; }
+  .callout { border-left: 4px solid var(--amber); background: var(--amber-soft); padding: 10px 14px; border-radius: 6px; margin: 12px 0; font-size: 14px; }
+  .callout.green { border-color: var(--green); background: var(--green-soft); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid #8892a3; }
+  .legend .l-now::before { background: var(--green-soft); border-color: var(--green); }
+  .legend .l-target::before { background: #fff; border: 1.5px dashed #8892a3; }
+  .legend .l-ext::before { background: var(--navy-soft); border-color: var(--navy); }
+  ol.check li, ul.tight li { margin: 4px 0; }
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; vertical-align: 1px; }
+  .pill.now { background: var(--green-soft); color: var(--green); }
+  .pill.target { background: var(--navy-soft); color: var(--navy); }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 0 24px 40px; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav.toc { position: static; } }
+  svg text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>CricNation – Architecture</h1>
+    <p>Start here if you are new to the codebase. How the pieces fit, where code lives, and how a booking flows through the system.</p>
+    <span class="tag">v0.1 · 21 Dec 2026 · Prototype stage</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <b>Contents</b>
+    <a href="#overview">1. Overview</a>
+    <a href="#context">2. System context</a>
+    <a href="#stages">3. Prototype vs target</a>
+    <a href="#layers">4. App layers</a>
+    <a href="#folders">5. Folder structure</a>
+    <a href="#nav">6. Navigation map</a>
+    <a href="#data">7. Data model</a>
+    <a href="#booking">8. Booking flow</a>
+    <a href="#lifecycle">9. Booking lifecycle</a>
+    <a href="#decisions">10. Key decisions</a>
+    <a href="#onboarding">11. Day-one checklist</a>
+    <a href="#docs">12. Other docs</a>
+  </nav>
+
+  <main>
+    <!-- 1 -->
+    <section id="overview">
+      <h2>1. Overview</h2>
+      <p class="lead">CricNation is a ground-booking marketplace for amateur cricket, launching in Hyderabad.</p>
+      <p><b>Two sides of the marketplace, one app.</b> Players and captains find and book full-size cricket grounds; ground owners manage sessions, prices and bookings in <b>Owner mode</b> of the same Flutter app. CricNation staff use a separate <b>admin web portal</b>.</p>
+      <ul class="tight">
+        <li><b>Front end:</b> Flutter (Android first, iOS later), Riverpod for state, go_router for navigation.</li>
+        <li><b>Back end (target):</b> Supabase: Postgres, phone-OTP auth, storage, realtime, Edge Functions.</li>
+        <li><b>Money:</b> Razorpay for UPI/card payments, Razorpay Route to pay owners.</li>
+        <li><b>Messages:</b> Firebase Cloud Messaging push, plus SMS/WhatsApp through a provider.</li>
+      </ul>
+      <div class="callout"><b>Current stage:</b> clickable prototype. Every screen works, but data is fake and lives in memory. The architecture is set up so the fake data layer can be swapped for Supabase without rewriting screens.</div>
+    </section>
+
+    <!-- 2 -->
+    <section id="context">
+      <h2>2. System context <small>target Phase 1</small></h2>
+      <p class="lead">Who talks to what. Dashed boxes are not built yet.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 960 470" role="img" aria-label="System context diagram">
+          <defs>
+            <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker>
+          </defs>
+          <!-- users -->
+          <g font-size="13" text-anchor="middle">
+            <circle cx="90" cy="70" r="16" fill="#e7ebf2" stroke="#0B1F3A"/><text x="90" y="105" font-weight="600">Player / Captain</text>
+            <circle cx="90" cy="230" r="16" fill="#e7ebf2" stroke="#0B1F3A"/><text x="90" y="265" font-weight="600">Ground owner</text>
+            <circle cx="90" cy="390" r="16" fill="#e7ebf2" stroke="#0B1F3A"/><text x="90" y="425" font-weight="600">CricNation ops</text>
+          </g>
+          <!-- apps -->
+          <rect x="200" y="100" width="210" height="160" rx="12" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
+          <text x="305" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1F3A">CricNation app</text>
+          <text x="305" y="148" text-anchor="middle" font-size="12" fill="#5b6475">Flutter · Android / iOS</text>
+          <rect x="220" y="162" width="170" height="34" rx="7" fill="#fff" stroke="#2E8B57"/><text x="305" y="184" text-anchor="middle" font-size="13">Player mode</text>
+          <rect x="220" y="206" width="170" height="34" rx="7" fill="#fff" stroke="#2E8B57"/><text x="305" y="228" text-anchor="middle" font-size="13">Owner mode</text>
+          <rect x="200" y="350" width="210" height="80" rx="12" fill="#fff" stroke="#8892a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="305" y="383" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1F3A">Admin portal</text>
+          <text x="305" y="403" text-anchor="middle" font-size="12" fill="#5b6475">Flutter web · internal</text>
+          <!-- user arrows -->
+          <path d="M108 78 L198 150" stroke="#5b6475" fill="none" marker-end="url(#arr)"/>
+          <path d="M108 230 L198 222" stroke="#5b6475" fill="none" marker-end="url(#arr)"/>
+          <path d="M108 390 L198 390" stroke="#5b6475" fill="none" marker-end="url(#arr)"/>
+          <!-- supabase -->
+          <rect x="490" y="80" width="230" height="330" rx="12" fill="#fff" stroke="#8892a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="605" y="108" text-anchor="middle" font-size="15" font-weight="700" fill="#0B1F3A">Supabase (India region)</text>
+          <g font-size="13" text-anchor="middle">
+            <rect x="510" y="124" width="190" height="38" rx="7" fill="#e7ebf2" stroke="#0B1F3A"/><text x="605" y="148">Auth · phone OTP</text>
+            <rect x="510" y="172" width="190" height="52" rx="7" fill="#e7ebf2" stroke="#0B1F3A"/><text x="605" y="194">Postgres</text><text x="605" y="212" font-size="11" fill="#5b6475">RLS · no-overlap constraint</text>
+            <rect x="510" y="234" width="190" height="52" rx="7" fill="#e7ebf2" stroke="#0B1F3A"/><text x="605" y="256">Edge Functions</text><text x="605" y="274" font-size="11" fill="#5b6475">booking · payments · refunds</text>
+            <rect x="510" y="296" width="190" height="38" rx="7" fill="#e7ebf2" stroke="#0B1F3A"/><text x="605" y="320">Storage · photos</text>
+            <rect x="510" y="344" width="190" height="38" rx="7" fill="#e7ebf2" stroke="#0B1F3A"/><text x="605" y="368">Realtime · calendar</text>
+          </g>
+          <path d="M412 180 L488 200" stroke="#5b6475" fill="none" marker-end="url(#arr)"/>
+          <text x="450" y="176" text-anchor="middle" font-size="11" fill="#5b6475">HTTPS</text>
+          <path d="M412 390 L488 360" stroke="#5b6475" fill="none" marker-end="url(#arr)"/>
+          <!-- external -->
+          <g font-size="13" text-anchor="middle">
+            <rect x="790" y="70" width="150" height="56" rx="10" fill="#fff" stroke="#0B1F3A"/><text x="865" y="94" font-weight="600">Razorpay</text><text x="865" y="112" font-size="11" fill="#5b6475">UPI · cards · Route</text>
+            <rect x="790" y="150" width="150" height="56" rx="10" fill="#fff" stroke="#0B1F3A"/><text x="865" y="174" font-weight="600">Firebase FCM</text><text x="865" y="192" font-size="11" fill="#5b6475">push notifications</text>
+            <rect x="790" y="230" width="150" height="56" rx="10" fill="#fff" stroke="#0B1F3A"/><text x="865" y="254" font-weight="600">SMS / WhatsApp</text><text x="865" y="272" font-size="11" fill="#5b6475">MSG91 / Gupshup</text>
+            <rect x="790" y="310" width="150" height="56" rx="10" fill="#fff" stroke="#0B1F3A"/><text x="865" y="334" font-weight="600">Google Maps</text><text x="865" y="352" font-size="11" fill="#5b6475">map + places</text>
+          </g>
+          <path d="M722 255 L788 98" stroke="#5b6475" fill="none" marker-end="url(#arr)"/>
+          <path d="M722 262 L788 178" stroke="#5b6475" fill="none" marker-end="url(#arr)"/>
+          <path d="M722 268 L788 258" stroke="#5b6475" fill="none" marker-end="url(#arr)"/>
+          <path d="M412 120 C 560 30, 700 40, 788 88" stroke="#5b6475" fill="none" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+          <text x="600" y="48" text-anchor="middle" font-size="11" fill="#5b6475">checkout SDK (payment UI)</text>
+          <path d="M412 250 C 520 455, 700 450, 788 340" stroke="#5b6475" fill="none" stroke-dasharray="3 3" marker-end="url(#arr)"/>
+          <text x="610" y="452" text-anchor="middle" font-size="11" fill="#5b6475">map tiles</text>
+        </svg>
+      </div>
+      <div class="legend"><span class="l-now">Built (prototype)</span><span class="l-target">Not built yet</span><span class="l-ext">Service inside Supabase / external</span></div>
+      <p class="caption">The app never talks to Razorpay's server API directly; it only opens Razorpay's checkout UI. Orders, verification and refunds happen in Edge Functions.</p>
+    </section>
+
+    <!-- 3 -->
+    <section id="stages">
+      <h2>3. Prototype vs target</h2>
+      <table>
+        <tr><th>Concern</th><th><span class="pill now">NOW</span> Prototype</th><th><span class="pill target">NEXT</span> Phase 1 MVP</th></tr>
+        <tr><td>Data</td><td>In-memory fake repositories, seed data relative to today, resets on restart</td><td>Supabase Postgres via <code>data/supabase/</code> repositories</td></tr>
+        <tr><td>Login</td><td>Any phone, OTP <code>123456</code>; <code>9000000002</code> = owner</td><td>Supabase phone OTP</td></tr>
+        <tr><td>Availability / double booking</td><td>Checked in Dart (<code>domain/availability.dart</code>)</td><td>Same check in UI, <b>enforced</b> by a Postgres exclusion constraint</td></tr>
+        <tr><td>Pricing, commission, refunds</td><td>Dart <code>domain/</code> functions + constants</td><td>Recalculated on the server in Edge Functions; app values are display-only</td></tr>
+        <tr><td>Payment</td><td>Simulated sheet with "Simulate failure"</td><td>Razorpay order + checkout + signed webhook</td></tr>
+        <tr><td>Notifications</td><td>Dashboard alert cards only</td><td>FCM push + WhatsApp/SMS</td></tr>
+        <tr><td>Maps</td><td>Placeholder panel</td><td><code>google_maps_flutter</code></td></tr>
+        <tr><td>Admin</td><td>None</td><td>Flutter web portal</td></tr>
+      </table>
+    </section>
+
+    <!-- 4 -->
+    <section id="layers">
+      <h2>4. App layers</h2>
+      <p class="lead">Screens depend on interfaces, never on where data comes from.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 960 400" role="img" aria-label="App layer diagram">
+          <defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker></defs>
+          <g font-size="13">
+            <rect x="40" y="20" width="640" height="64" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
+            <text x="60" y="46" font-weight="700" fill="#0B1F3A" font-size="15">UI: features/*/screens, widgets</text>
+            <text x="60" y="68" fill="#5b6475">GroundListScreen, CheckoutScreen, OwnerCalendarScreen … read providers with ref.watch</text>
+
+            <rect x="40" y="114" width="640" height="64" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
+            <text x="60" y="140" font-weight="700" fill="#0B1F3A" font-size="15">State: providers/ (Riverpod)</text>
+            <text x="60" y="162" fill="#5b6475">FutureProviders for reads · AsyncNotifier controllers · bookingDraftProvider</text>
+
+            <rect x="40" y="208" width="640" height="64" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
+            <text x="60" y="234" font-weight="700" fill="#0B1F3A" font-size="15">Contracts: data/repositories/ (abstract)</text>
+            <text x="60" y="256" fill="#5b6475">AuthRepository · GroundRepository · BookingRepository · TeamRepository · OwnerRepository</text>
+
+            <rect x="40" y="306" width="300" height="70" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
+            <text x="60" y="334" font-weight="700" fill="#0B1F3A" font-size="15">data/fake/ <tspan fill="#2E8B57" font-size="12">NOW</tspan></text>
+            <text x="60" y="356" fill="#5b6475">in-memory + seed_data.dart</text>
+
+            <rect x="380" y="306" width="300" height="70" rx="10" fill="#fff" stroke="#8892a3" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="400" y="334" font-weight="700" fill="#0B1F3A" font-size="15">data/supabase/ <tspan fill="#0B1F3A" font-size="12">NEXT</tspan></text>
+            <text x="400" y="356" fill="#5b6475">supabase_flutter client</text>
+
+            <rect x="730" y="114" width="200" height="158" rx="10" fill="#fbe8eb" stroke="#C8102E" stroke-width="1.5"/>
+            <text x="830" y="142" text-anchor="middle" font-weight="700" fill="#0B1F3A" font-size="15">domain/</text>
+            <text x="830" y="164" text-anchor="middle" fill="#5b6475">pure Dart, no Flutter</text>
+            <text x="830" y="192" text-anchor="middle">availability</text>
+            <text x="830" y="212" text-anchor="middle">pricing</text>
+            <text x="830" y="232" text-anchor="middle">commission</text>
+            <text x="830" y="252" text-anchor="middle">refund policy</text>
+          </g>
+          <path d="M360 84 L360 112" stroke="#5b6475" marker-end="url(#arr2)"/>
+          <path d="M360 178 L360 206" stroke="#5b6475" marker-end="url(#arr2)"/>
+          <path d="M200 272 L200 304" stroke="#5b6475" marker-end="url(#arr2)"/>
+          <path d="M530 272 L530 304" stroke="#8892a3" stroke-dasharray="4 3" marker-end="url(#arr2)"/>
+          <path d="M682 146 L728 168" stroke="#5b6475" marker-end="url(#arr2)"/>
+          <text x="700" y="300" font-size="12" fill="#5b6475">swap in</text>
+          <text x="700" y="316" font-size="12" fill="#5b6475">repository_providers.dart</text>
+        </svg>
+      </div>
+      <h3>Rules that keep this clean</h3>
+      <ul class="tight">
+        <li>Widgets import from <code>providers/</code>, <code>domain/</code>, <code>data/models/</code> and <code>core/</code> only.</li>
+        <li><code>providers/repository_providers.dart</code> is the <b>only</b> file that names a concrete repository class.</li>
+        <li>Every rule involving money or availability lives in <code>domain/</code> and has unit tests. The server will mirror these rules.</li>
+        <li>Money is integer paise end to end; format only in widgets.</li>
+      </ul>
+    </section>
+
+    <!-- 5 -->
+    <section id="folders">
+      <h2>5. Folder structure</h2>
+<pre><code>cricapp/
+├── app/                         Flutter app (players + owner mode)
+│   ├── lib/
+│   │   ├── main.dart            ProviderScope + runApp
+│   │   ├── app.dart             MaterialApp.router + theme
+│   │   ├── core/
+│   │   │   ├── config/          business_config.dart (fee, commission, refund tiers)
+│   │   │   ├── router/          app_router.dart (all routes + auth redirect)
+│   │   │   ├── theme/           app_theme.dart (navy / red / green)
+│   │   │   ├── utils/           money.dart, dates.dart
+│   │   │   └── widgets/         shared widgets
+│   │   ├── data/
+│   │   │   ├── models/          Ground, Booking, Team, PlayingXi, Payout …
+│   │   │   ├── repositories/    abstract interfaces
+│   │   │   ├── fake/            Fake* + seed_data.dart        (NOW)
+│   │   │   └── supabase/        Supabase* implementations     (NEXT)
+│   │   ├── domain/              availability, pricing, commission, refunds
+│   │   ├── providers/           Riverpod providers + controllers
+│   │   └── features/
+│   │       ├── auth/  home/  grounds/  booking/
+│   │       ├── teams/  profile/  owner/
+│   │       └── &lt;feature&gt;/screens, &lt;feature&gt;/widgets
+│   └── test/  domain/ (unit) · widget/ (flow smoke test)
+├── portal/                      admin web portal                (NEXT)
+├── supabase/                    migrations, functions, RLS       (NEXT)
+└── docs/                        research, prototype brief, guides</code></pre>
+    </section>
+
+    <!-- 6 -->
+    <section id="nav">
+      <h2>6. Navigation map</h2>
+      <p class="lead">Two bottom-navigation shells (go_router <code>StatefulShellRoute</code>). The Profile screen switches between them.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 960 560" role="img" aria-label="Navigation map">
+          <defs><marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker></defs>
+          <g font-size="12" text-anchor="middle">
+            <!-- login -->
+            <rect x="20" y="20" width="110" height="36" rx="8" fill="#e7ebf2" stroke="#0B1F3A"/><text x="75" y="43">/login</text>
+            <rect x="160" y="20" width="110" height="36" rx="8" fill="#e7ebf2" stroke="#0B1F3A"/><text x="215" y="43">/login/otp</text>
+            <path d="M130 38 L158 38" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M270 38 L330 38 L330 82" stroke="#5b6475" fill="none" marker-end="url(#arr3)"/>
+            <path d="M270 38 L650 38 L650 82" stroke="#5b6475" fill="none" marker-end="url(#arr3)"/>
+            <text x="300" y="32" font-size="11" fill="#5b6475">player</text>
+            <text x="620" y="32" font-size="11" fill="#5b6475">owner (9000000002)</text>
+
+            <!-- player shell -->
+            <rect x="20" y="84" width="560" height="460" rx="12" fill="#f3faf6" stroke="#2E8B57" stroke-width="1.5"/>
+            <text x="300" y="106" font-size="14" font-weight="700" fill="#0B1F3A">Player shell</text>
+            <rect x="34" y="118" width="96" height="32" rx="7" fill="#fff" stroke="#2E8B57"/><text x="82" y="139" font-weight="600">Home</text>
+            <rect x="140" y="118" width="96" height="32" rx="7" fill="#fff" stroke="#2E8B57"/><text x="188" y="139" font-weight="600">Grounds</text>
+            <rect x="246" y="118" width="96" height="32" rx="7" fill="#fff" stroke="#2E8B57"/><text x="294" y="139" font-weight="600">Bookings</text>
+            <rect x="352" y="118" width="96" height="32" rx="7" fill="#fff" stroke="#2E8B57"/><text x="400" y="139" font-weight="600">Teams</text>
+            <rect x="458" y="118" width="108" height="32" rx="7" fill="#fff" stroke="#2E8B57"/><text x="512" y="139" font-weight="600">Profile</text>
+
+            <!-- grounds column -->
+            <rect x="130" y="176" width="116" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="188" y="196">Ground detail</text>
+            <rect x="130" y="226" width="116" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="188" y="246">Session picker</text>
+            <rect x="130" y="276" width="116" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="188" y="296">Add-ons</text>
+            <rect x="130" y="326" width="116" height="32" rx="7" fill="#fbe8eb" stroke="#C8102E"/><text x="188" y="346">Checkout · Pay</text>
+            <rect x="130" y="376" width="116" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="188" y="396">Confirmed</text>
+            <path d="M188 150 L188 174" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M188 208 L188 224" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M188 258 L188 274" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M188 308 L188 324" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M188 358 L188 374" stroke="#5b6475" marker-end="url(#arr3)"/>
+
+            <!-- bookings column -->
+            <rect x="256" y="176" width="116" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="314" y="196">Booking detail</text>
+            <rect x="256" y="226" width="116" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="314" y="246">Cancel + refund</text>
+            <rect x="256" y="276" width="116" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="314" y="296">Rate ground</text>
+            <path d="M294 150 L300 174" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M314 208 L314 224" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M330 208 C 390 230, 390 270, 374 290" stroke="#5b6475" fill="none" marker-end="url(#arr3)"/>
+            <path d="M246 392 C 290 392, 300 260, 300 210" stroke="#5b6475" fill="none" stroke-dasharray="3 3" marker-end="url(#arr3)"/>
+
+            <!-- teams column -->
+            <rect x="396" y="176" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="196">Team detail</text>
+            <rect x="396" y="226" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="246">Playing XI</text>
+            <rect x="396" y="276" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="296">Invite player</text>
+            <rect x="396" y="326" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="346">Create team</text>
+            <path d="M410 150 L430 174" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M446 208 L446 224" stroke="#5b6475" marker-end="url(#arr3)"/>
+            <path d="M480 208 C 510 240, 510 270, 498 288" stroke="#5b6475" fill="none" marker-end="url(#arr3)"/>
+
+            <!-- profile -->
+            <rect x="476" y="420" width="96" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="524" y="440">Preferences</text>
+            <path d="M540 150 L540 418" stroke="#5b6475" marker-end="url(#arr3)"/>
+
+            <!-- home links -->
+            <text x="82" y="190" font-size="11" fill="#5b6475">shortcuts to</text>
+            <text x="82" y="205" font-size="11" fill="#5b6475">grounds,</text>
+            <text x="82" y="220" font-size="11" fill="#5b6475">next booking,</text>
+            <text x="82" y="235" font-size="11" fill="#5b6475">my team</text>
+
+            <!-- owner shell -->
+            <rect x="610" y="84" width="330" height="460" rx="12" fill="#f4f6fa" stroke="#0B1F3A" stroke-width="1.5"/>
+            <text x="775" y="106" font-size="14" font-weight="700" fill="#0B1F3A">Owner shell</text>
+            <rect x="617" y="118" width="60" height="32" rx="7" fill="#fff" stroke="#0B1F3A"/><text x="647" y="138" font-weight="600" font-size="11">Dashboard</text>
+            <rect x="681" y="118" width="60" height="32" rx="7" fill="#fff" stroke="#0B1F3A"/><text x="711" y="138" font-weight="600" font-size="11">Calendar</text>
+            <rect x="745" y="118" width="60" height="32" rx="7" fill="#fff" stroke="#0B1F3A"/><text x="775" y="138" font-weight="600" font-size="11">Bookings</text>
+            <rect x="809" y="118" width="60" height="32" rx="7" fill="#fff" stroke="#0B1F3A"/><text x="839" y="138" font-weight="600" font-size="11">Payouts</text>
+            <rect x="873" y="118" width="60" height="32" rx="7" fill="#fff" stroke="#0B1F3A"/><text x="903" y="138" font-weight="600" font-size="11">Ground</text>
+            <rect x="630" y="190" width="140" height="42" rx="7" fill="#fff" stroke="#8892a3"/><text x="700" y="208">Offline booking</text><text x="700" y="224" font-size="10" fill="#5b6475">from Dashboard</text>
+            <rect x="784" y="190" width="136" height="42" rx="7" fill="#fff" stroke="#8892a3"/><text x="852" y="208">Block session</text><text x="852" y="224" font-size="10" fill="#5b6475">from Calendar</text>
+            <rect x="630" y="250" width="140" height="42" rx="7" fill="#fff" stroke="#8892a3"/><text x="700" y="268">Booking detail</text><text x="700" y="284" font-size="10" fill="#5b6475">from Bookings</text>
+            <rect x="784" y="250" width="136" height="42" rx="7" fill="#fff" stroke="#8892a3"/><text x="852" y="268">Mark done / no-show</text><text x="852" y="284" font-size="10" fill="#5b6475">from Booking detail</text>
+            <rect x="630" y="310" width="140" height="42" rx="7" fill="#fff" stroke="#8892a3"/><text x="700" y="328">Payout detail</text><text x="700" y="344" font-size="10" fill="#5b6475">from Payouts</text>
+            <rect x="784" y="310" width="136" height="42" rx="7" fill="#fff" stroke="#8892a3"/><text x="852" y="328">Edit prices, add-ons</text><text x="852" y="344" font-size="10" fill="#5b6475">from Ground</text>
+
+            <!-- mode switch -->
+            <path d="M572 436 L929 436 L929 152" stroke="#C8102E" fill="none" stroke-width="1.5" marker-end="url(#arr3)"/>
+            <text x="760" y="460" font-size="12" fill="#C8102E" font-weight="600">Switch mode (Profile ⇄ Ground)</text>
+          </g>
+        </svg>
+      </div>
+      <p class="caption">The full route table with paths is in <code>docs/prototype/prototype-brief.md</code>, section 7. The dashed arrow: "View booking" on the confirmation screen opens Booking detail.</p>
+    </section>
+
+    <!-- 7 -->
+    <section id="data">
+      <h2>7. Data model <small>core of Phase 1</small></h2>
+      <p class="lead">Simplified from <code>03-data-model.md</code>. Everything is scoped by city, so new cities need no schema change.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 960 430" role="img" aria-label="Entity relationship diagram">
+          <defs><marker id="crow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,6 L11,6 M11,0 L0,6 L11,12" stroke="#5b6475" fill="none"/></marker></defs>
+          <g font-size="12">
+            <!-- entity helper: header + fields -->
+            <g>
+              <rect x="20" y="30" width="150" height="74" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="20" y="30" width="150" height="24" rx="8" fill="#0B1F3A"/><rect x="20" y="46" width="150" height="8" fill="#0B1F3A"/>
+              <text x="95" y="47" text-anchor="middle" fill="#fff" font-weight="700">city</text>
+              <text x="30" y="72">name, timezone</text><text x="30" y="92">is_active</text>
+            </g>
+            <g>
+              <rect x="20" y="160" width="150" height="74" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="20" y="160" width="150" height="24" rx="8" fill="#0B1F3A"/><rect x="20" y="176" width="150" height="8" fill="#0B1F3A"/>
+              <text x="95" y="177" text-anchor="middle" fill="#fff" font-weight="700">area</text>
+              <text x="30" y="202">city_id, name</text><text x="30" y="222">lat, lng</text>
+            </g>
+            <g>
+              <rect x="230" y="130" width="190" height="134" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="230" y="130" width="190" height="24" rx="8" fill="#0B1F3A"/><rect x="230" y="146" width="190" height="8" fill="#0B1F3A"/>
+              <text x="325" y="147" text-anchor="middle" fill="#fff" font-weight="700">ground</text>
+              <text x="240" y="172">owner_id, area_id</text><text x="240" y="190">pitch_type, size_category</text><text x="240" y="208">ball_types_allowed</text><text x="240" y="226">amenities, rating</text><text x="240" y="244">cancellation_policy_id</text>
+            </g>
+            <g>
+              <rect x="230" y="20" width="190" height="74" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="230" y="20" width="190" height="24" rx="8" fill="#0B1F3A"/><rect x="230" y="36" width="190" height="8" fill="#0B1F3A"/>
+              <text x="325" y="37" text-anchor="middle" fill="#fff" font-weight="700">ground_owner</text>
+              <text x="240" y="62">user_id, business_name</text><text x="240" y="82">payout_account_ref, kyc</text>
+            </g>
+            <g>
+              <rect x="20" y="300" width="190" height="110" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="20" y="300" width="190" height="24" rx="8" fill="#0B1F3A"/><rect x="20" y="316" width="190" height="8" fill="#0B1F3A"/>
+              <text x="115" y="317" text-anchor="middle" fill="#fff" font-weight="700">session template + pricing</text>
+              <text x="30" y="342">name (Morning …)</text><text x="30" y="360">start / end time</text><text x="30" y="378">price_paise per day_type</text><text x="30" y="396">+ slot_exception (blocks)</text>
+            </g>
+            <g>
+              <rect x="240" y="320" width="160" height="74" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="240" y="320" width="160" height="24" rx="8" fill="#0B1F3A"/><rect x="240" y="336" width="160" height="8" fill="#0B1F3A"/>
+              <text x="320" y="337" text-anchor="middle" fill="#fff" font-weight="700">ground_addon</text>
+              <text x="250" y="362">name, kind</text><text x="250" y="382">price_paise, max qty</text>
+            </g>
+            <g>
+              <rect x="490" y="150" width="210" height="170" rx="8" fill="#fff" stroke="#C8102E" stroke-width="1.5"/><rect x="490" y="150" width="210" height="24" rx="8" fill="#C8102E"/><rect x="490" y="166" width="210" height="8" fill="#C8102E"/>
+              <text x="595" y="167" text-anchor="middle" fill="#fff" font-weight="700">booking</text>
+              <text x="500" y="192">ground_id, team_id, booked_by</text><text x="500" y="210">slot_range (tstzrange)</text><text x="500" y="228">status, source (app / offline)</text><text x="500" y="246">total, platform_fee,</text><text x="500" y="264">commission, owner_amount</text>
+              <text x="500" y="290" fill="#C8102E" font-weight="600">EXCLUDE no overlapping</text><text x="500" y="306" fill="#C8102E" font-weight="600">slot_range per ground</text>
+            </g>
+            <g>
+              <rect x="490" y="20" width="210" height="92" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="490" y="20" width="210" height="24" rx="8" fill="#0B1F3A"/><rect x="490" y="36" width="210" height="8" fill="#0B1F3A"/>
+              <text x="595" y="37" text-anchor="middle" fill="#fff" font-weight="700">team</text>
+              <text x="500" y="62">name, city_id, logo</text><text x="500" y="80">→ team_member (role)</text><text x="500" y="98">→ playing_xi → entries</text>
+            </g>
+            <g>
+              <rect x="770" y="20" width="170" height="74" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="770" y="20" width="170" height="24" rx="8" fill="#0B1F3A"/><rect x="770" y="36" width="170" height="8" fill="#0B1F3A"/>
+              <text x="855" y="37" text-anchor="middle" fill="#fff" font-weight="700">user</text>
+              <text x="780" y="62">phone (unique), name</text><text x="780" y="82">role, home_city_id</text>
+            </g>
+            <g>
+              <rect x="770" y="140" width="170" height="74" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="770" y="140" width="170" height="24" rx="8" fill="#0B1F3A"/><rect x="770" y="156" width="170" height="8" fill="#0B1F3A"/>
+              <text x="855" y="157" text-anchor="middle" fill="#fff" font-weight="700">payment → refund</text>
+              <text x="780" y="182">gateway ids, amount</text><text x="780" y="202">status, method</text>
+            </g>
+            <g>
+              <rect x="770" y="250" width="170" height="60" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="770" y="250" width="170" height="24" rx="8" fill="#0B1F3A"/><rect x="770" y="266" width="170" height="8" fill="#0B1F3A"/>
+              <text x="855" y="267" text-anchor="middle" fill="#fff" font-weight="700">review</text>
+              <text x="780" y="294">1 per booking, rating</text>
+            </g>
+            <g>
+              <rect x="490" y="350" width="210" height="60" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="490" y="350" width="210" height="24" rx="8" fill="#0B1F3A"/><rect x="490" y="366" width="210" height="8" fill="#0B1F3A"/>
+              <text x="595" y="367" text-anchor="middle" fill="#fff" font-weight="700">booking_addon</text>
+              <text x="500" y="394">addon_id, qty, unit_price</text>
+            </g>
+            <g>
+              <rect x="770" y="340" width="170" height="70" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="770" y="340" width="170" height="24" rx="8" fill="#0B1F3A"/><rect x="770" y="356" width="170" height="8" fill="#0B1F3A"/>
+              <text x="855" y="357" text-anchor="middle" fill="#fff" font-weight="700">payout</text>
+              <text x="780" y="382">owner_id, period</text><text x="780" y="400">gross, commission, net</text>
+            </g>
+          </g>
+          <g stroke="#5b6475" fill="none">
+            <path d="M95 104 L95 158" marker-end="url(#crow)"/>
+            <path d="M170 197 L228 197" marker-end="url(#crow)"/>
+            <path d="M325 94 L325 128" marker-end="url(#crow)"/>
+            <path d="M260 264 L170 300" marker-end="url(#crow)"/>
+            <path d="M320 264 L320 318" marker-end="url(#crow)"/>
+            <path d="M420 210 L488 220" marker-end="url(#crow)"/>
+            <path d="M595 112 L595 148" marker-end="url(#crow)"/>
+            <path d="M770 60 L702 60" marker-end="url(#crow)"/>
+            <path d="M702 200 L768 185" marker-end="url(#crow)"/>
+            <path d="M702 270 L768 280"/>
+            <path d="M595 320 L595 348" marker-end="url(#crow)"/>
+            <path d="M420 60 C 740 110, 760 300, 790 338" stroke-dasharray="3 3" marker-end="url(#crow)"/>
+          </g>
+        </svg>
+      </div>
+      <p class="caption">Crow's foot = "many". Money columns are integer paise. Times are stored in UTC; each city/ground has a timezone. Matches, innings and ball events (Phase 1.5 scoring) attach to <code>booking</code> later.</p>
+    </section>
+
+    <!-- 8 -->
+    <section id="booking">
+      <h2>8. Booking flow <small>target sequence</small></h2>
+      <p class="lead">The most important flow in the system. In the prototype, <code>FakeBookingRepository</code> imitates the server steps in memory.</p>
+      <div class="diagram">
+        <svg viewBox="0 0 960 560" role="img" aria-label="Booking sequence diagram">
+          <defs><marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker></defs>
+          <g font-size="13" text-anchor="middle" font-weight="600">
+            <rect x="30" y="16" width="130" height="36" rx="8" fill="#e6f3ec" stroke="#2E8B57"/><text x="95" y="39">App (captain)</text>
+            <rect x="215" y="16" width="150" height="36" rx="8" fill="#e7ebf2" stroke="#0B1F3A"/><text x="290" y="39">Edge Function</text>
+            <rect x="420" y="16" width="130" height="36" rx="8" fill="#e7ebf2" stroke="#0B1F3A"/><text x="485" y="39">Postgres</text>
+            <rect x="605" y="16" width="130" height="36" rx="8" fill="#fff" stroke="#0B1F3A"/><text x="670" y="39">Razorpay</text>
+            <rect x="790" y="16" width="140" height="36" rx="8" fill="#fff" stroke="#0B1F3A"/><text x="860" y="39">FCM / WhatsApp</text>
+          </g>
+          <g stroke="#b8c0cd" stroke-dasharray="4 4">
+            <line x1="95" y1="52" x2="95" y2="545"/><line x1="290" y1="52" x2="290" y2="545"/><line x1="485" y1="52" x2="485" y2="545"/><line x1="670" y1="52" x2="670" y2="545"/><line x1="860" y1="52" x2="860" y2="545"/>
+          </g>
+          <g font-size="12" stroke="#1d2433" fill="none">
+            <path d="M95 86 L286 86" marker-end="url(#arr4)"/>
+            <path d="M290 122 L481 122" marker-end="url(#arr4)"/>
+            <path d="M485 166 L294 166" marker-end="url(#arr4)" stroke-dasharray="5 3"/>
+            <path d="M290 204 L666 204" marker-end="url(#arr4)"/>
+            <path d="M670 234 L294 234" marker-end="url(#arr4)" stroke-dasharray="5 3"/>
+            <path d="M290 262 L99 262" marker-end="url(#arr4)" stroke-dasharray="5 3"/>
+            <path d="M95 300 L666 300" marker-end="url(#arr4)"/>
+            <path d="M670 342 L294 342" marker-end="url(#arr4)"/>
+            <path d="M290 380 L481 380" marker-end="url(#arr4)"/>
+            <path d="M290 420 L856 420" marker-end="url(#arr4)"/>
+            <path d="M860 452 L99 452" marker-end="url(#arr4)" stroke-dasharray="5 3"/>
+            <path d="M860 470 L99 470" stroke="#fff" />
+            <path d="M485 508 L99 508" marker-end="url(#arr4)" stroke-dasharray="5 3"/>
+          </g>
+          <g font-size="12" fill="#1d2433">
+            <text x="190" y="80" text-anchor="middle">1 create-booking(ground, session, date, add-ons, team)</text>
+            <text x="385" y="116" text-anchor="middle">2 recalc price · INSERT pending_payment</text>
+            <text x="385" y="160" text-anchor="middle">3 ok · or clash → "slot just taken"</text>
+            <text x="480" y="198" text-anchor="middle">4 create order (amount from server)</text>
+            <text x="480" y="228" text-anchor="middle">5 order_id</text>
+            <text x="190" y="256" text-anchor="middle">6 order_id, booking_id</text>
+            <text x="380" y="294" text-anchor="middle">7 open Razorpay checkout · captain pays by UPI/card</text>
+            <text x="480" y="336" text-anchor="middle">8 webhook payment.captured (signed)</text>
+            <text x="385" y="374" text-anchor="middle">9 verify · payment=paid · booking=confirmed</text>
+            <text x="575" y="414" text-anchor="middle">10 notify captain + owner</text>
+            <text x="480" y="446" text-anchor="middle">11 push "Booking confirmed" (owner gets "New booking")</text>
+            <text x="290" y="502" text-anchor="middle">12 realtime: owner calendar + My bookings update</text>
+          </g>
+          <rect x="300" y="128" width="170" height="0" fill="none"/>
+        </svg>
+      </div>
+      <div class="callout green"><b>Two safety nets against double booking:</b> the app hides unavailable sessions (domain rule), and Postgres rejects any overlapping <code>pending_payment</code>/<code>confirmed</code> row (exclusion constraint). If payment is not completed within ~10 minutes, a scheduled job marks the booking <code>expired</code> and the session is free again.</div>
+    </section>
+
+    <!-- 9 -->
+    <section id="lifecycle">
+      <h2>9. Booking lifecycle</h2>
+      <div class="diagram">
+        <svg viewBox="0 0 960 250" role="img" aria-label="Booking state machine">
+          <defs><marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5b6475"/></marker></defs>
+          <g font-size="13" text-anchor="middle" font-weight="600">
+            <rect x="30" y="90" width="160" height="44" rx="22" fill="#fff4dc" stroke="#a66b00"/><text x="110" y="117">pending_payment</text>
+            <rect x="330" y="90" width="140" height="44" rx="22" fill="#e6f3ec" stroke="#2E8B57"/><text x="400" y="117">confirmed</text>
+            <rect x="620" y="30" width="140" height="44" rx="22" fill="#e7ebf2" stroke="#0B1F3A"/><text x="690" y="57">completed</text>
+            <rect x="620" y="110" width="140" height="44" rx="22" fill="#e7ebf2" stroke="#0B1F3A"/><text x="690" y="137">no_show</text>
+            <rect x="330" y="190" width="140" height="44" rx="22" fill="#fbe8eb" stroke="#C8102E"/><text x="400" y="217">cancelled</text>
+            <rect x="30" y="190" width="160" height="44" rx="22" fill="#f1f2f4" stroke="#8892a3"/><text x="110" y="217">expired</text>
+          </g>
+          <g stroke="#5b6475" fill="none">
+            <path d="M190 112 L328 112" marker-end="url(#arr5)"/>
+            <path d="M110 134 L110 188" marker-end="url(#arr5)"/>
+            <path d="M470 104 L618 56" marker-end="url(#arr5)"/>
+            <path d="M470 118 L618 130" marker-end="url(#arr5)"/>
+            <path d="M400 134 L400 188" marker-end="url(#arr5)"/>
+            <path d="M830 112 L830 112"/>
+          </g>
+          <g font-size="12" fill="#5b6475">
+            <text x="259" y="104" text-anchor="middle">paid</text>
+            <text x="150" y="166">10 min timeout</text>
+            <text x="545" y="68" text-anchor="middle">session ended</text>
+            <text x="545" y="146" text-anchor="middle">owner marks</text>
+            <text x="410" y="166">team or owner cancels → refund per policy</text>
+            <text x="800" y="200" text-anchor="start">Offline bookings</text>
+            <text x="800" y="216" text-anchor="start">start at confirmed</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="decisions">
+      <h2>10. Key decisions</h2>
+      <table>
+        <tr><th>Decision</th><th>Why</th><th>Source</th></tr>
+        <tr><td>Flutter for players and owners in one app (Owner mode)</td><td>One codebase, owners all use phones</td><td>04-tech-stack, 01-mvp-scope §9</td></tr>
+        <tr><td>Supabase / Postgres</td><td>Phone OTP, RLS, realtime; exclusion constraint prevents double booking</td><td>04-tech-stack</td></tr>
+        <tr><td>Riverpod + go_router, no code generation in the prototype</td><td>Standard, testable; fewer moving parts for a small team</td><td>prototype-brief §3</td></tr>
+        <tr><td>Repository interfaces with fake implementations first</td><td>Build and test UI before the backend exists; swap later without touching screens</td><td>prototype-brief §4</td></tr>
+        <tr><td>Price per session, not per hour</td><td>How Hyderabad leather grounds sell time</td><td>01-mvp-scope §9</td></tr>
+        <tr><td>Money as integer paise</td><td>No floating-point rounding errors</td><td>03-data-model</td></tr>
+        <tr><td>Server recalculates all prices and refunds</td><td>The app can't be trusted with money</td><td>technical-guide §8</td></tr>
+        <tr><td>Commission only on app bookings, 0% on owner's offline bookings</td><td>Reduces owners' reason to take bookings off-platform</td><td>06-commission-model-review</td></tr>
+        <tr><td>Link to Laws of Cricket and DLS, don't reproduce</td><td>MCC / DLS content is licensed</td><td>01-mvp-scope §7</td></tr>
+      </table>
+    </section>
+
+    <!-- 11 -->
+    <section id="onboarding">
+      <h2>11. Day-one checklist</h2>
+      <ol class="check">
+        <li>Read this page, then <code>docs/guides/functional-guide.md</code> (what the app does and its rules).</li>
+        <li>Install Flutter + Android Studio, run <code>flutter doctor</code> (see <code>technical-guide.md</code> §3).</li>
+        <li><code>cd app && flutter pub get && flutter run</code>. Log in with any number and OTP <code>123456</code>.</li>
+        <li>Book a ground end to end, then log out and log in with <code>9000000002</code>. Find your booking in Owner mode. <i>(Prototype data resets when the app restarts, so do both in one run using "Switch to Owner mode" in Profile → Demo tools.)</i></li>
+        <li>Open <code>lib/domain/</code> and its tests in <code>test/domain/</code>. These are the business rules.</li>
+        <li>Open <code>lib/providers/repository_providers.dart</code>. This is where fake data is wired in.</li>
+        <li>Run <code>flutter analyze</code> and <code>flutter test</code>; both must be clean before any commit.</li>
+        <li>Pick a small task, branch as <code>feature/&lt;name&gt;</code>, open a pull request.</li>
+      </ol>
+    </section>
+
+    <!-- 12 -->
+    <section id="docs">
+      <h2>12. Other docs</h2>
+      <table>
+        <tr><th>Doc</th><th>For</th></tr>
+        <tr><td><a href="technical-guide.md">technical-guide.md</a></td><td>Setup, conventions, testing, moving to Supabase</td></tr>
+        <tr><td><a href="functional-guide.md">functional-guide.md</a></td><td>Features, business rules, worked price examples</td></tr>
+        <tr><td><a href="user-guide-players.md">user-guide-players.md</a></td><td>End users: players and captains</td></tr>
+        <tr><td><a href="user-guide-ground-owners.md">user-guide-ground-owners.md</a></td><td>End users: ground owners</td></tr>
+        <tr><td><a href="../prototype/prototype-brief.md">prototype/prototype-brief.md</a></td><td>Exact spec the prototype was built from (routes, seed data)</td></tr>
+        <tr><td><a href="../first_week_research/">first_week_research/</a></td><td>MVP scope, roadmap, data model, tech stack, commission review</td></tr>
+      </table>
+    </section>
+  </main>
+</div>
+<footer>CricNation · Architecture v0.1 · Update this page when the architecture changes (for example, when Supabase replaces the fake data layer).</footer>
+</body>
+</html>
