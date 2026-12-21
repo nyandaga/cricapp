@@ -72,8 +72,8 @@ class BookingDraftNotifier extends Notifier<BookingDraft> {
   void selectDate(DateTime date) =>
       state = state.copyWith(date: date, clearSession: true, clearPending: true);
 
-  void selectSession(String templateId) =>
-      state = state.copyWith(sessionTemplateId: templateId, clearPending: true);
+  void selectSession(String templateId, DateTime date) => state = state
+      .copyWith(sessionTemplateId: templateId, date: date, clearPending: true);
 
   void selectBall(BallType ball) => state = state.copyWith(ballType: ball);
 
@@ -95,6 +95,8 @@ class BookingDraftNotifier extends Notifier<BookingDraft> {
 
   void setPending(String bookingId) =>
       state = state.copyWith(pendingBookingId: bookingId);
+
+  void clearPending() => state = state.copyWith(clearPending: true);
 
   void reset() => state = const BookingDraft();
 }

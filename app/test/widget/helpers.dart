@@ -1,0 +1,39 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:cricnation/app.dart';
+import 'package:cricnation/providers/repository_providers.dart';
+
+/// Fixed "now" so seed data and availability are deterministic:
+/// Monday 21 Dec 2026, 09:00.
+final testNow = DateTime(2026, 12, 21, 9);
+
+Future<void> pumpApp(WidgetTester tester) async {
+  tester.view.physicalSize = const Size(1000, 2200);
+  tester.view.devicePixelRatio = 2;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(ProviderScope(
+    overrides: [clockProvider.overrideWithValue(() => testNow)],
+    child: const CricNationApp(),
+  ));
+  await tester.pumpAndSettle();
+}
+
+/// Logs in through the real login + OTP screens.
+Future<void> login(WidgetTester tester, {String phone = '9876543210'}) async {
+  await tester.enterText(find.byKey(const Key('phone-field')), phone);
+  await tester.tap(find.byKey(const Key('login-continue')));
+  await tester.pumpAndSettle();
+  await tester.enterText(find.byKey(const Key('otp-field')), '123456');
+  await tester.tap(find.byKey(const Key('otp-verify')));
+  await tester.pumpAndSettle();
+}
+
+Future<void> tapKey(WidgetTester tester, String key) async {
+  final finder = find.byKey(Key(key));
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}

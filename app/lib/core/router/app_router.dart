@@ -4,6 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/auth/screens/otp_screen.dart';
+import '../../features/booking/screens/addons_screen.dart';
+import '../../features/booking/screens/booking_confirmed_screen.dart';
+import '../../features/booking/screens/booking_detail_screen.dart';
+import '../../features/booking/screens/checkout_screen.dart';
+import '../../features/booking/screens/my_bookings_screen.dart';
+import '../../features/booking/screens/review_screen.dart';
+import '../../features/booking/screens/session_picker_screen.dart';
 import '../../features/grounds/screens/ground_detail_screen.dart';
 import '../../features/grounds/screens/ground_list_screen.dart';
 import '../../features/home/screens/home_screen.dart';
@@ -106,15 +113,18 @@ final routerProvider = Provider<GoRouter>((ref) {
                   routes: [
                     GoRoute(
                       path: 'book',
-                      builder: (_, _) => const PlaceholderScreen('Pick a session'),
+                      builder: (_, s) => SessionPickerScreen(
+                          groundId: s.pathParameters['groundId']!),
                       routes: [
                         GoRoute(
                           path: 'addons',
-                          builder: (_, _) => const PlaceholderScreen('Add-ons'),
+                          builder: (_, s) =>
+                              AddonsScreen(groundId: s.pathParameters['groundId']!),
                         ),
                         GoRoute(
                           path: 'checkout',
-                          builder: (_, _) => const PlaceholderScreen('Checkout'),
+                          builder: (_, s) => CheckoutScreen(
+                              groundId: s.pathParameters['groundId']!),
                         ),
                       ],
                     ),
@@ -126,19 +136,22 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [
             GoRoute(
               path: AppRoutes.bookings,
-              builder: (_, _) => const PlaceholderScreen('My bookings'),
+              builder: (_, _) => const MyBookingsScreen(),
               routes: [
                 GoRoute(
                   path: ':bookingId',
-                  builder: (_, _) => const PlaceholderScreen('Booking'),
+                  builder: (_, s) =>
+                      BookingDetailScreen(bookingId: s.pathParameters['bookingId']!),
                   routes: [
                     GoRoute(
                       path: 'confirmed',
-                      builder: (_, _) => const PlaceholderScreen('Booking confirmed'),
+                      builder: (_, s) => BookingConfirmedScreen(
+                          bookingId: s.pathParameters['bookingId']!),
                     ),
                     GoRoute(
                       path: 'review',
-                      builder: (_, _) => const PlaceholderScreen('Review'),
+                      builder: (_, s) =>
+                          ReviewScreen(bookingId: s.pathParameters['bookingId']!),
                     ),
                   ],
                 ),
