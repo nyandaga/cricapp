@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/models/area.dart';
 import '../data/models/blocked_session.dart';
 import '../data/models/booking.dart';
+import '../data/models/fixture.dart';
 import '../data/models/ground.dart';
 import '../data/models/ground_addon.dart';
 import '../data/models/payout.dart';
@@ -116,6 +117,23 @@ final teamProvider = FutureProvider.family<Team, String>((ref, id) {
 final playingXiProvider = FutureProvider.family<PlayingXi, String>((ref, teamId) {
   ref.watch(dataRevisionProvider);
   return ref.watch(teamRepositoryProvider).getPlayingXi(teamId);
+});
+
+final fixturesProvider =
+    FutureProvider.family<List<Fixture>, String>((ref, teamId) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(fixtureRepositoryProvider).getFixtures(teamId);
+});
+
+final fixtureProvider = FutureProvider.family<Fixture, String>((ref, id) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(fixtureRepositoryProvider).getFixture(id);
+});
+
+final availabilityProvider =
+    FutureProvider.family<Map<String, Rsvp>, String>((ref, fixtureId) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(fixtureRepositoryProvider).getAvailability(fixtureId);
 });
 
 final preferenceProvider = FutureProvider<Preference>((ref) {

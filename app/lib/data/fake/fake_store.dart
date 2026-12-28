@@ -4,6 +4,7 @@ import '../../domain/pricing.dart';
 import '../models/area.dart';
 import '../models/blocked_session.dart';
 import '../models/booking.dart';
+import '../models/fixture.dart';
 import '../models/ground.dart';
 import '../models/ground_addon.dart';
 import '../models/payout.dart';
@@ -40,6 +41,10 @@ class FakeStore {
   final List<Payout> payouts = [];
   final List<Team> teams = [];
   final Map<String, PlayingXi> playingXis = {};
+  final List<Fixture> fixtures = [];
+
+  /// fixtureId -> userId -> answer.
+  final Map<String, Map<String, Rsvp>> availability = {};
   final Map<String, Preference> preferences = {};
 
   int _bookingSeq = 100;

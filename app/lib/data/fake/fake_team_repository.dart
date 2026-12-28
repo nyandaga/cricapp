@@ -126,6 +126,9 @@ class FakeTeamRepository implements TeamRepository {
     }
     final xi = _s.playingXis[teamId];
     if (xi != null) _s.playingXis[teamId] = xi.without(userId);
+    for (final f in _s.fixtures.where((f) => f.teamId == teamId)) {
+      _s.availability[f.id]?.remove(userId);
+    }
     return _s.teams[i] =
         t.copyWith(members: t.members.where((m) => m.userId != userId).toList());
   }

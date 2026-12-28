@@ -1,9 +1,11 @@
 import '../../core/config/business_config.dart';
 import '../../core/utils/dates.dart';
+import '../../core/utils/money.dart';
 import '../../domain/refund.dart';
 import '../models/area.dart';
 import '../models/blocked_session.dart';
 import '../models/booking.dart';
+import '../models/fixture.dart';
 import '../models/city.dart';
 import '../models/ground.dart';
 import '../models/ground_addon.dart';
@@ -41,6 +43,7 @@ class SeedData {
     _grounds(store);
     _reviews(store);
     _teams(store);
+    _fixtures(store);
     store.preferences[ravisId] = const Preference(
       ballType: BallType.leather,
       session: SessionPreference.morning,
@@ -512,6 +515,48 @@ class SeedData {
       'u-rahul',
       'u-deepak',
     );
+  }
+
+  // -------------------------------------------------------------- fixtures
+
+  static void _fixtures(FakeStore s) {
+    final today = dateOnly(s.now);
+    final ground = s.groundById(greenfieldId);
+    Fixture f(String id, String opponent, int days,
+        {FixtureStatus status = FixtureStatus.confirmed, bool home = true}) {
+      final d = today.add(Duration(days: days));
+      return Fixture(
+        id: id,
+        teamId: gladiatorsId,
+        opponent: opponent,
+        startAt: DateTime(d.year, d.month, d.day, 7),
+        venueName: ground.name,
+        venueAddress: ground.address,
+        mapLink:
+            'https://www.google.com/maps/search/?api=1&query=${ground.lat},${ground.lng}',
+        venueId: ground.id,
+        feePaise: rupees(400),
+        isHome: home,
+        status: status,
+      );
+    }
+
+    s.fixtures.addAll([
+      f('match-past', 'Manikonda Royals', -8, home: false),
+      f('match-next', 'Jubilee Hills Warriors', 6),
+      f('match-later', 'Secunderabad Kings', 13, status: FixtureStatus.pending),
+    ]);
+    // Ravi and Vikram have not replied yet.
+    s.availability['match-next'] = {
+      for (final id in [
+        'u-arjun', 'u-karthik', 'u-suresh', 'u-pranav', 'u-rohit', 'u-sai',
+        'u-venkat', 'u-imran', 'u-naveen',
+      ])
+        id: Rsvp.available,
+      'u-harsha': Rsvp.maybe,
+      'u-anil': Rsvp.maybe,
+      'u-faisal': Rsvp.out,
+    };
   }
 
   // ---------------------------------------------------------------- blocks

@@ -25,6 +25,8 @@ import '../../features/profile/screens/help_screen.dart';
 import '../../features/profile/screens/preferences_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/teams/screens/create_team_screen.dart';
+import '../../features/teams/screens/fixture_detail_screen.dart';
+import '../../features/teams/screens/fixture_form_screen.dart';
 import '../../features/teams/screens/join_team_screen.dart';
 import '../../features/teams/screens/playing_xi_editor_screen.dart';
 import '../../features/teams/screens/team_detail_screen.dart';
@@ -51,6 +53,9 @@ class AppRoutes {
   static const teamNew = '/teams/new';
   static const teamJoin = '/teams/join';
   static String teamEdit(String id) => '/teams/$id/edit';
+  static String matchNew(String teamId, {String? bookingId}) =>
+      '/teams/$teamId/matches/new${bookingId == null ? '' : '?booking=$bookingId'}';
+  static String match(String teamId, String id) => '/teams/$teamId/matches/$id';
   static String teamSquad(String id) => '/teams/$id?tab=squad';
   static String team(String id) => '/teams/$id';
   static String teamXi(String id) => '/teams/$id/xi';
@@ -208,6 +213,20 @@ final routerProvider = Provider<GoRouter>((ref) {
                       path: 'edit',
                       builder: (_, s) =>
                           TeamFormScreen(teamId: s.pathParameters['teamId']!),
+                    ),
+                    GoRoute(
+                      path: 'matches/new',
+                      builder: (_, s) => FixtureFormScreen(
+                        teamId: s.pathParameters['teamId']!,
+                        bookingId: s.uri.queryParameters['booking'],
+                      ),
+                    ),
+                    GoRoute(
+                      path: 'matches/:matchId',
+                      builder: (_, s) => FixtureDetailScreen(
+                        teamId: s.pathParameters['teamId']!,
+                        fixtureId: s.pathParameters['matchId']!,
+                      ),
                     ),
                     GoRoute(
                       path: 'xi',

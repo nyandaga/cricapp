@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/models/booking.dart';
+import '../data/models/fixture.dart';
 import '../data/models/ground.dart';
 import '../data/models/ground_addon.dart';
 import '../data/models/pricing_rule.dart';
@@ -166,6 +167,27 @@ class AppActions {
 
   Future<void> savePlayingXi(PlayingXi xi) async {
     await _ref.read(teamRepositoryProvider).savePlayingXi(xi);
+    _changed();
+  }
+
+  Future<Fixture> addFixture(Fixture fixture) async =>
+      _done(await _ref.read(fixtureRepositoryProvider).addFixture(fixture));
+
+  Future<void> setFixtureStatus(String id, FixtureStatus status) async {
+    await _ref.read(fixtureRepositoryProvider).setStatus(id, status);
+    _changed();
+  }
+
+  Future<void> deleteFixture(String id) async {
+    await _ref.read(fixtureRepositoryProvider).deleteFixture(id);
+    _changed();
+  }
+
+  Future<void> setAvailability(
+      String fixtureId, String userId, Rsvp? rsvp) async {
+    await _ref
+        .read(fixtureRepositoryProvider)
+        .setAvailability(fixtureId, userId, rsvp);
     _changed();
   }
 

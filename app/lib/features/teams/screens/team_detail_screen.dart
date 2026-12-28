@@ -7,11 +7,12 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../data/models/team.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/session_provider.dart';
+import '../widgets/matches_tab.dart';
 import '../widgets/overview_tab.dart';
 import '../widgets/squad_tab.dart';
 
 /// Tab positions on the team page.
-enum TeamTab { overview, squad }
+enum TeamTab { overview, squad, matches }
 
 class TeamDetailScreen extends ConsumerWidget {
   const TeamDetailScreen({
@@ -47,14 +48,22 @@ class TeamDetailScreen extends ConsumerWidget {
             labelColor: Colors.white,
             unselectedLabelColor: Colors.white70,
             indicatorColor: Colors.white,
-            tabs: [Tab(text: 'Overview'), Tab(text: 'Squad')],
+            tabs: [
+              Tab(text: 'Overview'),
+              Tab(text: 'Squad'),
+              Tab(text: 'Matches'),
+            ],
           ),
         ),
         body: AsyncValueView(
           value: team,
           onRetry: () => ref.invalidate(teamProvider(teamId)),
           data: (t) => TabBarView(
-            children: [OverviewTab(team: t), SquadTab(team: t)],
+            children: [
+              OverviewTab(team: t),
+              SquadTab(team: t),
+              MatchesTab(team: t),
+            ],
           ),
         ),
       ),

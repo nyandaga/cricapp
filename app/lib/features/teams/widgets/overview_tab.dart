@@ -11,10 +11,12 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../../data/models/playing_xi.dart';
 import '../../../data/models/team.dart';
+import '../../../domain/fixtures.dart';
 import '../../../domain/links.dart';
 import '../../../domain/team_messages.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/session_provider.dart';
+import 'matches_tab.dart';
 
 class OverviewTab extends ConsumerWidget {
   const OverviewTab({super.key, required this.team});
@@ -76,6 +78,8 @@ class OverviewTab extends ConsumerWidget {
                 : null,
           ),
         ),
+        const SectionHeader('Next match'),
+        _NextMatch(team: team),
         SectionHeader('Default playing XI',
             actionLabel: canManage ? 'Edit' : null,
             onAction: () => context.push(AppRoutes.teamXi(team.id))),
@@ -86,6 +90,34 @@ class OverviewTab extends ConsumerWidget {
         ),
         const SizedBox(height: 24),
       ],
+    );
+  }
+}
+
+class _NextMatch extends ConsumerWidget {
+  const _NextMatch({required this.team});
+
+  final Team team;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return AsyncValueView(
+      value: ref.watch(fixturesProvider(team.id)),
+      onRetry: () => ref.invalidate(fixturesProvider(team.id)),
+      data: (all) {
+        final next = nextFixture(all, ref.watch(nowProvider));
+        if (next == null) return const Text('No matches planned.');
+        final answers =
+            ref.watch(availabilityProvider(next.id)).asData?.value;
+        String? footer;
+        if (answers != null) {
+          final c =
+              countReplies(team.members.map((m) => m.userId), answers);
+          footer = '${c.available} in · ${c.maybe} maybe · '
+              '${c.noReply} yet to reply';
+        }
+        return FixtureCard(fixture: next, footer: footer);
+      },
     );
   }
 }

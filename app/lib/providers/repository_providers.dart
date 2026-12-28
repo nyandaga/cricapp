@@ -1,12 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/fake/fake_booking_repository.dart';
+import '../data/fake/fake_fixture_repository.dart';
 import '../data/fake/fake_ground_repository.dart';
 import '../data/fake/fake_misc_repositories.dart';
 import '../data/fake/fake_store.dart';
 import '../data/fake/fake_team_repository.dart';
 import '../data/fake/seed_data.dart';
 import '../data/repositories/booking_repository.dart';
+import '../data/repositories/fixture_repository.dart';
 import '../data/repositories/ground_repository.dart';
 import '../data/repositories/payout_repository.dart';
 import '../data/repositories/preference_repository.dart';
@@ -33,6 +35,10 @@ final bookingRepositoryProvider = Provider<BookingRepository>(
 
 final teamRepositoryProvider = Provider<TeamRepository>(
   (ref) => FakeTeamRepository(ref.watch(_fakeStoreProvider)),
+);
+
+final fixtureRepositoryProvider = Provider<FixtureRepository>(
+  (ref) => FakeFixtureRepository(ref.watch(_fakeStoreProvider)),
 );
 
 final preferenceRepositoryProvider = Provider<PreferenceRepository>(

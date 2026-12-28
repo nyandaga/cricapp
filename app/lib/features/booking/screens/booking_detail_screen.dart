@@ -16,6 +16,7 @@ import '../../../domain/refund.dart';
 import '../../../providers/actions_provider.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/repository_providers.dart';
+import '../../../providers/session_provider.dart';
 import '../widgets/booking_widgets.dart';
 
 class BookingDetailScreen extends ConsumerWidget {
@@ -184,6 +185,8 @@ class _BodyState extends ConsumerState<_Body> {
           icon: const Icon(Icons.stadium_outlined),
           label: const Text('View ground'),
         ),
+        if (b.teamId != null && b.status == BookingStatus.confirmed)
+          _BookingMatch(booking: b),
         if (canCancel) ...[
           const SizedBox(height: 12),
           FilledButton(
@@ -217,6 +220,39 @@ class _BodyState extends ConsumerState<_Body> {
             ),
         ],
       ],
+    );
+  }
+}
+
+/// Lets a captain turn this booking into a team match.
+class _BookingMatch extends ConsumerWidget {
+  const _BookingMatch({required this.booking});
+
+  final Booking booking;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final teamId = booking.teamId!;
+    final team = ref.watch(teamProvider(teamId)).asData?.value;
+    final fixtures = ref.watch(fixturesProvider(teamId)).asData?.value;
+    if (team == null || fixtures == null) return const SizedBox.shrink();
+    final existing =
+        fixtures.where((f) => f.bookingId == booking.id).firstOrNull;
+    final userId = ref.watch(sessionProvider).user?.id;
+    if (existing == null && !team.canManage(userId)) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: OutlinedButton.icon(
+        key: const Key('booking-match'),
+        onPressed: () => context.go(existing == null
+            ? AppRoutes.matchNew(teamId, bookingId: booking.id)
+            : AppRoutes.match(teamId, existing.id)),
+        icon: const Icon(Icons.sports_cricket_outlined),
+        label: Text(
+            existing == null ? 'Add match for this booking' : 'View match'),
+      ),
     );
   }
 }
