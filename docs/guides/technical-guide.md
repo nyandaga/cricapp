@@ -80,12 +80,12 @@ lib/
   core/        router, theme, config (business constants), utils, shared widgets
   data/
     models/         immutable data classes
-    repositories/   abstract interfaces (Ground, Booking, Team, Fixture, Fee, Player, Preference, Payout)
+    repositories/   abstract interfaces (Ground, Booking, Team, Fixture, Fee, Player, Scoring, Preference, Payout)
     fake/           in-memory implementations + seed_data.dart
     supabase/       (Target) Supabase implementations
   domain/      pure business rules: availability, pricing, refunds, owner stats,
                fixtures, fees, team rules, team sheet, team messages, links,
-               player stats, logo colours
+               player stats, logo colours, ball-by-ball scoring
   providers/   Riverpod providers (repositories, session, app mode, booking draft)
   features/<feature>/screens|widgets
 ```
@@ -106,6 +106,7 @@ Screen (widget)  →  Riverpod provider / controller  →  Repository interface 
 - Cross-screen state: `bookingDraftProvider` (`Notifier<BookingDraft>`) holds ground, date, session, ball type, add-ons and team while the user moves through the booking screens.
 - `AppActions` bumps `dataRevisionProvider` after each mutation so the data providers refresh.
 - Pictures are chosen with `image_picker` through `imagePickerProvider`, and a logo's colour is read by `logoColourProvider` (override both in tests). Only the file path is kept.
+- A scored match stores only its events (`MatchScoring`); `domain/scoring.dart` replays them into the score, so undo is removing events. `AppActions.saveScoring` writes the result and player figures when the match finishes.
 - Links to other apps go through `linkOpenerProvider` (override it in tests); `core/widgets/open_link.dart` copies the text to the clipboard if nothing can open it.
 - Always render all three `AsyncValue` states: loading, error (with retry), data.
 

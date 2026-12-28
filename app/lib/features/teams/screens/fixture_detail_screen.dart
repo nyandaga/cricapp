@@ -15,6 +15,7 @@ import '../../../data/models/team.dart';
 import '../../../data/models/team_member.dart';
 import '../../../domain/fixtures.dart';
 import '../../../domain/links.dart';
+import '../../../domain/scoring.dart';
 import '../../../domain/stats.dart';
 import '../../../domain/team_messages.dart';
 import '../../../providers/actions_provider.dart';
@@ -99,6 +100,7 @@ class _Body extends ConsumerWidget {
         ? null
         : ref.watch(bookingProvider(fixture.bookingId!)).asData?.value;
     final f = fixture;
+    final scoring = ref.watch(scoringProvider(f.id)).asData?.value;
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -159,7 +161,36 @@ class _Body extends ConsumerWidget {
             icon: const Icon(Icons.currency_rupee),
             label: const Text('Collect match fee'),
           ),
-        if (canRecordFigures(f, ref.watch(nowProvider)))
+        const SectionHeader('Scoring'),
+        if (scoring != null) ...[
+          Builder(builder: (context) {
+            final state = MatchState(scoring);
+            final result = matchResult(scoring, state,
+                homeName: team.name, awayName: f.opponent);
+            return Text(
+              result?.text ??
+                  'In progress: ${scoreText(state.current)}',
+              key: const Key('score-line'),
+              style: theme.textTheme.titleMedium,
+            );
+          }),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            key: const Key('open-scorecard'),
+            onPressed: () => context.push(AppRoutes.matchScore(team.id, f.id)),
+            icon: const Icon(Icons.scoreboard_outlined),
+            label: const Text('View scorecard'),
+          ),
+        ] else if (canManage && f.status != FixtureStatus.declined)
+          FilledButton.icon(
+            key: const Key('start-scoring'),
+            onPressed: () => context.push(AppRoutes.scoreSetup(team.id, f.id)),
+            icon: const Icon(Icons.sports_cricket),
+            label: const Text('Start scoring'),
+          )
+        else
+          const Text('Not scored yet.'),
+        if (scoring == null && canRecordFigures(f, ref.watch(nowProvider)))
           Scorecard(team: team, fixture: f, userId: userId),
         _TeamSheet(
             team: team, fixture: f, answers: answers, canManage: canManage),

@@ -33,7 +33,8 @@ class PlayerOverviewTab extends ConsumerWidget {
       for (final t in teams)
         for (final f in ref.watch(fixturesProvider(t.id)).asData?.value ??
             const <Fixture>[])
-          if (f.startAt.isAfter(now) && f.status != FixtureStatus.declined)
+          if (f.startAt.isAfter(now) && f.status != FixtureStatus.declined &&
+              f.result == null)
             (t, f)
     ]..sort((a, b) => a.$2.startAt.compareTo(b.$2.startAt));
 

@@ -9,6 +9,7 @@ import '../models/fixture.dart';
 import '../models/ground.dart';
 import '../models/ground_addon.dart';
 import '../models/match_performance.dart';
+import '../models/match_scoring.dart';
 import '../models/payout.dart';
 import '../models/player_profile.dart';
 import '../models/playing_xi.dart';
@@ -55,6 +56,7 @@ class FakeStore {
   final Map<String, Preference> preferences = {};
   final Map<String, PlayerProfile> profiles = {};
   final List<MatchPerformance> performances = [];
+  final Map<String, MatchScoring> scorings = {};
 
   int _bookingSeq = 100;
   int _idSeq = 0;

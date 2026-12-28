@@ -29,7 +29,8 @@ A platform where cricketers organise their teams and book cricket grounds (and r
 8. **Add-ons at booking** (simple): balls, umpire, scorer, drinking water, etc. as priced add-ons per ground (no separate store/marketplace).
 9. **Post-match**: rate ground, rate opponent (optional).
 10. **Team management** (added 2026-12-28): join codes, matches and availability, per-match XI, match fee tracking over UPI, team grounds. See `../prototype/team-features-spec.md`.
-11. **Player page** (added 2026-12-28): details, stats and records from figures typed in after a match. Ball-by-ball scoring stays in Phase 1.5. See `../prototype/player-page-spec.md`.
+11. **Player page** (added 2026-12-28): details, stats and records from figures typed in after a match. See `../prototype/player-page-spec.md`.
+12. **Ball-by-ball scoring** (added 2026-12-28, brought forward from Phase 1.5): online or offline sync is still to come. See `../prototype/scoring-spec.md`.
 
 ## 5. Phase 1.5 (fast follow, still pre-"social")
 - Manual/online **scorer** (online first; offline sync later), basic team and player stats.

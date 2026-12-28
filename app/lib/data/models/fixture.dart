@@ -69,9 +69,15 @@ class Fixture {
   /// Set after the match is played.
   final MatchResult? result;
 
-  Fixture copyWith({String? id, FixtureStatus? status, MatchResult? result}) =>
+  Fixture copyWith({String? id, FixtureStatus? status}) =>
+      _copy(id ?? this.id, status ?? this.status, result);
+
+  /// A null [value] clears the result.
+  Fixture withResult(MatchResult? value) => _copy(id, status, value);
+
+  Fixture _copy(String id, FixtureStatus status, MatchResult? result) =>
       Fixture(
-        id: id ?? this.id,
+        id: id,
         teamId: teamId,
         opponent: opponent,
         startAt: startAt,
@@ -81,9 +87,9 @@ class Fixture {
         format: format,
         feePaise: feePaise,
         isHome: isHome,
-        status: status ?? this.status,
+        status: status,
         venueId: venueId,
         bookingId: bookingId,
-        result: result ?? this.result,
+        result: result,
       );
 }

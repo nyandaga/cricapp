@@ -106,6 +106,18 @@ The landing page after login.
 | PLY-5 | Records | Best score and figures, milestones, leaders of the primary team | ✅ starts empty |
 | TEAM-8 | Logo and colours | Captain or vice-captain uploads a logo (colour picked from it) or chooses team and accent colours | ✅ |
 
+### 4.3.3 Ball-by-ball scoring
+| ID | Feature | Rules | Prototype |
+|---|---|---|---|
+| SCR-1 | Set up | Manager only. Overs, players (2–11 a side), opponent names, toss. | ✅ |
+| SCR-2 | Score a ball | Runs, wide, no ball, bye, leg bye, penalty and the wicket types. A wide or no ball adds one run and is bowled again. | ✅ |
+| SCR-3 | Laws applied | Strike changes on odd runs and at the end of an over; no bowler bowls two overs running; a no ball gives a free hit; only bowled, caught, LBW, stumped and hit wicket count for the bowler. | ✅ |
+| SCR-4 | Corrections | Undo ball by ball, swap strike, change bowler, retire hurt or out, change overs, end innings | ✅ |
+| SCR-5 | Match centre | Summary, Scorecard and Commentary while the match is on and after; share on WhatsApp | ◐ on the scorer's phone only |
+| SCR-6 | Result | Won, lost or tied with the margin; our players' figures feed Stats and Records | ✅ |
+
+Not included: DLS, super overs, powerplays, bowler over limits, wagon wheel, charts.
+
 ### 4.4 Ground discovery
 | ID | Feature | Rules | Prototype |
 |---|---|---|---|

@@ -5,6 +5,7 @@ import '../data/models/fixture.dart';
 import '../data/models/ground.dart';
 import '../data/models/ground_addon.dart';
 import '../data/models/match_performance.dart';
+import '../data/models/match_scoring.dart';
 import '../data/models/player_profile.dart';
 import '../data/models/pricing_rule.dart';
 import '../data/models/playing_xi.dart';
@@ -13,6 +14,7 @@ import '../data/models/team.dart';
 import '../data/models/team_ground.dart';
 import '../data/models/team_member.dart';
 import '../data/repositories/booking_repository.dart';
+import '../domain/scoring.dart';
 import 'data_providers.dart';
 import 'repository_providers.dart';
 import 'session_provider.dart';
@@ -238,6 +240,35 @@ class AppActions {
 
   Future<void> setMatchResult(String fixtureId, MatchResult result) async {
     await _ref.read(fixtureRepositoryProvider).setResult(fixtureId, result);
+    _changed();
+  }
+
+  /// Saves a scored match. Its result and our players' figures are filled in
+  /// when it finishes, and taken back if an undo reopens it.
+  Future<void> saveScoring(MatchScoring next,
+      {required String homeName, required String awayName}) async {
+    final repo = _ref.read(scoringRepositoryProvider);
+    final previous = await repo.getScoring(next.fixtureId);
+    final wasFinished = previous != null && MatchState(previous).finished;
+    final state = MatchState(next);
+    final result =
+        matchResult(next, state, homeName: homeName, awayName: awayName);
+    await repo.saveScoring(next,
+        figures: result != null
+            ? performancesFrom(next, state)
+            : wasFinished
+                ? const []
+                : null);
+    if (result != null || wasFinished) {
+      await _ref
+          .read(fixtureRepositoryProvider)
+          .setResult(next.fixtureId, result?.result);
+    }
+    _changed();
+  }
+
+  Future<void> deleteScoring(String fixtureId) async {
+    await _ref.read(scoringRepositoryProvider).deleteScoring(fixtureId);
     _changed();
   }
 

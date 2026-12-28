@@ -34,5 +34,6 @@ class MatchPerformance {
   final int stumpings;
   final int runOuts;
 
-  bool get bowled => ballsBowled > 0;
+  /// Wides and no balls alone still count as having bowled.
+  bool get bowled => ballsBowled > 0 || runsConceded > 0 || wickets > 0;
 }

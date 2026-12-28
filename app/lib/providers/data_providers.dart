@@ -8,6 +8,7 @@ import '../data/models/fixture.dart';
 import '../data/models/ground.dart';
 import '../data/models/ground_addon.dart';
 import '../data/models/match_performance.dart';
+import '../data/models/match_scoring.dart';
 import '../data/models/player_profile.dart';
 import '../data/models/payout.dart';
 import '../data/models/playing_xi.dart';
@@ -205,6 +206,12 @@ final matchPerformancesProvider =
     FutureProvider.family<List<MatchPerformance>, String>((ref, fixtureId) {
   ref.watch(dataRevisionProvider);
   return ref.watch(playerRepositoryProvider).getMatchPerformances(fixtureId);
+});
+
+final scoringProvider =
+    FutureProvider.family<MatchScoring?, String>((ref, fixtureId) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(scoringRepositoryProvider).getScoring(fixtureId);
 });
 
 final preferenceProvider = FutureProvider<Preference>((ref) {

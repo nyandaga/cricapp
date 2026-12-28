@@ -46,7 +46,7 @@ class Scorecard extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SectionHeader('Scorecard'),
+        const SectionHeader('Match figures (without scoring)'),
         if (canManage)
           Wrap(
             spacing: 8,

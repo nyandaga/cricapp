@@ -25,6 +25,9 @@ import '../../features/profile/screens/help_screen.dart';
 import '../../features/profile/screens/preferences_screen.dart';
 import '../../features/profile/screens/profile_edit_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
+import '../../features/scoring/screens/match_centre_screen.dart';
+import '../../features/scoring/screens/scorer_screen.dart';
+import '../../features/scoring/screens/scoring_setup_screen.dart';
 import '../../features/teams/screens/create_team_screen.dart';
 import '../../features/teams/screens/figures_screen.dart';
 import '../../features/teams/screens/fixture_detail_screen.dart';
@@ -74,6 +77,12 @@ class AppRoutes {
 
   /// The same screen opened from Home, so that saving returns there.
   static const homeDetails = '/home/details';
+  static String matchScore(String teamId, String id) =>
+      '/teams/$teamId/matches/$id/score';
+  static String scoreSetup(String teamId, String id) =>
+      '/teams/$teamId/matches/$id/score/setup';
+  static String scorer(String teamId, String id) =>
+      '/teams/$teamId/matches/$id/score/live';
   static String matchFigures(String teamId, String id, String userId) =>
       '/teams/$teamId/matches/$id/figures/$userId';
   static const help = '/profile/help';
@@ -261,6 +270,29 @@ final routerProvider = Provider<GoRouter>((ref) {
                         fixtureId: s.pathParameters['matchId']!,
                       ),
                       routes: [
+                        GoRoute(
+                          path: 'score',
+                          builder: (_, s) => MatchCentreScreen(
+                            teamId: s.pathParameters['teamId']!,
+                            fixtureId: s.pathParameters['matchId']!,
+                          ),
+                          routes: [
+                            GoRoute(
+                              path: 'setup',
+                              builder: (_, s) => ScoringSetupScreen(
+                                teamId: s.pathParameters['teamId']!,
+                                fixtureId: s.pathParameters['matchId']!,
+                              ),
+                            ),
+                            GoRoute(
+                              path: 'live',
+                              builder: (_, s) => ScorerScreen(
+                                teamId: s.pathParameters['teamId']!,
+                                fixtureId: s.pathParameters['matchId']!,
+                              ),
+                            ),
+                          ],
+                        ),
                         GoRoute(
                           path: 'figures/:userId',
                           builder: (_, s) => FiguresScreen(

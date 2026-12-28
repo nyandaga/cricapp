@@ -52,3 +52,14 @@ Spec: `player-page-spec.md`. Done: player details and photo, Home as player page
 - Tried on Emu_Pixel_6a: photo from gallery, age, primary team, logo upload
   (colour picked from it), batting figures reaching Stats and Records. Not tried
   there: camera capture, bowling entry (covered by widget test).
+
+## Ball-by-ball scoring (2026-12-28)
+
+Spec: `scoring-spec.md`. Done: setup, scorer, Summary / Scorecard / Commentary,
+result and player figures.
+
+- `flutter analyze`: no issues. `flutter test`: 87 tests pass, including a full
+  one-over match. Debug APK builds.
+- Tried on Emu_Pixel_6a: setup, choosing players, runs, wide, no ball, a wicket
+  and the three tabs mid-innings. The second innings and result are covered by
+  the widget test, not tried on the emulator.

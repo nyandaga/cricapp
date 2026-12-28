@@ -122,7 +122,7 @@ String? performanceError(MatchPerformance p) {
     return 'Fours and sixes add up to more than the runs.';
   }
   if (p.wickets > 10) return 'A bowler cannot take more than 10 wickets.';
-  if (!p.bowled && (p.wickets > 0 || p.runsConceded > 0 || p.maidens > 0)) {
+  if (p.ballsBowled == 0 && (p.wickets > 0 || p.runsConceded > 0 || p.maidens > 0)) {
     return 'Enter the overs bowled.';
   }
   if (p.wickets > p.ballsBowled) return 'More wickets than balls bowled.';

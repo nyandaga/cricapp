@@ -62,8 +62,10 @@ You can also switch between the two sides without logging out:
   fee, no commission).
 
 - **Player page** (Home): tap the pencil to add a photo, age and primary team.
-  For stats, open Gladiators → Matches → *Manikonda Royals* → Scorecard → Add.
+  For typed-in stats, open Gladiators → Matches → *Manikonda Royals* → Match figures → Add.
   Spec: `docs/prototype/player-page-spec.md`.
+- **Scoring**: Gladiators → Matches → *Jubilee Hills Warriors* → **Start scoring**.
+  Spec: `docs/prototype/scoring-spec.md`.
 - **Teams**: Gladiators → Matches → *Jubilee Hills Warriors*: set
   availability, **Pick XI**, **Send to group**, **Collect match fee**.
 - **Join a team**: Teams → Join with code → `MIYA24`.

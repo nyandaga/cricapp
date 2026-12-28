@@ -51,7 +51,7 @@ The bar at the bottom of the screen has five tabs:
 
 ### Your player page
 - **Add your details:** tap the pencil on Home (or **Profile → My details**). Enter your name, age, playing role, batting and bowling style, add a photo and choose your **primary team**. Your page takes that team's colours.
-- **Add your figures:** after a match has started, open it under **Teams → your team → Matches** and use **Scorecard → Add**. Captains can set the result and enter anyone's figures; you can enter your own.
+- **Add your figures:** for a match that was not scored ball by ball, open it under **Teams → your team → Matches** once it has started and use **Match figures → Add**. Captains can set the result and enter anyone's figures; you can enter your own.
 - **Stats** adds them up, with filters for format, year, team, opponent and ground. **Records** shows your best score and figures, milestones and your team's leaders.
 - Stats are only as accurate as what is typed in. In this prototype they stay on your phone and reset when the app restarts.
 
@@ -95,6 +95,14 @@ Open a team to see four tabs: **Overview**, **Squad**, **Matches** and **Fees**.
 - **Match XI:** open a match and tap **Pick XI**. It starts from the default, without players marked Out.
 
 Drag to set the batting order, mark **one captain** and **one wicket-keeper**, choose up to **4 substitutes**, and save. From the match you can then **Send to group**.
+
+### Score a match (captains)
+1. Open the match and tap **Start scoring**. Set the overs, who is playing, the opponents' names (or leave blank to number them) and the toss.
+2. Choose the striker, non-striker and bowler, then tap a button for each ball: runs, **OUT**, **WD**, **NB**, **BYE** or **LB**.
+3. **Undo** takes back the last ball. You can also swap strike, change bowler, retire a batter, add penalty runs, change the overs or end the innings.
+4. After the first innings, tap **Start second innings**. The result is worked out for you, and our players' figures go into their Stats and Records.
+
+**View scorecard** on the match page has three tabs, **Summary**, **Scorecard** and **Commentary**, and a button to share the score on WhatsApp. In this prototype the score is on the scorer's phone only and is lost if the app closes.
 
 ### Match fees
 - Captains tap **Raise a fee** (or **Collect match fee** on a match), then **Remind** and **Mark paid**.

@@ -6,6 +6,7 @@ import '../data/fake/fake_fixture_repository.dart';
 import '../data/fake/fake_ground_repository.dart';
 import '../data/fake/fake_misc_repositories.dart';
 import '../data/fake/fake_player_repository.dart';
+import '../data/fake/fake_scoring_repository.dart';
 import '../data/fake/fake_store.dart';
 import '../data/fake/fake_team_repository.dart';
 import '../data/fake/seed_data.dart';
@@ -15,6 +16,7 @@ import '../data/repositories/fixture_repository.dart';
 import '../data/repositories/ground_repository.dart';
 import '../data/repositories/payout_repository.dart';
 import '../data/repositories/player_repository.dart';
+import '../data/repositories/scoring_repository.dart';
 import '../data/repositories/preference_repository.dart';
 import '../data/repositories/team_repository.dart';
 
@@ -51,6 +53,10 @@ final feeRepositoryProvider = Provider<FeeRepository>(
 
 final playerRepositoryProvider = Provider<PlayerRepository>(
   (ref) => FakePlayerRepository(ref.watch(_fakeStoreProvider)),
+);
+
+final scoringRepositoryProvider = Provider<ScoringRepository>(
+  (ref) => FakeScoringRepository(ref.watch(_fakeStoreProvider)),
 );
 
 final preferenceRepositoryProvider = Provider<PreferenceRepository>(
