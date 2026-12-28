@@ -58,7 +58,7 @@
   <div class="wrap">
     <h1>CricNation – Architecture</h1>
     <p>Start here if you are new to the codebase. How the pieces fit, where code lives, and how a booking flows through the system.</p>
-    <span class="tag">v0.1 · 21 Dec 2026 · Prototype stage</span>
+    <span class="tag">v0.2 · 28 Dec 2026 · Prototype stage</span>
   </div>
 </header>
 
@@ -83,7 +83,7 @@
     <!-- 1 -->
     <section id="overview">
       <h2>1. Overview</h2>
-      <p class="lead">CricNation is a ground-booking marketplace for amateur cricket, launching in Hyderabad.</p>
+      <p class="lead">CricNation is a ground-booking marketplace for amateur cricket, launching in Hyderabad, with team management: squad, matches, availability, team sheets, match fees and team grounds.</p>
       <p><b>Two sides of the marketplace, one app.</b> Players and captains find and book full-size cricket grounds; ground owners manage sessions, prices and bookings in <b>Owner mode</b> of the same Flutter app. CricNation staff use a separate <b>admin web portal</b>.</p>
       <ul class="tight">
         <li><b>Front end:</b> Flutter (Android first, iOS later), Riverpod for state, go_router for navigation.</li>
@@ -153,6 +153,7 @@
       </div>
       <div class="legend"><span class="l-now">Built (prototype)</span><span class="l-target">Not built yet</span><span class="l-ext">Service inside Supabase / external</span></div>
       <p class="caption">The app never talks to Razorpay's server API directly; it only opens Razorpay's checkout UI. Orders, verification and refunds happen in Edge Functions.</p>
+      <div class="callout"><b>What the prototype does reach today:</b> other apps on the phone. Using <code>url_launcher</code>, it opens WhatsApp (invites, availability polls, nudges, team sheets, fee reminders), a UPI app (match fees) and maps (directions). If nothing can open a link, the text is copied to the clipboard. Nothing comes back into the app: availability and "paid" are entered by hand.</div>
     </section>
 
     <!-- 3 -->
@@ -167,6 +168,8 @@
         <tr><td>Payment</td><td>Simulated sheet with "Simulate failure"</td><td>Razorpay order + checkout + signed webhook</td></tr>
         <tr><td>Notifications</td><td>Dashboard alert cards only</td><td>FCM push + WhatsApp/SMS</td></tr>
         <tr><td>Maps</td><td>Placeholder panel</td><td><code>google_maps_flutter</code></td></tr>
+        <tr><td>Availability replies</td><td>Poll shared on WhatsApp; answers entered in the app</td><td>Players answer from their own phones (needs the backend)</td></tr>
+        <tr><td>Match fees</td><td>Ledger in the app; UPI link to the treasurer; marked paid by hand</td><td>To be decided</td></tr>
         <tr><td>Admin</td><td>None</td><td>Flutter web portal</td></tr>
       </table>
     </section>
@@ -185,11 +188,11 @@
 
             <rect x="40" y="114" width="640" height="64" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
             <text x="60" y="140" font-weight="700" fill="#0B1F3A" font-size="15">State: providers/ (Riverpod)</text>
-            <text x="60" y="162" fill="#5b6475">FutureProviders for reads · AsyncNotifier controllers · bookingDraftProvider</text>
+            <text x="60" y="162" fill="#5b6475">FutureProviders for reads · writes through appActionsProvider · bookingDraftProvider</text>
 
             <rect x="40" y="208" width="640" height="64" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
             <text x="60" y="234" font-weight="700" fill="#0B1F3A" font-size="15">Contracts: data/repositories/ (abstract)</text>
-            <text x="60" y="256" fill="#5b6475">AuthRepository · GroundRepository · BookingRepository · TeamRepository · OwnerRepository</text>
+            <text x="60" y="256" fill="#5b6475">Ground · Booking · Team · Fixture · Fee · Preference · Payout repositories</text>
 
             <rect x="40" y="306" width="300" height="70" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
             <text x="60" y="334" font-weight="700" fill="#0B1F3A" font-size="15">data/fake/ <tspan fill="#2E8B57" font-size="12">NOW</tspan></text>
@@ -202,10 +205,10 @@
             <rect x="730" y="114" width="200" height="158" rx="10" fill="#fbe8eb" stroke="#C8102E" stroke-width="1.5"/>
             <text x="830" y="142" text-anchor="middle" font-weight="700" fill="#0B1F3A" font-size="15">domain/</text>
             <text x="830" y="164" text-anchor="middle" fill="#5b6475">pure Dart, no Flutter</text>
-            <text x="830" y="192" text-anchor="middle">availability</text>
-            <text x="830" y="212" text-anchor="middle">pricing</text>
-            <text x="830" y="232" text-anchor="middle">commission</text>
-            <text x="830" y="252" text-anchor="middle">refund policy</text>
+            <text x="830" y="192" text-anchor="middle">availability · pricing</text>
+            <text x="830" y="212" text-anchor="middle">refunds · owner stats</text>
+            <text x="830" y="232" text-anchor="middle">fixtures · fees · team rules</text>
+            <text x="830" y="252" text-anchor="middle">team sheet · messages · links</text>
           </g>
           <path d="M360 84 L360 112" stroke="#5b6475" marker-end="url(#arr2)"/>
           <path d="M360 178 L360 206" stroke="#5b6475" marker-end="url(#arr2)"/>
@@ -236,21 +239,21 @@
 │   │   ├── core/
 │   │   │   ├── config/          business_config.dart (fee, commission, refund tiers)
 │   │   │   ├── router/          app_router.dart (all routes + auth redirect)
-│   │   │   ├── theme/           app_theme.dart (navy / red / green)
+│   │   │   ├── theme/           app_theme.dart (pitch green / cream / red)
 │   │   │   ├── utils/           money.dart, dates.dart
 │   │   │   └── widgets/         shared widgets
 │   │   ├── data/
-│   │   │   ├── models/          Ground, Booking, Team, PlayingXi, Payout …
+│   │   │   ├── models/          Ground, Booking, Team, Fixture, FeeDue …
 │   │   │   ├── repositories/    abstract interfaces
 │   │   │   ├── fake/            Fake* + seed_data.dart        (NOW)
 │   │   │   └── supabase/        Supabase* implementations     (NEXT)
-│   │   ├── domain/              availability, pricing, commission, refunds
+│   │   ├── domain/              booking rules, team rules, messages, links
 │   │   ├── providers/           Riverpod providers + controllers
 │   │   └── features/
 │   │       ├── auth/  home/  grounds/  booking/
 │   │       ├── teams/  profile/  owner/
 │   │       └── &lt;feature&gt;/screens, &lt;feature&gt;/widgets
-│   └── test/  domain/ (unit) · widget/ (flow smoke test)
+│   └── test/  domain/ · data/ (unit) · widget/ (screen flows)
 ├── portal/                      admin web portal                (NEXT)
 ├── supabase/                    migrations, functions, RLS       (NEXT)
 └── docs/                        research, prototype brief, guides</code></pre>
@@ -304,10 +307,11 @@
             <path d="M246 392 C 290 392, 300 260, 300 210" stroke="#5b6475" fill="none" stroke-dasharray="3 3" marker-end="url(#arr3)"/>
 
             <!-- teams column -->
-            <rect x="396" y="176" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="196">Team detail</text>
+            <rect x="396" y="176" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="196">Team (4 tabs)</text>
             <rect x="396" y="226" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="246">Playing XI</text>
             <rect x="396" y="276" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="296">Invite player</text>
-            <rect x="396" y="326" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="346">Create team</text>
+            <rect x="396" y="326" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="346">Create / edit</text>
+            <rect x="396" y="376" width="100" height="32" rx="7" fill="#fff" stroke="#8892a3"/><text x="446" y="396">Join with code</text>
             <path d="M410 150 L430 174" stroke="#5b6475" marker-end="url(#arr3)"/>
             <path d="M446 208 L446 224" stroke="#5b6475" marker-end="url(#arr3)"/>
             <path d="M480 208 C 510 240, 510 270, 498 288" stroke="#5b6475" fill="none" marker-end="url(#arr3)"/>
@@ -344,6 +348,17 @@
         </svg>
       </div>
       <p class="caption">The full route table with paths is in <code>docs/prototype/prototype-brief.md</code>, section 7. The dashed arrow: "View booking" on the confirmation screen opens Booking detail.</p>
+      <h3>Team screens</h3>
+      <table>
+        <tr><th>Path</th><th>Screen</th></tr>
+        <tr><td><code>/teams/new</code> · <code>/teams/join</code> · <code>/teams/:teamId/edit</code></td><td>Create, join with a code, edit</td></tr>
+        <tr><td><code>/teams/:teamId?tab=…</code></td><td>Team page: Overview, Squad, Matches, Fees</td></tr>
+        <tr><td><code>/teams/:teamId/xi</code></td><td>Default playing XI</td></tr>
+        <tr><td><code>/teams/:teamId/matches/new</code></td><td>Add a match (<code>?booking=</code> prefills from a ground booking)</td></tr>
+        <tr><td><code>/teams/:teamId/matches/:matchId</code> · <code>…/xi</code></td><td>Match and availability · XI for that match</td></tr>
+        <tr><td><code>/teams/:teamId/fees/new</code></td><td>Raise a match fee</td></tr>
+        <tr><td><code>/teams/:teamId/grounds</code></td><td>Saved team grounds</td></tr>
+      </table>
     </section>
 
     <!-- 7 -->
@@ -394,7 +409,7 @@
             <g>
               <rect x="490" y="20" width="210" height="92" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="490" y="20" width="210" height="24" rx="8" fill="#0B1F3A"/><rect x="490" y="36" width="210" height="8" fill="#0B1F3A"/>
               <text x="595" y="37" text-anchor="middle" fill="#fff" font-weight="700">team</text>
-              <text x="500" y="62">name, city_id, logo</text><text x="500" y="80">→ team_member (role)</text><text x="500" y="98">→ playing_xi → entries</text>
+              <text x="500" y="62">name, city_id, logo</text><text x="500" y="80">→ team_member (role)</text><text x="500" y="98">→ playing_xi · fixture · fee_due</text>
             </g>
             <g>
               <rect x="770" y="20" width="170" height="74" rx="8" fill="#fff" stroke="#0B1F3A"/><rect x="770" y="20" width="170" height="24" rx="8" fill="#0B1F3A"/><rect x="770" y="36" width="170" height="8" fill="#0B1F3A"/>
@@ -439,6 +454,16 @@
         </svg>
       </div>
       <p class="caption">Crow's foot = "many". Money columns are integer paise. Times are stored in UTC; each city/ground has a timezone. Matches, innings and ball events (Phase 1.5 scoring) attach to <code>booking</code> later.</p>
+      <h3>Team management models</h3>
+      <p>These exist as Dart models in the prototype and are not yet in <code>03-data-model.md</code>.</p>
+      <table>
+        <tr><th>Model</th><th>Holds</th><th>Linked to</th></tr>
+        <tr><td><code>Team</code>, <code>TeamMember</code></td><td>Join code, short name, treasurer UPI ID; role, phone, jersey</td><td>Team has members</td></tr>
+        <tr><td><code>Fixture</code></td><td>Opponent, time, venue, format, fee, home/away, status; availability is stored per player</td><td>Team; optionally a booking</td></tr>
+        <tr><td><code>PlayingXi</code></td><td>Starters, substitutes, captain, keeper</td><td>Team (default) or one fixture</td></tr>
+        <tr><td><code>FeeDue</code></td><td>Player, amount in paise, paid or due</td><td>Team; optionally a fixture</td></tr>
+        <tr><td><code>TeamGround</code></td><td>Name, address, map link, notes</td><td>Team</td></tr>
+      </table>
     </section>
 
     <!-- 8 -->
@@ -541,6 +566,9 @@
         <tr><td>Money as integer paise</td><td>No floating-point rounding errors</td><td>03-data-model</td></tr>
         <tr><td>Server recalculates all prices and refunds</td><td>The app can't be trusted with money</td><td>technical-guide §8</td></tr>
         <tr><td>Commission only on app bookings, 0% on owner's offline bookings</td><td>Reduces owners' reason to take bookings off-platform</td><td>06-commission-model-review</td></tr>
+        <tr><td>Match fees go straight to the treasurer's UPI ID; no platform fee</td><td>No payment gateway needed; the app cannot confirm payment, so a captain marks it</td><td>team-features-spec</td></tr>
+        <tr><td>WhatsApp, UPI and maps open as other apps</td><td>No backend or paid messaging service in the prototype</td><td>team-features-spec</td></tr>
+        <tr><td>Player phone numbers stored but never displayed</td><td>Captains can message players without the app listing numbers</td><td>team-features-spec</td></tr>
         <tr><td>Link to Laws of Cricket and DLS, don't reproduce</td><td>MCC / DLS content is licensed</td><td>01-mvp-scope §7</td></tr>
       </table>
     </section>
@@ -570,11 +598,12 @@
         <tr><td><a href="user-guide-players.md">user-guide-players.md</a></td><td>End users: players and captains</td></tr>
         <tr><td><a href="user-guide-ground-owners.md">user-guide-ground-owners.md</a></td><td>End users: ground owners</td></tr>
         <tr><td><a href="../prototype/prototype-brief.md">prototype/prototype-brief.md</a></td><td>Exact spec the prototype was built from (routes, seed data)</td></tr>
+        <tr><td><a href="../prototype/team-features-spec.md">prototype/team-features-spec.md</a></td><td>Team management features and who can do what</td></tr>
         <tr><td><a href="../first_week_research/">first_week_research/</a></td><td>MVP scope, roadmap, data model, tech stack, commission review</td></tr>
       </table>
     </section>
   </main>
 </div>
-<footer>CricNation · Architecture v0.1 · Update this page when the architecture changes (for example, when Supabase replaces the fake data layer).</footer>
+<footer>CricNation · Architecture v0.2 · Update this page when the architecture changes (for example, when Supabase replaces the fake data layer).</footer>
 </body>
 </html>

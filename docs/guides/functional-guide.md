@@ -1,6 +1,6 @@
 # CricNation – Functional Guide
 
-Status: v0.1 · 2026-12-21 · Audience: product, developers, testers, partners
+Status: v0.2 · 2026-12-28 · Audience: product, developers, testers, partners
 Related: [Technical Guide](technical-guide.md) · [Architecture (HTML)](architecture.html) · [Player Guide](user-guide-players.md) · [Ground Owner Guide](user-guide-ground-owners.md) · [MVP scope](../first_week_research/01-mvp-scope.md)
 
 This guide describes **what the app does and the rules it follows**. It covers the Phase 1 MVP and states, for each feature, how much of it the clickable prototype implements.
@@ -11,7 +11,7 @@ This guide describes **what the app does and the rules it follows**. It covers t
 
 ## 1. Product summary
 
-CricNation lets amateur cricket teams in Hyderabad **find, book and pay for full-size cricket grounds**, and lets ground owners **fill their sessions and get paid** without phone calls and WhatsApp chasing. Team management (squad, playing XI, preferences) supports the booking flow. Scoring, stats, community and streaming come in later phases.
+CricNation lets amateur cricket teams in Hyderabad **find, book and pay for full-size cricket grounds**, and lets ground owners **fill their sessions and get paid** without phone calls and WhatsApp chasing. Team management (squad, matches, availability, playing XI, match fees, team grounds) supports the booking flow. Scoring, stats, community and streaming come in later phases.
 
 **Launch focus:** Hyderabad, full-size leather-ball grounds, pricing per session (not per hour). The design is multi-city from day one.
 
@@ -30,6 +30,10 @@ CricNation lets amateur cricket teams in Hyderabad **find, book and pay for full
 | **Commission** | Percentage CricNation keeps from the owner's share on app bookings (placeholder 6%); 0% on the owner's own offline bookings |
 | **Offline (manual) booking** | A booking the owner enters for a customer who booked by phone or in person |
 | **Blocked session** | A session the owner has made unavailable (maintenance, private event) |
+| **Match** | A fixture on a team's list: opponent, date and time, venue, format, fee per player, home or away |
+| **Manager** | A team's captain or vice-captain |
+| **Match fee** | Money a player owes the team for a match, paid straight to the treasurer's UPI ID. Separate from ground booking payments. |
+| **Join code** | 6-character code that lets a player join a team |
 | **Playing XI** | The 11 starters of a team for a match, with batting order, captain and wicket-keeper, plus up to 4 substitutes |
 | **Payout** | Weekly transfer of the owner's earnings from app bookings |
 
@@ -38,7 +42,7 @@ CricNation lets amateur cricket teams in Hyderabad **find, book and pay for full
 | Role | Can do | Where |
 |---|---|---|
 | Player | Log in, set preferences, join teams, view bookings of their teams, rate grounds | Mobile app |
-| Captain | Everything a player can, plus create/edit teams, invite players, set Playing XI, book and cancel grounds | Mobile app |
+| Captain | Everything a player can, plus create/edit teams, invite and remove players, add matches, set the XI, raise fees, manage team grounds, book and cancel grounds. A vice-captain can do the team management actions too. | Mobile app |
 | Ground owner | Manage ground profile, sessions, prices, add-ons, blocked dates; see and manage bookings; add offline bookings; see payouts; reply to reviews | Mobile app, Owner mode |
 | Admin | Onboard grounds and owners, oversee bookings, handle disputes and refunds, view demand data | Admin web portal (not in prototype) |
 
@@ -66,11 +70,29 @@ Legend for **Prototype**: ✅ implemented with dummy data · ◐ partly (UI only
 ### 4.3 Teams and Playing XI
 | ID | Feature | Rules | Prototype |
 |---|---|---|---|
-| TEAM-1 | Create team | Name (unique per city), home area, logo. Creator becomes captain. | ✅ |
-| TEAM-2 | Invite players | Invite by phone number or share link; invitee accepts to join. Status: invited → active → left. | ◐ invite sheet, adds as "Invited" |
+| TEAM-1 | Create and edit team | Name (unique per city), short name, home area, logo, treasurer UPI ID and payee name. Creator becomes captain. | ◐ no logo upload |
+| TEAM-2 | Invite players | Invite by phone number or share link; invitee accepts to join. Status: invited → active → left. | ◐ adds as "Invited"; no SMS is sent |
 | TEAM-3 | Member roles | Captain, vice-captain, player, manager; playing role bat/bowl/AR/WK | ✅ |
 | TEAM-4 | Playing XI | Exactly 11 starters, up to 4 substitutes, exactly one captain and one wicket-keeper among starters, batting order 1–11. A team can save several XIs and mark one as default. | ✅ (one XI per team) |
 | TEAM-5 | Multiple teams | A player can be in several teams; booking asks which team it is for | ✅ |
+| TEAM-6 | Join with a code | Enter the team's 6-character code. The code can be shared on WhatsApp. | ✅ |
+| TEAM-7 | Squad | Jersey number, filter by role, WhatsApp a player, remove a player. The captain and yourself cannot be removed. | ✅ |
+
+### 4.3.1 Matches, team sheet, fees and grounds
+"Manager" means captain or vice-captain.
+
+| ID | Feature | Rules | Prototype |
+|---|---|---|---|
+| MAT-1 | Add a match | Manager only. Can be prefilled from a confirmed ground booking; warns if that booking is cancelled. Status: Confirmed, Awaiting opponent, Declined. | ✅ |
+| MAT-2 | Availability | Available, Maybe, Out or No reply. Players set their own; managers set anyone's. | ◐ players cannot reply from their own phones |
+| MAT-3 | Poll and nudges | Pre-filled WhatsApp messages to the group, or to players who have not replied | ✅ |
+| XI-1 | XI per match | Starts from the default XI without players marked Out; same rules as TEAM-4 | ✅ |
+| XI-2 | Share team sheet | Preview, then send to the group on WhatsApp | ✅ |
+| FEE-1 | Raise a fee | For the whole squad or players available for a match; nobody is charged twice for one match | ✅ |
+| FEE-2 | Ledger | Due, Paid and All filters with totals; mark paid and undo (by hand) | ✅ |
+| FEE-3 | Remind and pay | WhatsApp reminder with amount and UPI ID; players get a "Pay" button for their own fee that opens a UPI app | ◐ payment is not confirmed automatically |
+| GRD-T1 | Team grounds | Name, address, map link, notes; usable as a match venue | ✅ no map pin picker |
+| GRD-T2 | Directions and sharing | Opens the maps app; location can be shared on WhatsApp | ✅ |
 
 ### 4.4 Ground discovery
 | ID | Feature | Rules | Prototype |
@@ -161,7 +183,7 @@ pending_payment ───────────────► confirmed ─�
 Offline bookings start directly as `confirmed` with source "Offline".
 
 ### 5.6 Privacy
-- Player phone numbers are never shown to other players.
+- The app never shows another player's phone number. Managers can message players on WhatsApp, which reveals the number to the person sending.
 - Owners see the booking contact (captain name and phone) only for confirmed bookings at their ground.
 - Team and player stats (later phases) are public only for opted-in profiles and teams.
 
@@ -180,12 +202,14 @@ Offline bookings start directly as `confirmed` with source "Offline".
 
 1. **Captain books a ground:** Home → Grounds (pre-filtered) → Ground detail → Session → Add-ons → Checkout (choose team, pay) → Confirmation → appears in My bookings and the owner's calendar.
 2. **Captain cancels:** My bookings → booking → Cancel → refund preview → confirm → moves to Cancelled tab.
-3. **Captain prepares the team:** Teams → team → Playing XI → reorder, set captain and keeper → Save.
+3. **Captain prepares for a match:** Teams → team → Matches → add match → post the availability poll → enter replies → set the match XI → send the team sheet → raise fees.
 4. **Owner takes a phone booking:** Owner Dashboard → Add offline booking → details → Save → session shows Booked for everyone.
 5. **Owner blocks maintenance:** Calendar → free session → Block → reason → session shows Unavailable to players.
 6. **Owner checks money:** Payouts → week → bookings, commission and net amount.
 
 ## 8. Out of scope for MVP
+
+Players replying from their own phones, real invitations, payment confirmation and opponent requests between teams need a backend and are not in the prototype.
 
 Offline/BLE scoring, DLS, live streaming, social feed and profiles, video highlights, tournaments, workshops, health and emergency checks, equipment store and EMI, ground analytics (premium), ground leasing, coaching. See `02-roadmap.md` for when each is planned.
 

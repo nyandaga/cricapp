@@ -1,6 +1,6 @@
 # CricNation – Technical Guide
 
-Status: v0.1 · 2026-12-21 · Audience: developers working on the CricNation app
+Status: v0.2 · 2026-12-28 · Audience: developers working on the CricNation app
 Related: [Functional Guide](functional-guide.md) · [Architecture (HTML)](architecture.html) · [Prototype brief](../prototype/prototype-brief.md) · [Data model](../first_week_research/03-data-model.md)
 
 > **Where we are:** the app is at the **clickable prototype** stage. All data is fake and in memory. This guide describes both the prototype and the target (Phase 1) setup. Sections marked **(Target)** describe what we build next, not what exists today.
@@ -17,8 +17,8 @@ Related: [Functional Guide](functional-guide.md) · [Architecture (HTML)](archit
 | Data | In-memory fake repositories with seed data | Supabase (Postgres, Auth, Storage, Realtime, Edge Functions) |
 | Auth | Fake phone + OTP (`123456`) | Supabase phone OTP (SMS provider, e.g. MSG91) |
 | Payments | Simulated payment sheet | Razorpay (UPI, cards) + Razorpay Route for owner payouts |
-| Push / messaging | None | Firebase Cloud Messaging; SMS/WhatsApp via MSG91 / Gupshup / Twilio |
-| Maps | Placeholder panel | Google Maps Platform (`google_maps_flutter`) |
+| Push / messaging | No push. Messages are pre-filled and opened in WhatsApp (`url_launcher`) | Firebase Cloud Messaging; SMS/WhatsApp via MSG91 / Gupshup / Twilio |
+| Maps | Placeholder panel; directions open the phone's maps app | Google Maps Platform (`google_maps_flutter`) |
 | Local storage | None | Drift (SQLite) for offline cache and, later, offline scoring |
 | Admin portal | Not built | Flutter web (internal, authenticated) |
 | CI/CD | None | GitHub Actions + Codemagic or Fastlane |
@@ -80,10 +80,11 @@ lib/
   core/        router, theme, config (business constants), utils, shared widgets
   data/
     models/         immutable data classes
-    repositories/   abstract interfaces (AuthRepository, GroundRepository, BookingRepository, TeamRepository, OwnerRepository)
+    repositories/   abstract interfaces (Ground, Booking, Team, Fixture, Fee, Preference, Payout)
     fake/           in-memory implementations + seed_data.dart
     supabase/       (Target) Supabase implementations
-  domain/      pure business rules: availability, pricing, commission, refunds
+  domain/      pure business rules: availability, pricing, refunds, owner stats,
+               fixtures, fees, team rules, team sheet, team messages, links
   providers/   Riverpod providers (repositories, session, app mode, booking draft)
   features/<feature>/screens|widgets
 ```
@@ -100,9 +101,10 @@ Screen (widget)  →  Riverpod provider / controller  →  Repository interface 
 ### 4.2 State management conventions (Riverpod)
 - One provider per repository: `final groundRepositoryProvider = Provider<GroundRepository>((ref) => FakeGroundRepository(ref.read(seedDataProvider)));`
 - Read-only server data: `FutureProvider` / `FutureProvider.family` (e.g. `groundProvider(groundId)`).
-- Screens with user actions: an `AsyncNotifier` controller (e.g. `CheckoutController`) that exposes `AsyncValue` state and methods such as `pay()`.
+- Writes go through `appActionsProvider` (`providers/actions_provider.dart`), never straight to a repository from a widget.
 - Cross-screen state: `bookingDraftProvider` (`Notifier<BookingDraft>`) holds ground, date, session, ball type, add-ons and team while the user moves through the booking screens.
-- After a mutation (booking, cancel, block), call `ref.invalidate(...)` on the affected providers so lists refresh.
+- `AppActions` bumps `dataRevisionProvider` after each mutation so the data providers refresh.
+- Links to other apps go through `linkOpenerProvider` (override it in tests); `core/widgets/open_link.dart` copies the text to the clipboard if nothing can open it.
 - Always render all three `AsyncValue` states: loading, error (with retry), data.
 
 ### 4.3 Navigation conventions (go_router)
@@ -122,7 +124,7 @@ Screen (widget)  →  Riverpod provider / controller  →  Repository interface 
 All tunable numbers live in `core/config/business_config.dart`: platform fee (₹49), commission (6% app, 0% offline), refund tiers (48 h / 24 h), booking window (14 days), payment hold (10 min). These are **dummy values to be validated** (see `06-commission-model-review.md`). In the target they move to a server-side config table.
 
 ### 4.6 Theming and UI
-- Colours: navy `#0B1F3A` (primary), red `#C8102E` (call to action), green `#2E8B57` (available/success).
+- Colours (`core/theme/app_theme.dart`): pitch green `#135C30` (primary, main buttons), dark green `#0B2E1A` (headers), cream `#FAF5EB` (background), sand `#F1E5CC` (highlights), red `#C9302D` (warnings, money owed, destructive actions).
 - Use theme values (`Theme.of(context).colorScheme`, `textTheme`); no hard-coded colours or font sizes in screens.
 - 8-pt spacing grid. Reusable pieces go in `core/widgets/`.
 - Every list has an empty state; every network-backed screen has loading and error states.
@@ -140,8 +142,8 @@ All tunable numbers live in `core/config/business_config.dart`: platform fee (�
 
 | Type | Where | What |
 |---|---|---|
-| Unit | `test/domain/` | Availability (Full day overlaps Morning/Afternoon, blocked sessions, past sessions), pricing (weekday/weekend, add-ons, fee), commission (app vs offline), refund tiers |
-| Widget | `test/widget/` | Booking flow smoke test: login → ground → session → add-ons → checkout → pay → confirmation |
+| Unit | `test/domain/`, `test/data/` | Availability (Full day overlaps Morning/Afternoon, blocked sessions, past sessions), pricing (weekday/weekend, add-ons, fee), commission (app vs offline), refund tiers, fixtures, fees, team sheet, seed data |
+| Widget | `test/widget/` | Login and browse, booking flow, my bookings, owner mode, team squad, matches, fees and grounds |
 | (Target) Integration | `integration_test/` | Same flows against a local Supabase |
 | (Target) Database | `supabase/tests/` | Double-booking exclusion constraint, RLS policies (pgTAP) |
 
@@ -177,7 +179,7 @@ Rule: any change to a business rule needs a unit test in the same commit.
 
 ## 9. Security and privacy checklist
 
-- Phone numbers never shown to other players; owners see contact details only for confirmed bookings of their own ground.
+- Phone numbers are stored on team members so captains can message them, but the app never displays another player's number; owners see contact details only for confirmed bookings of their own ground.
 - All writes that change money or availability go through Edge Functions, not direct table writes from the app.
 - Razorpay webhook signature verified; idempotent handling (same event twice must not double-confirm).
 - No API keys, keystore files, or `.env` files committed.
