@@ -31,6 +31,7 @@ import '../../features/teams/screens/join_team_screen.dart';
 import '../../features/teams/screens/raise_fee_screen.dart';
 import '../../features/teams/screens/playing_xi_editor_screen.dart';
 import '../../features/teams/screens/team_detail_screen.dart';
+import '../../features/teams/screens/team_grounds_screen.dart';
 import '../../features/teams/screens/team_list_screen.dart';
 import '../../features/shell/owner_shell.dart';
 import '../../features/shell/player_shell.dart';
@@ -61,6 +62,7 @@ class AppRoutes {
       '/teams/$teamId/matches/$id/xi';
   static String feeNew(String teamId, {String? fixtureId}) =>
       '/teams/$teamId/fees/new${fixtureId == null ? '' : '?match=$fixtureId'}';
+  static String teamGrounds(String id) => '/teams/$id/grounds';
   static String teamSquad(String id) => '/teams/$id?tab=squad';
   static String team(String id) => '/teams/$id';
   static String teamXi(String id) => '/teams/$id/xi';
@@ -218,6 +220,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                       path: 'edit',
                       builder: (_, s) =>
                           TeamFormScreen(teamId: s.pathParameters['teamId']!),
+                    ),
+                    GoRoute(
+                      path: 'grounds',
+                      builder: (_, s) => TeamGroundsScreen(
+                          teamId: s.pathParameters['teamId']!),
                     ),
                     GoRoute(
                       path: 'fees/new',

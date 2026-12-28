@@ -90,6 +90,17 @@ class OverviewTab extends ConsumerWidget {
         FeeSummary(
             totals: feeTotals(
                 ref.watch(duesProvider(team.id)).asData?.value ?? const [])),
+        const SizedBox(height: 12),
+        Card(
+          child: ListTile(
+            key: const Key('team-grounds'),
+            leading: const Icon(Icons.location_on_outlined),
+            title: const Text('Team grounds'),
+            subtitle: const Text('Addresses and directions'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(AppRoutes.teamGrounds(team.id)),
+          ),
+        ),
         SectionHeader('Default playing XI',
             actionLabel: canManage ? 'Edit' : null,
             onAction: () => context.push(AppRoutes.teamXi(team.id))),

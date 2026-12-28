@@ -49,3 +49,6 @@ String feeReminderMessage(Team team, FeeDue due) => [
         'Pay by UPI to ${team.upiId}'
             '${team.upiPayeeName.isEmpty ? '' : ' (${team.upiPayeeName})'}.',
     ].join('\n');
+
+String locationMessage(String name, String address, String link) =>
+    [name, if (address.isNotEmpty) address, link].join('\n');

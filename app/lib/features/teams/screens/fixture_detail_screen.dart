@@ -19,6 +19,7 @@ import '../../../domain/team_messages.dart';
 import '../../../providers/actions_provider.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/session_provider.dart';
+import '../widgets/location_buttons.dart';
 import '../widgets/matches_tab.dart';
 
 class FixtureDetailScreen extends ConsumerWidget {
@@ -110,7 +111,12 @@ class _Body extends ConsumerWidget {
             if (f.feePaise > 0) 'Fee ${formatPaise(f.feePaise)} per player',
           ].join('\n'),
         ),
-        const SizedBox(height: 8),
+        LocationButtons(
+          name: f.venueName,
+          address: f.venueAddress,
+          mapLink: f.mapLink,
+          keySuffix: 'match',
+        ),
         if (booking?.status == BookingStatus.cancelled)
           Card(
             color: AppColors.red.withValues(alpha: 0.08),

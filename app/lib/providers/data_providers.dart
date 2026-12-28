@@ -14,6 +14,7 @@ import '../data/models/pricing_rule.dart';
 import '../data/models/review.dart';
 import '../data/models/session_template.dart';
 import '../data/models/team.dart';
+import '../data/models/team_ground.dart';
 import 'repository_providers.dart';
 import 'session_provider.dart';
 
@@ -147,6 +148,12 @@ final duesProvider =
     FutureProvider.family<List<FeeDue>, String>((ref, teamId) {
   ref.watch(dataRevisionProvider);
   return ref.watch(feeRepositoryProvider).getDues(teamId);
+});
+
+final teamGroundsProvider =
+    FutureProvider.family<List<TeamGround>, String>((ref, teamId) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(teamRepositoryProvider).getGrounds(teamId);
 });
 
 final preferenceProvider = FutureProvider<Preference>((ref) {

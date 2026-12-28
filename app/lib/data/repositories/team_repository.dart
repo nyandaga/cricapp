@@ -1,5 +1,6 @@
 import '../models/playing_xi.dart';
 import '../models/team.dart';
+import '../models/team_ground.dart';
 import '../models/team_member.dart';
 
 abstract class TeamRepository {
@@ -39,6 +40,12 @@ abstract class TeamRepository {
   /// Removes a player and takes them out of lineups. The captain cannot be
   /// removed.
   Future<Team> removeMember(String teamId, String userId);
+  Future<List<TeamGround>> getGrounds(String teamId);
+
+  /// Stores [ground] under a new id.
+  Future<void> addGround(TeamGround ground);
+  Future<void> removeGround(String groundId);
+
   Future<PlayingXi> getPlayingXi(String teamId);
 
   /// The XI saved for one match, if any.

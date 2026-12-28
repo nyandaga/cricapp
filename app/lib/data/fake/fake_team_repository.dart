@@ -1,6 +1,7 @@
 import '../../domain/team_rules.dart';
 import '../models/playing_xi.dart';
 import '../models/team.dart';
+import '../models/team_ground.dart';
 import '../models/team_member.dart';
 import '../repositories/exceptions.dart';
 import '../repositories/team_repository.dart';
@@ -142,6 +143,24 @@ class FakeTeamRepository implements TeamRepository {
     final i = _s.teams.indexWhere((t) => t.id == teamId);
     if (i < 0) throw const NotFoundException('Team');
     return i;
+  }
+
+  @override
+  Future<List<TeamGround>> getGrounds(String teamId) async {
+    await _s.wait(0.5);
+    return _s.teamGrounds.where((g) => g.teamId == teamId).toList();
+  }
+
+  @override
+  Future<void> addGround(TeamGround ground) async {
+    await _s.wait();
+    _s.teamGrounds.add(ground.copyWith(id: _s.nextId('ground')));
+  }
+
+  @override
+  Future<void> removeGround(String groundId) async {
+    await _s.wait(0.5);
+    _s.teamGrounds.removeWhere((g) => g.id == groundId);
   }
 
   @override

@@ -10,6 +10,7 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../data/models/booking.dart';
 import '../../../data/models/fixture.dart';
 import '../../../data/models/ground.dart';
+import '../../../data/models/team_ground.dart';
 import '../../../providers/actions_provider.dart';
 import '../../../providers/data_providers.dart';
 
@@ -23,6 +24,9 @@ class FixtureFormScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final grounds = ref.watch(groundsProvider);
+    // Saved grounds join the venue list once they load.
+    final saved =
+        ref.watch(teamGroundsProvider(teamId)).asData?.value ?? const [];
     final id = bookingId;
     return Scaffold(
       appBar: AppBar(title: const Text('Add match')),
@@ -30,12 +34,12 @@ class FixtureFormScreen extends ConsumerWidget {
         value: grounds,
         onRetry: () => ref.invalidate(groundsProvider),
         data: (list) => id == null
-            ? _Form(teamId: teamId, grounds: list)
+            ? _Form(teamId: teamId, grounds: list, saved: saved)
             : AsyncValueView(
                 value: ref.watch(bookingProvider(id)),
                 onRetry: () => ref.invalidate(bookingProvider(id)),
-                data: (b) =>
-                    _Form(teamId: teamId, grounds: list, booking: b),
+                data: (b) => _Form(
+                    teamId: teamId, grounds: list, saved: saved, booking: b),
               ),
       ),
     );
@@ -55,10 +59,16 @@ const _otherVenue = 'other';
 const _formats = ['T20', '25 overs', '30 overs', '40 overs'];
 
 class _Form extends ConsumerStatefulWidget {
-  const _Form({required this.teamId, required this.grounds, this.booking});
+  const _Form({
+    required this.teamId,
+    required this.grounds,
+    required this.saved,
+    this.booking,
+  });
 
   final String teamId;
   final List<Ground> grounds;
+  final List<TeamGround> saved;
   final Booking? booking;
 
   @override
@@ -94,6 +104,8 @@ class _FormState extends ConsumerState<_Form> {
   }
 
   List<_Venue> get _venues => [
+        for (final g in widget.saved)
+          _Venue(g.id, g.name, g.address, g.mapLink),
         for (final g in widget.grounds)
           _Venue(g.id, g.name, g.address,
               'https://www.google.com/maps/search/?api=1&query=${g.lat},${g.lng}'),

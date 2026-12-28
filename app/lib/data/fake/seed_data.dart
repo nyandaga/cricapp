@@ -17,6 +17,7 @@ import '../models/pricing_rule.dart';
 import '../models/review.dart';
 import '../models/session_template.dart';
 import '../models/team.dart';
+import '../models/team_ground.dart';
 import '../models/team_member.dart';
 import 'fake_store.dart';
 
@@ -46,6 +47,13 @@ class SeedData {
     _teams(store);
     _fixtures(store);
     _dues(store);
+    store.teamGrounds.add(const TeamGround(
+      id: 'tg-practice',
+      teamId: gladiatorsId,
+      name: 'ORR Practice Nets',
+      address: 'Near Gachibowli ORR exit 1, Hyderabad',
+      notes: 'Enter from the service road; park inside the gate.',
+    ));
     store.preferences[ravisId] = const Preference(
       ballType: BallType.leather,
       session: SessionPreference.morning,

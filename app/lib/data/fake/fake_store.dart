@@ -15,6 +15,7 @@ import '../models/pricing_rule.dart';
 import '../models/review.dart';
 import '../models/session_template.dart';
 import '../models/team.dart';
+import '../models/team_ground.dart';
 import '../repositories/exceptions.dart';
 
 /// In-memory data shared by all Fake* repositories, so that a booking made in
@@ -45,6 +46,7 @@ class FakeStore {
   final List<Fixture> fixtures = [];
   final Map<String, PlayingXi> matchXis = {};
   final List<FeeDue> dues = [];
+  final List<TeamGround> teamGrounds = [];
 
   /// fixtureId -> userId -> answer.
   final Map<String, Map<String, Rsvp>> availability = {};

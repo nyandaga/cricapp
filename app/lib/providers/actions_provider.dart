@@ -8,6 +8,7 @@ import '../data/models/pricing_rule.dart';
 import '../data/models/playing_xi.dart';
 import '../data/models/preference.dart';
 import '../data/models/team.dart';
+import '../data/models/team_ground.dart';
 import '../data/models/team_member.dart';
 import '../data/repositories/booking_repository.dart';
 import 'data_providers.dart';
@@ -208,6 +209,16 @@ class AppActions {
 
   Future<void> setDuePaid(String dueId, {required bool paid}) async {
     await _ref.read(feeRepositoryProvider).setPaid(dueId, paid: paid);
+    _changed();
+  }
+
+  Future<void> addTeamGround(TeamGround ground) async {
+    await _ref.read(teamRepositoryProvider).addGround(ground);
+    _changed();
+  }
+
+  Future<void> removeTeamGround(String id) async {
+    await _ref.read(teamRepositoryProvider).removeGround(id);
     _changed();
   }
 
