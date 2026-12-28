@@ -9,6 +9,12 @@ Future<void> openTab(WidgetTester tester, String label) async {
   await tester.pumpAndSettle();
 }
 
+Future<void> openTeamTab(WidgetTester tester, String label) async {
+  await tester
+      .tap(find.descendant(of: find.byType(TabBar), matching: find.text(label)));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   testWidgets('teams: list, detail, XI validation and save', (tester) async {
     await pumpApp(tester);
@@ -19,8 +25,10 @@ void main() {
 
     await tester.tap(find.text('Gachibowli Gladiators'));
     await tester.pumpAndSettle();
+    await openTeamTab(tester, 'Squad');
     expect(find.text('Members (14)'), findsOneWidget);
     expect(find.text('Invite player'), findsOneWidget);
+    await openTeamTab(tester, 'Overview');
 
     await tester.tap(find.text('Edit'));
     await tester.pumpAndSettle();
@@ -40,7 +48,7 @@ void main() {
     await tester.tap(find.byKey(const Key('captain-user-ravi')));
     await tester.pumpAndSettle();
     await tapKey(tester, 'save-xi');
-    expect(find.text('Members (14)'), findsOneWidget);
+    expect(find.text('Default playing XI'), findsOneWidget);
   });
 
   testWidgets('invite a player adds a member', (tester) async {
@@ -49,15 +57,12 @@ void main() {
     await openTab(tester, 'Teams');
     await tester.tap(find.text('Gachibowli Gladiators'));
     await tester.pumpAndSettle();
+    await openTeamTab(tester, 'Squad');
     await tapKey(tester, 'invite-player');
     await tester.enterText(find.byKey(const Key('invite-name')), 'Teja Varma');
     await tester.enterText(find.byKey(const Key('invite-phone')), '9123456780');
     await tapKey(tester, 'invite-submit');
     expect(find.text('Invite sent to Teja Varma'), findsOneWidget);
-    await tester.scrollUntilVisible(find.text('Teja Varma'), 300,
-        scrollable: find.byType(Scrollable).first);
-    await tester.scrollUntilVisible(find.text('Members (15)'), -300,
-        scrollable: find.byType(Scrollable).first);
     expect(find.text('Members (15)'), findsOneWidget);
   });
 
@@ -69,6 +74,7 @@ void main() {
     await tester.enterText(find.byKey(const Key('team-name')), 'Hitech Hawks');
     await tapKey(tester, 'create-team-submit');
     expect(find.text('Hitech Hawks'), findsWidgets);
+    await openTeamTab(tester, 'Squad');
     expect(find.text('Members (1)'), findsOneWidget);
   });
 

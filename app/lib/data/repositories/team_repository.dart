@@ -10,10 +10,35 @@ abstract class TeamRepository {
     required String homeArea,
     required String captainId,
     required String captainName,
+    String captainPhone = '',
+    String shortName = '',
+    String upiId = '',
+    String upiPayeeName = '',
   });
 
-  /// Invites a player by name + phone. The phone is not kept on the team.
-  Future<Team> addMember(String teamId, {required String name, required PlayerRole role});
+  Future<Team> updateTeam(Team team);
+
+  /// Adds the user to the team with this code. Throws
+  /// [RuleViolationException] for an unknown code or an existing member.
+  Future<Team> joinTeam(
+    String code, {
+    required String userId,
+    required String name,
+    required String phone,
+  });
+
+  /// Invites a player by name + phone.
+  Future<Team> addMember(
+    String teamId, {
+    required String name,
+    required PlayerRole role,
+    String phone = '',
+    int? jersey,
+  });
+
+  /// Removes a player and takes them out of lineups. The captain cannot be
+  /// removed.
+  Future<Team> removeMember(String teamId, String userId);
   Future<PlayingXi> getPlayingXi(String teamId);
   Future<void> savePlayingXi(PlayingXi xi);
 }

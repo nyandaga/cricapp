@@ -390,11 +390,15 @@ class SeedData {
   // ----------------------------------------------------------------- teams
 
   static void _teams(FakeStore s) {
+    var phoneSeq = 0;
     TeamMember m(String id, String name, PlayerRole role,
             {TeamRole team = TeamRole.player,
             String bat = 'Right-hand bat',
             String bowl = ''}) =>
         TeamMember(
+          // Fictional numbers and jerseys, stable per player.
+          phone: '90000${(10000 + phoneSeq++).toString()}',
+          jersey: 2 + (phoneSeq * 7) % 97,
           userId: id,
           name: name,
           role: team,
@@ -440,6 +444,11 @@ class SeedData {
       name: 'Gachibowli Gladiators',
       captainId: ravisId,
       homeArea: 'Gachibowli',
+      shortName: 'GG',
+      joinCode: 'GLAD24',
+      // "@demo" is not a real UPI handle, so nobody can be paid by mistake.
+      upiId: 'gladiators@demo',
+      upiPayeeName: ravisName,
       members: gladiators,
     ));
     s.teams.add(Team(
@@ -447,7 +456,26 @@ class SeedData {
       name: 'Kondapur Strikers',
       captainId: 'u-rahul',
       homeArea: 'Kondapur',
+      shortName: 'KS',
+      joinCode: 'KOND24',
+      upiId: 'strikers@demo',
+      upiPayeeName: 'Rahul Varma',
       members: strikers,
+    ));
+    // A team Ravi is not in yet, to try "Join with code".
+    s.teams.add(Team(
+      id: 'team-mavericks',
+      name: 'Miyapur Mavericks',
+      captainId: 'u-sandeep',
+      homeArea: 'Miyapur',
+      shortName: 'MM',
+      joinCode: 'MIYA24',
+      upiId: 'mavericks@demo',
+      upiPayeeName: 'Sandeep Kulkarni',
+      members: [
+        m('u-sandeep', 'Sandeep Kulkarni', PlayerRole.bat, team: TeamRole.captain),
+        m('u-yash', 'Yash Mehta', PlayerRole.bowl, bowl: 'Right-arm medium'),
+      ],
     ));
 
     PlayingXi xi(String teamId, List<String> order, String captain, String keeper) {

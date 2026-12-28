@@ -34,7 +34,9 @@ class SlotAvailability {
 bool isWithinBookingWindow(DateTime date, DateTime now) {
   final today = dateOnly(now);
   final d = dateOnly(date);
-  final last = today.add(const Duration(days: BusinessConfig.bookingWindowDays - 1));
+  final last = today.add(
+    const Duration(days: BusinessConfig.bookingWindowDays - 1),
+  );
   return !d.isBefore(today) && !d.isAfter(last);
 }
 

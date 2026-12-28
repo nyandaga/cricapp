@@ -1,94 +1,179 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/router/app_router.dart';
+import '../../../core/widgets/async_value_view.dart';
+import '../../../data/models/team.dart';
+import '../../../domain/team_rules.dart';
 import '../../../providers/actions_provider.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/session_provider.dart';
 
-class CreateTeamScreen extends ConsumerStatefulWidget {
-  const CreateTeamScreen({super.key});
+/// Create a team, or edit one when [teamId] is given.
+class TeamFormScreen extends ConsumerWidget {
+  const TeamFormScreen({super.key, this.teamId});
+
+  final String? teamId;
 
   @override
-  ConsumerState<CreateTeamScreen> createState() => _CreateTeamScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final id = teamId;
+    return Scaffold(
+      appBar: AppBar(title: Text(id == null ? 'Create team' : 'Edit team')),
+      body: id == null
+          ? const _Form()
+          : AsyncValueView(
+              value: ref.watch(teamProvider(id)),
+              onRetry: () => ref.invalidate(teamProvider(id)),
+              data: (team) => _Form(team: team),
+            ),
+    );
+  }
 }
 
-class _CreateTeamScreenState extends ConsumerState<CreateTeamScreen> {
-  final _name = TextEditingController();
-  String? _area;
-  String? _error;
+class _Form extends ConsumerStatefulWidget {
+  const _Form({this.team});
+
+  final Team? team;
+
+  @override
+  ConsumerState<_Form> createState() => _FormState();
+}
+
+class _FormState extends ConsumerState<_Form> {
+  late final _name = TextEditingController(text: widget.team?.name);
+  late final _short = TextEditingController(text: widget.team?.shortName);
+  late final _upi = TextEditingController(text: widget.team?.upiId);
+  late final _payee = TextEditingController(text: widget.team?.upiPayeeName);
+  late String? _area =
+      (widget.team?.homeArea ?? '').isEmpty ? null : widget.team!.homeArea;
+  String? _nameError;
+  String? _upiError;
   bool _busy = false;
 
   @override
   void dispose() {
     _name.dispose();
+    _short.dispose();
+    _upi.dispose();
+    _payee.dispose();
     super.dispose();
   }
 
-  Future<void> _create() async {
+  Future<void> _submit() async {
     final name = _name.text.trim();
-    if (name.length < 3) {
-      setState(() => _error = 'Enter a team name (at least 3 characters)');
-      return;
-    }
-    final user = ref.read(sessionProvider).user!;
+    final upi = _upi.text.trim();
     setState(() {
-      _busy = true;
-      _error = null;
+      _nameError =
+          name.length < 3 ? 'Enter a team name (at least 3 characters)' : null;
+      _upiError = upi.isNotEmpty && !isValidUpiId(upi)
+          ? 'That does not look like a UPI ID (e.g. name@bank)'
+          : null;
     });
-    final team = await ref.read(appActionsProvider).createTeam(
-          name: name,
-          homeArea: _area ?? '',
-          captainId: user.id,
-          captainName: user.name,
-        );
-    if (!mounted) return;
-    context.pushReplacement(AppRoutes.team(team.id));
+    if (_nameError != null || _upiError != null) return;
+    setState(() => _busy = true);
+
+    final user = ref.read(sessionProvider).user!;
+    final short = _short.text.trim().toUpperCase();
+    final payee = _payee.text.trim();
+    final payeeName = payee.isEmpty && upi.isNotEmpty ? user.name : payee;
+    final existing = widget.team;
+    if (existing == null) {
+      final team = await ref.read(appActionsProvider).createTeam(
+            name: name,
+            homeArea: _area ?? '',
+            captainId: user.id,
+            captainName: user.name,
+            captainPhone: user.phone,
+            shortName: short,
+            upiId: upi,
+            upiPayeeName: payeeName,
+          );
+      if (!mounted) return;
+      context.pushReplacement(AppRoutes.team(team.id));
+    } else {
+      await ref.read(appActionsProvider).updateTeam(existing.copyWith(
+            name: name,
+            homeArea: _area ?? '',
+            shortName: short.isEmpty ? suggestShortName(name) : short,
+            upiId: upi,
+            upiPayeeName: payeeName,
+          ));
+      if (!mounted) return;
+      context.pop();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final areas = ref.watch(areasProvider).asData?.value ?? const [];
-    return Scaffold(
-      appBar: AppBar(title: const Text('Create team')),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          TextField(
-            key: const Key('team-name'),
-            controller: _name,
-            textCapitalization: TextCapitalization.words,
-            decoration: InputDecoration(
-              labelText: 'Team name',
-              hintText: 'e.g. Madhapur Mavericks',
-              errorText: _error,
-            ),
-            onChanged: (_) {
-              if (_error != null) setState(() => _error = null);
-            },
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        TextField(
+          key: const Key('team-name'),
+          controller: _name,
+          textCapitalization: TextCapitalization.words,
+          decoration: InputDecoration(
+            labelText: 'Team name',
+            hintText: 'e.g. Madhapur Mavericks',
+            errorText: _nameError,
           ),
-          const SizedBox(height: 16),
-          DropdownButtonFormField<String>(
-            initialValue: _area,
-            decoration: const InputDecoration(labelText: 'Home area (optional)'),
-            items: [
-              for (final a in areas)
-                DropdownMenuItem(value: a.name, child: Text(a.name)),
-            ],
-            onChanged: (v) => setState(() => _area = v),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          key: const Key('team-short-name'),
+          controller: _short,
+          textCapitalization: TextCapitalization.characters,
+          inputFormatters: [LengthLimitingTextInputFormatter(4)],
+          decoration: const InputDecoration(labelText: 'Short name (optional)'),
+        ),
+        const SizedBox(height: 16),
+        DropdownButtonFormField<String>(
+          initialValue: areas.any((a) => a.name == _area) ? _area : null,
+          // Rebuild once the areas arrive so the current value shows.
+          key: ValueKey('area-${areas.length}'),
+          decoration: const InputDecoration(labelText: 'Home area (optional)'),
+          items: [
+            for (final a in areas)
+              DropdownMenuItem(value: a.name, child: Text(a.name)),
+          ],
+          onChanged: (v) => _area = v,
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          key: const Key('team-upi'),
+          controller: _upi,
+          keyboardType: TextInputType.emailAddress,
+          autocorrect: false,
+          decoration: InputDecoration(
+            labelText: "Treasurer's UPI ID (optional)",
+            helperText: 'Players pay match fees to this ID.',
+            errorText: _upiError,
           ),
-          const SizedBox(height: 8),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          key: const Key('team-payee'),
+          controller: _payee,
+          textCapitalization: TextCapitalization.words,
+          decoration:
+              const InputDecoration(labelText: 'Name on the UPI account'),
+        ),
+        const SizedBox(height: 16),
+        if (widget.team == null) ...[
           Text('You will be the captain. Invite players after creating the team.',
               style: Theme.of(context).textTheme.bodySmall),
-          const SizedBox(height: 24),
-          FilledButton(
-            key: const Key('create-team-submit'),
-            onPressed: _busy ? null : _create,
-            child: const Text('Create team'),
-          ),
+          const SizedBox(height: 16),
         ],
-      ),
+        FilledButton(
+          key: const Key('create-team-submit'),
+          onPressed: _busy ? null : _submit,
+          child: Text(widget.team == null ? 'Create team' : 'Save changes'),
+        ),
+      ],
     );
   }
 }

@@ -20,7 +20,18 @@ class TeamListScreen extends ConsumerWidget {
     final userId = ref.watch(sessionProvider).user?.id;
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('My teams')),
+      appBar: AppBar(
+        title: const Text('My teams'),
+        actions: [
+          TextButton.icon(
+            key: const Key('join-team'),
+            onPressed: () => context.push(AppRoutes.teamJoin),
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
+            icon: const Icon(Icons.group_add_outlined),
+            label: const Text('Join with code'),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('create-team'),
         onPressed: () => context.push(AppRoutes.teamNew),

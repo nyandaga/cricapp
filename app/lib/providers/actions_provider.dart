@@ -122,19 +122,47 @@ class AppActions {
     required String homeArea,
     required String captainId,
     required String captainName,
+    String captainPhone = '',
+    String shortName = '',
+    String upiId = '',
+    String upiPayeeName = '',
   }) async =>
       _done(await _ref.read(teamRepositoryProvider).createTeam(
             name: name,
             homeArea: homeArea,
             captainId: captainId,
             captainName: captainName,
+            captainPhone: captainPhone,
+            shortName: shortName,
+            upiId: upiId,
+            upiPayeeName: upiPayeeName,
           ));
 
-  Future<Team> addMember(String teamId,
-          {required String name, required PlayerRole role}) async =>
+  Future<Team> updateTeam(Team team) async =>
+      _done(await _ref.read(teamRepositoryProvider).updateTeam(team));
+
+  Future<Team> joinTeam(
+    String code, {
+    required String userId,
+    required String name,
+    required String phone,
+  }) async =>
       _done(await _ref
           .read(teamRepositoryProvider)
-          .addMember(teamId, name: name, role: role));
+          .joinTeam(code, userId: userId, name: name, phone: phone));
+
+  Future<Team> addMember(
+    String teamId, {
+    required String name,
+    required PlayerRole role,
+    String phone = '',
+    int? jersey,
+  }) async =>
+      _done(await _ref.read(teamRepositoryProvider).addMember(teamId,
+          name: name, role: role, phone: phone, jersey: jersey));
+
+  Future<Team> removeMember(String teamId, String userId) async => _done(
+      await _ref.read(teamRepositoryProvider).removeMember(teamId, userId));
 
   Future<void> savePlayingXi(PlayingXi xi) async {
     await _ref.read(teamRepositoryProvider).savePlayingXi(xi);

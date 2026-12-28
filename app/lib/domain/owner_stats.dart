@@ -21,13 +21,15 @@ bool isEarning(Booking b) =>
 /// it is not atomic). Occupancy is counted over atomic sessions so a Full day
 /// booking fills both Morning and Afternoon.
 List<SessionTemplate> atomicTemplates(List<SessionTemplate> templates) => [
-      for (final t in templates)
-        if (!templates.any((u) =>
-            u.id != t.id &&
-            u.startMinutes >= t.startMinutes &&
-            u.endMinutes <= t.endMinutes))
-          t,
-    ];
+  for (final t in templates)
+    if (!templates.any(
+      (u) =>
+          u.id != t.id &&
+          u.startMinutes >= t.startMinutes &&
+          u.endMinutes <= t.endMinutes,
+    ))
+      t,
+];
 
 class Occupancy {
   const Occupancy({required this.occupied, required this.capacity});
@@ -53,20 +55,27 @@ Occupancy weeklyOccupancy({
     final day = dateOnly(weekStart).add(Duration(days: i));
     for (final t in atoms) {
       if (!t.dayTypes.contains(dayTypeFor(day))) continue;
-      final blocked = blocks.any((b) =>
-          isSameDay(b.date, day) &&
-          (b.isWholeDay ||
-              templates
-                  .firstWhere((x) => x.id == b.sessionTemplateId, orElse: () => t)
-                  .overlaps(t)));
+      final blocked = blocks.any(
+        (b) =>
+            isSameDay(b.date, day) &&
+            (b.isWholeDay ||
+                templates
+                    .firstWhere(
+                      (x) => x.id == b.sessionTemplateId,
+                      orElse: () => t,
+                    )
+                    .overlaps(t)),
+      );
       if (blocked) continue;
       capacity++;
-      final booked = bookings.any((b) =>
-          isEarning(b) &&
-          isSameDay(b.date, day) &&
-          templates
-              .firstWhere((x) => x.id == b.sessionTemplateId, orElse: () => t)
-              .overlaps(t));
+      final booked = bookings.any(
+        (b) =>
+            isEarning(b) &&
+            isSameDay(b.date, day) &&
+            templates
+                .firstWhere((x) => x.id == b.sessionTemplateId, orElse: () => t)
+                .overlaps(t),
+      );
       if (booked) occupied++;
     }
   }

@@ -36,6 +36,16 @@ class PlayingXi {
   final String teamId;
   final List<PlayingXiEntry> entries;
 
+  /// Copy without one player; the batting order is renumbered.
+  PlayingXi without(String userId) {
+    final rest = [...starters, ...substitutes].where((e) => e.userId != userId);
+    var order = 0;
+    return PlayingXi(
+      teamId: teamId,
+      entries: [for (final e in rest) e.copyWith(battingOrder: ++order)],
+    );
+  }
+
   List<PlayingXiEntry> get starters =>
       (entries.where((e) => !e.isSubstitute).toList()
         ..sort((a, b) => a.battingOrder.compareTo(b.battingOrder)));

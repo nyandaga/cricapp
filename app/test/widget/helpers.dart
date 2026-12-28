@@ -3,18 +3,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:cricnation/app.dart';
+import 'package:cricnation/providers/link_provider.dart';
 import 'package:cricnation/providers/repository_providers.dart';
 
 /// Fixed "now" so seed data and availability are deterministic:
 /// Monday 21 Dec 2026, 09:00.
 final testNow = DateTime(2026, 12, 21, 9);
 
-Future<void> pumpApp(WidgetTester tester) async {
+/// Links the app tries to open are recorded in [opened] instead of leaving
+/// the app; [canOpen] false acts like a phone with no app for the link.
+Future<void> pumpApp(WidgetTester tester,
+    {List<Uri>? opened, bool canOpen = true}) async {
   tester.view.physicalSize = const Size(1000, 2200);
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
-    overrides: [clockProvider.overrideWithValue(() => testNow)],
+    overrides: [
+      clockProvider.overrideWithValue(() => testNow),
+      linkOpenerProvider.overrideWithValue((uri) async {
+        opened?.add(uri);
+        return canOpen;
+      }),
+    ],
     child: const CricNationApp(),
   ));
   await tester.pumpAndSettle();

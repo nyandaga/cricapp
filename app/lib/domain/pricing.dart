@@ -67,8 +67,7 @@ PriceBreakdown priceBooking({
   required BookingSource source,
 }) {
   final addonsPaise = addons.fold<int>(0, (sum, a) => sum + a.totalPaise);
-  final fee =
-      source == BookingSource.app ? BusinessConfig.platformFeePaise : 0;
+  final fee = source == BookingSource.app ? BusinessConfig.platformFeePaise : 0;
   return PriceBreakdown(
     sessionPaise: sessionPaise,
     addonsPaise: addonsPaise,

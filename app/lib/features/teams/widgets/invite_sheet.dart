@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../data/models/team_member.dart';
+import '../../../data/repositories/exceptions.dart';
 import '../../../providers/actions_provider.dart';
 
 /// Bottom sheet to invite a player by name and phone.
@@ -18,6 +19,7 @@ class InviteSheet extends ConsumerStatefulWidget {
 class _InviteSheetState extends ConsumerState<InviteSheet> {
   final _name = TextEditingController();
   final _phone = TextEditingController();
+  final _jersey = TextEditingController();
   PlayerRole _role = PlayerRole.bat;
   String? _error;
   bool _busy = false;
@@ -26,6 +28,7 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
   void dispose() {
     _name.dispose();
     _phone.dispose();
+    _jersey.dispose();
     super.dispose();
   }
 
@@ -40,7 +43,22 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
       return;
     }
     setState(() => _busy = true);
-    await ref.read(appActionsProvider).addMember(widget.teamId, name: name, role: _role);
+    try {
+      await ref.read(appActionsProvider).addMember(
+            widget.teamId,
+            name: name,
+            role: _role,
+            phone: _phone.text.trim(),
+            jersey: int.tryParse(_jersey.text),
+          );
+    } on RuleViolationException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _busy = false;
+        _error = e.message;
+      });
+      return;
+    }
     if (!mounted) return;
     Navigator.of(context).pop(name);
   }
@@ -76,6 +94,16 @@ class _InviteSheetState extends ConsumerState<InviteSheet> {
                 inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                 decoration: const InputDecoration(
                     labelText: 'Mobile number', prefixText: '+91  ', counterText: ''),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                key: const Key('invite-jersey'),
+                controller: _jersey,
+                keyboardType: TextInputType.number,
+                maxLength: 3,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                decoration: const InputDecoration(
+                    labelText: 'Jersey number (optional)', counterText: ''),
               ),
               const SizedBox(height: 12),
               Wrap(
