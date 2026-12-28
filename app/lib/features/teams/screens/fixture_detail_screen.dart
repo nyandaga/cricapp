@@ -143,6 +143,14 @@ class _Body extends ConsumerWidget {
                   fixtureStatusColor(f.status).withValues(alpha: 0.12),
             ),
           ),
+        if (canManage && f.feePaise > 0)
+          OutlinedButton.icon(
+            key: const Key('collect-fee'),
+            onPressed: () => context
+                .push(AppRoutes.feeNew(team.id, fixtureId: f.id)),
+            icon: const Icon(Icons.currency_rupee),
+            label: const Text('Collect match fee'),
+          ),
         _TeamSheet(
             team: team, fixture: f, answers: answers, canManage: canManage),
         const SectionHeader('Availability'),

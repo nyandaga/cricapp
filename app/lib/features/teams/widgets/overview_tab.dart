@@ -11,11 +11,14 @@ import '../../../core/widgets/section_header.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../../data/models/playing_xi.dart';
 import '../../../data/models/team.dart';
+import '../../../domain/fees.dart';
 import '../../../domain/fixtures.dart';
 import '../../../domain/links.dart';
 import '../../../domain/team_messages.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/session_provider.dart';
+import '../screens/team_detail_screen.dart';
+import 'fees_tab.dart';
 import 'matches_tab.dart';
 
 class OverviewTab extends ConsumerWidget {
@@ -80,6 +83,13 @@ class OverviewTab extends ConsumerWidget {
         ),
         const SectionHeader('Next match'),
         _NextMatch(team: team),
+        SectionHeader('Match fees',
+            actionLabel: 'View',
+            onAction: () => DefaultTabController.of(context)
+                .animateTo(TeamTab.fees.index)),
+        FeeSummary(
+            totals: feeTotals(
+                ref.watch(duesProvider(team.id)).asData?.value ?? const [])),
         SectionHeader('Default playing XI',
             actionLabel: canManage ? 'Edit' : null,
             onAction: () => context.push(AppRoutes.teamXi(team.id))),

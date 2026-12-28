@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/models/area.dart';
 import '../data/models/blocked_session.dart';
 import '../data/models/booking.dart';
+import '../data/models/fee_due.dart';
 import '../data/models/fixture.dart';
 import '../data/models/ground.dart';
 import '../data/models/ground_addon.dart';
@@ -140,6 +141,12 @@ final matchXiProvider =
     FutureProvider.family<PlayingXi?, String>((ref, fixtureId) {
   ref.watch(dataRevisionProvider);
   return ref.watch(teamRepositoryProvider).getMatchXi(fixtureId);
+});
+
+final duesProvider =
+    FutureProvider.family<List<FeeDue>, String>((ref, teamId) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(feeRepositoryProvider).getDues(teamId);
 });
 
 final preferenceProvider = FutureProvider<Preference>((ref) {

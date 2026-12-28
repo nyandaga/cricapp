@@ -7,12 +7,13 @@ import '../../../core/widgets/async_value_view.dart';
 import '../../../data/models/team.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/session_provider.dart';
+import '../widgets/fees_tab.dart';
 import '../widgets/matches_tab.dart';
 import '../widgets/overview_tab.dart';
 import '../widgets/squad_tab.dart';
 
 /// Tab positions on the team page.
-enum TeamTab { overview, squad, matches }
+enum TeamTab { overview, squad, matches, fees }
 
 class TeamDetailScreen extends ConsumerWidget {
   const TeamDetailScreen({
@@ -52,6 +53,7 @@ class TeamDetailScreen extends ConsumerWidget {
               Tab(text: 'Overview'),
               Tab(text: 'Squad'),
               Tab(text: 'Matches'),
+              Tab(text: 'Fees'),
             ],
           ),
         ),
@@ -63,6 +65,7 @@ class TeamDetailScreen extends ConsumerWidget {
               OverviewTab(team: t),
               SquadTab(team: t),
               MatchesTab(team: t),
+              FeesTab(team: t),
             ],
           ),
         ),

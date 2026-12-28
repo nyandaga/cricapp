@@ -191,6 +191,26 @@ class AppActions {
     _changed();
   }
 
+  Future<int> raiseFee({
+    required String teamId,
+    required Map<String, String> players,
+    required String description,
+    required int amountPaise,
+    String? fixtureId,
+  }) async =>
+      _done(await _ref.read(feeRepositoryProvider).raise(
+            teamId: teamId,
+            players: players,
+            description: description,
+            amountPaise: amountPaise,
+            fixtureId: fixtureId,
+          ));
+
+  Future<void> setDuePaid(String dueId, {required bool paid}) async {
+    await _ref.read(feeRepositoryProvider).setPaid(dueId, paid: paid);
+    _changed();
+  }
+
   Future<void> savePreference(String userId, Preference preference) async {
     await _ref.read(preferenceRepositoryProvider).savePreference(userId, preference);
     _changed();

@@ -1,4 +1,6 @@
 import '../core/utils/dates.dart';
+import '../core/utils/money.dart';
+import '../data/models/fee_due.dart';
 import '../data/models/fixture.dart';
 import '../data/models/playing_xi.dart';
 import '../data/models/team.dart';
@@ -39,3 +41,11 @@ String teamSheetMessage(Team team, Fixture f, PlayingXi xi) {
     if (f.mapLink.isNotEmpty) f.mapLink,
   ].join('\n');
 }
+
+String feeReminderMessage(Team team, FeeDue due) => [
+      'Hi ${due.playerName.split(' ').first}, ${formatPaise(due.amountPaise)} '
+          'is due to ${team.name} for ${due.description}.',
+      if (team.upiId.isNotEmpty)
+        'Pay by UPI to ${team.upiId}'
+            '${team.upiPayeeName.isEmpty ? '' : ' (${team.upiPayeeName})'}.',
+    ].join('\n');

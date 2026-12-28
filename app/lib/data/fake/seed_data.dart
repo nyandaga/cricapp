@@ -5,6 +5,7 @@ import '../../domain/refund.dart';
 import '../models/area.dart';
 import '../models/blocked_session.dart';
 import '../models/booking.dart';
+import '../models/fee_due.dart';
 import '../models/fixture.dart';
 import '../models/city.dart';
 import '../models/ground.dart';
@@ -44,6 +45,7 @@ class SeedData {
     _reviews(store);
     _teams(store);
     _fixtures(store);
+    _dues(store);
     store.preferences[ravisId] = const Preference(
       ballType: BallType.leather,
       session: SessionPreference.morning,
@@ -557,6 +559,27 @@ class SeedData {
       'u-anil': Rsvp.maybe,
       'u-faisal': Rsvp.out,
     };
+  }
+
+  // ------------------------------------------------------------------ fees
+
+  static void _dues(FakeStore s) {
+    final paidOn = dateOnly(s.now).subtract(const Duration(days: 6));
+    final squad = s.teams.firstWhere((t) => t.id == gladiatorsId);
+    final played = s.playingXis[gladiatorsId]!.starters;
+    const unpaid = {ravisId, 'u-pranav', 'u-imran'};
+    for (final e in played) {
+      s.dues.add(FeeDue(
+        id: 'due-${e.userId}',
+        teamId: gladiatorsId,
+        playerId: e.userId,
+        playerName: squad.memberById(e.userId)!.name,
+        description: 'Match fee vs Manikonda Royals',
+        amountPaise: rupees(400),
+        fixtureId: 'match-past',
+        paidOn: unpaid.contains(e.userId) ? null : paidOn,
+      ));
+    }
   }
 
   // ---------------------------------------------------------------- blocks

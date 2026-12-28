@@ -131,6 +131,9 @@ class FakeTeamRepository implements TeamRepository {
       final matchXi = _s.matchXis[f.id];
       if (matchXi != null) _s.matchXis[f.id] = matchXi.without(userId);
     }
+    // Unpaid fees go with them; what they paid stays in the ledger.
+    _s.dues.removeWhere(
+        (d) => d.teamId == teamId && d.playerId == userId && !d.isPaid);
     return _s.teams[i] =
         t.copyWith(members: t.members.where((m) => m.userId != userId).toList());
   }
