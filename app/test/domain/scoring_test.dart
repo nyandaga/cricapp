@@ -206,4 +206,14 @@ void main() {
     expect(s.commentary.single.text,
         'X to A, FOUR, through cover to the boundary');
   });
+
+  test('a change cannot leave balls after the winning run', () {
+    final m = _match(innings: [
+      [..._start, const Delivery(runs: 1), const EndInnings()],
+      [..._start, const Delivery(), const Delivery(runs: 2)],
+    ]);
+    expect(MatchState(m).finished, isTrue);
+    expect(editBall(m, 3, const Delivery(runs: 4)), isNull);
+    expect(editBall(m, 3, const Delivery(runs: 1)), isNotNull);
+  });
 }

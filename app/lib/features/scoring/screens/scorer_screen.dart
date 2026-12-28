@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../data/models/fixture.dart';
@@ -261,7 +262,10 @@ class _PadState extends ConsumerState<_Pad> {
           const SizedBox(height: 12),
           FilledButton(
             key: const Key('scoring-done'),
-            onPressed: () => context.pop(),
+            // To the result, wherever scoring was opened from.
+            onPressed: () => context.go(
+              AppRoutes.matchScore(widget.team.id, widget.fixture.id),
+            ),
             child: const Text('Done'),
           ),
         ] else if (state.atBreak) ...[

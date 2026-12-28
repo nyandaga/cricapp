@@ -287,6 +287,12 @@ InningsState replayInnings(MatchScoring m, int index, {int? target}) {
           s.invalid++;
           continue;
         }
+        // No ball can follow the end of an innings.
+        if (s.ended ||
+            s.legalBalls >= m.overs * 6 ||
+            (target != null && s.total >= target)) {
+          s.invalid++;
+        }
         if (d.wicket != null &&
             !wicketsAllowed(d.kind, freeHit: s.freeHit)
                 .contains(d.wicket!.type)) {

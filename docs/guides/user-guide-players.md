@@ -102,7 +102,7 @@ Drag to set the batting order, mark **one captain** and **one wicket-keeper**, c
 3. After a hit, tap the ground to show where it went (or **Skip**); it appears in the commentary. Turn off **Ask where the ball went** to score faster.
 4. To correct a ball in the current over, tap it under **This over** and change or remove it. A finished over can be corrected until you choose the next bowler.
 5. **Undo** takes back the last ball. You can also swap strike, change bowler, retire a batter, add penalty runs, change the overs or end the innings.
-6. After the first innings, tap **Start second innings**. The result is worked out for you, and our players' figures go into their Stats and Records.
+6. After the first innings, tap **Start second innings**. The result is worked out for you, and our players' figures go into their Stats and Records. **Done** shows the result; if something is wrong, tap **Correct score** there.
 
 **View scorecard** on the match page has three tabs, **Summary**, **Scorecard** and **Commentary**, and a button to share the score on WhatsApp. In this prototype the score is saved on the scorer's phone only; others cannot see it live.
 

@@ -90,15 +90,17 @@ class MatchCentreScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            floatingActionButton: canManage && !state.finished
+            floatingActionButton: canManage
                 ? FloatingActionButton.extended(
                     key: const Key('continue-scoring'),
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     onPressed: () =>
                         context.push(AppRoutes.scorer(team.id, fixture.id)),
-                    icon: const Icon(Icons.sports_cricket),
-                    label: const Text('Score'),
+                    icon: Icon(
+                      state.finished ? Icons.edit : Icons.sports_cricket,
+                    ),
+                    label: Text(state.finished ? 'Correct score' : 'Score'),
                   )
                 : null,
             body: TabBarView(

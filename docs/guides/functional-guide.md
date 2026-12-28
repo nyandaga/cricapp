@@ -116,6 +116,7 @@ The landing page after login.
 | SCR-7 | Edit a ball | Tap a ball of the current over to change or remove it. Refused if later balls would no longer make sense. | ✅ |
 | SCR-8 | Where it went | Optional tap on one of eight areas, mirrored for left-handers; added to the commentary line | ✅ |
 | SCR-9 | Saved on the phone | Scores and all other changes survive a restart | ✅ |
+| SCR-10 | Correct a finished match | Manager taps Correct score, then undoes or edits balls; result and figures update. A change that leaves balls after the winning run is refused. | ✅ |
 | SCR-5 | Match centre | Summary, Scorecard and Commentary while the match is on and after; share on WhatsApp | ◐ on the scorer's phone only |
 | SCR-6 | Result | Won, lost or tied with the margin; our players' figures feed Stats and Records | ✅ |
 

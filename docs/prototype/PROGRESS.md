@@ -73,6 +73,6 @@ result and player figures.
   match surviving a force-stop. Photos surviving a restart were not tried.
 - Tried on the Pixel 6a (2026-12-28): editing a ball, surviving a force-stop,
   a wicket, the second innings, the result and the player's Stats.
-- Found there: once the scorer screen of a finished match is closed, there is no
-  way back to correct it.
+- Found there: a finished match could not be corrected. Fixed with **Correct
+  score**; **Done** now opens the result. 97 tests pass.
 - Test on the phone, not the emulator (this computer runs out of memory).

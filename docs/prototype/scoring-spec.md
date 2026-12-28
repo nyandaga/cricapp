@@ -37,6 +37,12 @@ Modelled on the flow of common scoring apps; CricNation's own design.
   wicket asks who came in.
 - A change is refused if later balls could not then have happened.
 
+## After the match
+
+**Done** opens the match centre. The captain or vice-captain sees **Correct
+score** there, which reopens the scorer: undo or edit balls, and the result and
+player figures follow.
+
 ## Where the ball went
 
 After runs off the bat, or a catch, the scorer may tap one of eight areas (long

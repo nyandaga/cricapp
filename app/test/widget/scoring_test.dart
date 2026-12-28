@@ -87,9 +87,20 @@ void main() {
       textOf(tester, 'result-text'),
       'Gachibowli Gladiators won by 6 runs',
     );
+    // Done opens the result, from where it can still be corrected.
+    await tapKey(tester, 'scoring-done');
+    expect(find.text('Correct score'), findsOneWidget);
+    await tapKey(tester, 'continue-scoring');
+    await tapKey(tester, 'undo');
+    expect(find.byKey(const Key('result-text')), findsNothing);
+    await ball(tester, '1');
+    await skipArea(tester);
+    expect(
+      textOf(tester, 'result-text'),
+      'Gachibowli Gladiators won by 6 runs',
+    );
     await tapKey(tester, 'scoring-done');
 
-    await tapKey(tester, 'open-scorecard');
     await tapKey(tester, 'tab-scorecard');
     expect(find.text('b Ravi Kumar'), findsOneWidget);
     await tapKey(tester, 'tab-commentary');
