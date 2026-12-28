@@ -118,7 +118,7 @@ class _Figure extends StatelessWidget {
           Text(label, style: theme.textTheme.bodySmall),
           Text(value,
               style: bold
-                  ? theme.textTheme.titleMedium?.copyWith(color: AppColors.navy)
+                  ? theme.textTheme.titleMedium?.copyWith(color: AppColors.primary)
                   : theme.textTheme.bodyMedium),
         ],
       ),

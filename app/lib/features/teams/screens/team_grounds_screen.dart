@@ -52,7 +52,7 @@ class TeamGroundsScreen extends ConsumerWidget {
       floatingActionButton: canManage
           ? FloatingActionButton.extended(
               key: const Key('add-ground'),
-              backgroundColor: AppColors.red,
+              backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
               onPressed: () => showModalBottomSheet<void>(
                 context: context,

@@ -139,7 +139,7 @@ class _SquadTabState extends ConsumerState<SquadTab> {
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 16, right: 4),
       leading: CircleAvatar(
-        backgroundColor: AppColors.navy.withValues(alpha: 0.1),
+        backgroundColor: AppColors.primary.withValues(alpha: 0.1),
         child: Text(m.name.characters.first),
       ),
       title: Text(isMe ? '${m.name} (you)' : m.name),

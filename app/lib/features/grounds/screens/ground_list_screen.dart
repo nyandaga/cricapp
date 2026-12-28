@@ -220,14 +220,14 @@ class _MapPlaceholder extends StatelessWidget {
       key: const Key('map-placeholder'),
       height: 180,
       decoration: BoxDecoration(
-        color: const Color(0xFFDDE7F0),
+        color: AppColors.greenSoft,
         borderRadius: BorderRadius.circular(16),
       ),
       child: const Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.map, size: 48, color: AppColors.navy),
+            Icon(Icons.map, size: 48, color: AppColors.primary),
             SizedBox(height: 8),
             Text('Map preview: Google Maps in the real app'),
           ],

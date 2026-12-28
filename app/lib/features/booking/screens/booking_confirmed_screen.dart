@@ -54,7 +54,7 @@ class BookingConfirmedScreen extends ConsumerWidget {
                   key: const Key('confirmed-booking-id'),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.titleMedium
-                      ?.copyWith(color: AppColors.navy)),
+                      ?.copyWith(color: AppColors.primary)),
               const SizedBox(height: 24),
               Card(
                 child: Padding(

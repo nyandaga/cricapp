@@ -191,6 +191,7 @@ class _BodyState extends ConsumerState<_Body> {
           const SizedBox(height: 12),
           FilledButton(
             key: const Key('cancel-booking'),
+            style: FilledButton.styleFrom(backgroundColor: AppColors.red),
             onPressed: _busy ? null : () => _cancel(b),
             child: const Text('Cancel booking'),
           ),

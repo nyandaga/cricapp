@@ -35,7 +35,7 @@ class TeamListScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('create-team'),
         onPressed: () => context.push(AppRoutes.teamNew),
-        backgroundColor: AppColors.red,
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
         label: const Text('Create team'),

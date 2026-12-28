@@ -23,12 +23,12 @@ class AppPlaceholderImage extends StatelessWidget {
   final double iconSize;
 
   static const _palettes = [
-    [AppColors.navy, Color(0xFF1F5F8B)],
-    [Color(0xFF14532D), AppColors.green],
-    [Color(0xFF7C2D12), Color(0xFFC2410C)],
-    [Color(0xFF312E81), Color(0xFF4F46E5)],
-    [Color(0xFF134E4A), Color(0xFF0D9488)],
-    [Color(0xFF831843), AppColors.red],
+    [AppColors.header, AppColors.primary],
+    [AppColors.primary, Color(0xFF338946)],
+    [Color(0xFF183E27), AppColors.green],
+    [Color(0xFF6B4A1F), Color(0xFFA8844C)],
+    [AppColors.blue, Color(0xFF3D5A99)],
+    [Color(0xFF7F1D1D), AppColors.red],
   ];
 
   @override

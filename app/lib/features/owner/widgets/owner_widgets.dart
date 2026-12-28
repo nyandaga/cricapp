@@ -62,12 +62,12 @@ class KpiTile extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (icon != null) Icon(icon, size: 20, color: AppColors.navy),
+            if (icon != null) Icon(icon, size: 20, color: AppColors.primary),
             const SizedBox(height: 6),
             FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(value,
-                  style: theme.textTheme.titleLarge?.copyWith(color: AppColors.navy)),
+                  style: theme.textTheme.titleLarge?.copyWith(color: AppColors.primary)),
             ),
             Text(label, style: theme.textTheme.bodySmall),
           ],

@@ -180,7 +180,7 @@ class _SessionCard extends StatelessWidget {
       opacity: available ? 1 : 0.65,
       child: Card(
         key: Key('session-${template.name}'),
-        color: selected ? AppColors.green.withValues(alpha: 0.10) : Colors.white,
+        color: selected ? AppColors.green.withValues(alpha: 0.10) : AppColors.card,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: selected ? AppColors.green : color.withValues(alpha: 0.5),

@@ -36,10 +36,10 @@ class DateStrip extends StatelessWidget {
             child: Container(
               width: 56,
               decoration: BoxDecoration(
-                color: isSel ? AppColors.navy : Colors.white,
+                color: isSel ? AppColors.primary : AppColors.card,
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(
-                    color: isSel ? AppColors.navy : Colors.black12),
+                    color: isSel ? AppColors.primary : AppColors.border),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -49,7 +49,7 @@ class DateStrip extends StatelessWidget {
                           color: isSel ? Colors.white70 : theme.colorScheme.outline)),
                   Text(dayNumber(d),
                       style: theme.textTheme.titleLarge?.copyWith(
-                          color: isSel ? Colors.white : AppColors.navy)),
+                          color: isSel ? Colors.white : AppColors.primary)),
                   Text(monthShort(d),
                       style: theme.textTheme.labelSmall?.copyWith(
                           color: isSel ? Colors.white70 : theme.colorScheme.outline)),

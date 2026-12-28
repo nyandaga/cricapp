@@ -28,7 +28,7 @@ class OwnerDashboardScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         key: const Key('add-offline-booking'),
         onPressed: () => context.push(AppRoutes.ownerBookingNew),
-        backgroundColor: AppColors.red,
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
         label: const Text('Add offline booking'),

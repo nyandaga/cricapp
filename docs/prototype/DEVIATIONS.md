@@ -15,3 +15,4 @@
 13. **Occupancy %** is counted over the atomic sessions (Morning, Afternoon, Evening): a Full day booking fills Morning and Afternoon, and blocked sessions are left out of capacity. Logic and tests are in `lib/domain/owner_stats.dart`.
 14. **Links leave the app:** WhatsApp, UPI and maps open through `url_launcher`. The app itself still makes no network calls. If nothing can open a link, the text is copied instead.
 15. **Invite player** records the player directly; no SMS is sent, although the sheet says they get an invite.
+16. **Colour theme** (changed 2026-12-28): pitch green on cream, matching the Dugout web app, instead of the navy and red in brief section 5. Colours are in `lib/core/theme/app_theme.dart`.

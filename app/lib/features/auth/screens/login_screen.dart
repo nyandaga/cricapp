@@ -49,14 +49,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 width: 64,
                 height: 64,
                 decoration: BoxDecoration(
-                  color: AppColors.navy,
+                  color: AppColors.primary,
                   borderRadius: BorderRadius.circular(18),
                 ),
                 child: const Icon(Icons.sports_cricket, color: Colors.white, size: 36),
               ),
               const SizedBox(height: 24),
               Text('CricNation', style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w800, color: AppColors.navy)),
+                    fontWeight: FontWeight.w800, color: AppColors.primary)),
               const SizedBox(height: 8),
               Text('Book cricket grounds in Hyderabad. Organise your team.',
                   style: theme.textTheme.bodyLarge),
@@ -90,7 +90,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.navy.withValues(alpha: 0.06),
+                  color: AppColors.primary.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(

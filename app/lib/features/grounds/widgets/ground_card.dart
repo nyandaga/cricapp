@@ -59,7 +59,7 @@ class GroundCard extends StatelessWidget {
                   Text('from ', style: theme.textTheme.bodySmall),
                   Text(formatPaise(data.fromPricePaise),
                       style: theme.textTheme.titleSmall?.copyWith(
-                          color: AppColors.navy, fontWeight: FontWeight.w700)),
+                          color: AppColors.primary, fontWeight: FontWeight.w700)),
                   Text(' / session', style: theme.textTheme.bodySmall),
                 ],
               ),
@@ -109,7 +109,7 @@ class GroundMiniCard extends StatelessWidget {
                     const Spacer(),
                     Text(formatPaise(data.fromPricePaise),
                         style: theme.textTheme.labelLarge
-                            ?.copyWith(color: AppColors.navy)),
+                            ?.copyWith(color: AppColors.primary)),
                   ],
                 ),
               ],

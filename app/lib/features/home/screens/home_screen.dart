@@ -35,7 +35,7 @@ class HomeScreen extends ConsumerWidget {
           children: [
             Text('Hi ${user?.firstName ?? 'there'}',
                 style: theme.textTheme.headlineMedium
-                    ?.copyWith(fontWeight: FontWeight.w800, color: AppColors.navy)),
+                    ?.copyWith(fontWeight: FontWeight.w800, color: AppColors.primary)),
             const SizedBox(height: 4),
             Text('Ready for your next match?', style: theme.textTheme.bodyLarge),
             const SectionHeader('Your next booking'),

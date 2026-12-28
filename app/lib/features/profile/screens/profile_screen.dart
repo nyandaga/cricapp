@@ -27,7 +27,7 @@ class ProfileScreen extends ConsumerWidget {
             children: [
               CircleAvatar(
                 radius: 32,
-                backgroundColor: AppColors.navy,
+                backgroundColor: AppColors.primary,
                 child: Text(user.name.characters.first,
                     style: const TextStyle(fontSize: 28, color: Colors.white)),
               ),

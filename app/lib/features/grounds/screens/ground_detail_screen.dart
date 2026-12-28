@@ -280,7 +280,7 @@ class _ReviewTile extends StatelessWidget {
               Row(children: [
                 CircleAvatar(
                   radius: 14,
-                  backgroundColor: AppColors.navy.withValues(alpha: 0.1),
+                  backgroundColor: AppColors.primary.withValues(alpha: 0.1),
                   child: Text(review.userName.characters.first,
                       style: const TextStyle(fontSize: 12)),
                 ),

@@ -130,7 +130,7 @@ class _BodyState extends ConsumerState<_Body> {
           children: [
             Text('Booking ID  ${b.id}', style: theme.textTheme.bodySmall),
             StatusChip(b.source.label,
-                color: isApp ? AppColors.navy : theme.colorScheme.outline),
+                color: isApp ? AppColors.primary : theme.colorScheme.outline),
           ],
         ),
         const SizedBox(height: 16),
