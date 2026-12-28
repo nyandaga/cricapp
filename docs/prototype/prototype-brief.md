@@ -5,6 +5,8 @@ Read this whole file before writing code. Also read `docs/first_week_research/` 
 
 ---
 
+> Later additions: [`team-features-spec.md`](team-features-spec.md) extends this brief with team management features.
+
 ## 1. Goal
 
 Build a **clickable Flutter prototype** of the CricNation MVP in `app/` at the repo root. Every button and list item should go somewhere and show realistic **dummy data**. It will be:
