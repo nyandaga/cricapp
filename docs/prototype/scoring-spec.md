@@ -28,12 +28,29 @@ Modelled on the flow of common scoring apps; CricNation's own design.
 - When the match ends, the result is set and our players' figures replace any
   typed in. Undoing back into the match removes them again.
 
+## Editing a ball
+
+- Any ball of the current over can be changed (runs, wide, no ball, byes, leg
+  byes, wicket, area) or removed. A finished over counts as current until the
+  next bowler is chosen.
+- A batter who came in for a wicket that is edited away is ignored. Adding a
+  wicket asks who came in.
+- A change is refused if later balls could not then have happened.
+
+## Where the ball went
+
+After runs off the bat, or a catch, the scorer may tap one of eight areas (long
+off, cover, point, third man, fine leg, square leg, mid-wicket, long on),
+mirrored for left-handers. The commentary line gains, for example, "through
+cover to the boundary". Opponents are assumed right-handed.
+
 ## Stored data
 
 Only the events are stored; the score is replayed from them
-(`lib/domain/scoring.dart`).
+(`lib/domain/scoring.dart`). They are saved on the phone with the rest of the
+data (`lib/data/local/`).
 
 ## Not included
 
-Syncing to other phones, saving across app restarts, DLS, super overs,
+Syncing to other phones, DLS, super overs,
 powerplays, bowler over limits, wagon wheel and charts.

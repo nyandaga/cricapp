@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:path_provider/path_provider.dart';
 
 import '../domain/colours.dart';
 
@@ -13,7 +14,13 @@ final imagePickerProvider =
           try {
             final file = await ImagePicker()
                 .pickImage(source: source, maxWidth: 800, imageQuality: 85);
-            return file?.path;
+            if (file == null) return null;
+            // The picker's copy is in a cache the system may empty.
+            final dir = await getApplicationDocumentsDirectory();
+            final kept = '${dir.path}/pictures-'
+                '${DateTime.now().microsecondsSinceEpoch}-${file.name}';
+            await File(file.path).copy(kept);
+            return kept;
           } catch (_) {
             return null;
           }

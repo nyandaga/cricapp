@@ -58,21 +58,21 @@ class FakeStore {
   final List<MatchPerformance> performances = [];
   final Map<String, MatchScoring> scorings = {};
 
-  int _bookingSeq = 100;
-  int _idSeq = 0;
+  int bookingSeq = 100;
+  int idSeq = 0;
 
   DateTime get now => clock();
 
   Future<void> wait([double factor = 1]) =>
       Future<void>.delayed(latency * factor);
 
-  String nextId(String prefix) => '$prefix-${++_idSeq}';
+  String nextId(String prefix) => '$prefix-${++idSeq}';
 
   String nextBookingId() {
     final n = now;
     final yy = (n.year % 100).toString().padLeft(2, '0');
     final mm = n.month.toString().padLeft(2, '0');
-    final seq = (++_bookingSeq).toString().padLeft(4, '0');
+    final seq = (++bookingSeq).toString().padLeft(4, '0');
     return 'CN-$yy$mm-$seq';
   }
 

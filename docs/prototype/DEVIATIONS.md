@@ -18,3 +18,5 @@
 16. **Colour theme** (changed 2026-12-28): pitch green on cream, matching the Dugout web app, instead of the navy and red in brief section 5. Colours are in `lib/core/theme/app_theme.dart`.
 17. **Home is the player page** (changed 2026-12-28): header with Overview, Stats and Records tabs, replacing the greeting screen in the brief. See `player-page-spec.md`.
 18. **Ball-by-ball scoring** (added 2026-12-28) brings part of roadmap Phase 1.5 into the prototype. See `scoring-spec.md`.
+19. **Data is saved on the phone** (added 2026-12-28), where the brief keeps it in
+    memory only.

@@ -15,7 +15,11 @@ class ScoreSummary extends StatelessWidget {
     required this.state,
     required this.homeName,
     required this.awayName,
+    this.onBallTap,
   });
+
+  /// Given by the scorer to make this over's balls editable.
+  final ValueChanged<int>? onBallTap;
 
   final MatchScoring scoring;
   final MatchState state;
@@ -139,11 +143,24 @@ class ScoreSummary extends StatelessWidget {
             ),
         ],
         const SizedBox(height: 8),
-        Text(
-          'This over: ${s.thisOver.isEmpty ? '–' : s.thisOver.join('  ')}',
-          key: const Key('this-over'),
-          style: theme.textTheme.titleSmall,
-        ),
+        if (onBallTap == null || s.thisOver.isEmpty)
+          Text('This over: ${s.thisOver.isEmpty ? '–' : s.thisOver.join('  ')}',
+              key: const Key('this-over'), style: theme.textTheme.titleSmall)
+        else ...[
+          Text('This over (tap a ball to change it)',
+              style: theme.textTheme.titleSmall),
+          Wrap(
+            spacing: 6,
+            children: [
+              for (var i = 0; i < s.thisOver.length; i++)
+                ActionChip(
+                  key: Key('over-ball-$i'),
+                  label: Text(s.thisOver[i]),
+                  onPressed: () => onBallTap!(i),
+                ),
+            ],
+          ),
+        ],
         if (stand != null) Text('Partnership: ${stand.runs} (${stand.balls})'),
         if (lastOut != null)
           Text(

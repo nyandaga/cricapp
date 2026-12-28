@@ -254,3 +254,37 @@ Future<Delivery?> pickWicket(
     },
   );
 });
+
+enum Correction { runs, wide, noBall, bye, legBye, wicket, area, remove }
+
+/// What to change about a ball already recorded.
+Future<Correction?> pickCorrection(BuildContext context,
+        {required String label, required Delivery old}) =>
+    _sheet<Correction>(
+      context,
+      (ctx) => ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+              title: Text('Change this ball: $label',
+                  style: Theme.of(ctx).textTheme.titleMedium)),
+          for (final (c, text, icon) in [
+            (Correction.runs, 'Runs off the bat', Icons.sports_cricket),
+            (Correction.wide, 'Wide', Icons.swap_horiz),
+            (Correction.noBall, 'No ball', Icons.block),
+            (Correction.bye, 'Byes', Icons.directions_run),
+            (Correction.legBye, 'Leg byes', Icons.airline_seat_legroom_extra),
+            (Correction.wicket, 'Wicket', Icons.close),
+            if (old.kind != BallKind.wide && old.runKind == RunKind.bat)
+              (Correction.area, 'Where it went', Icons.radar),
+            (Correction.remove, 'Remove this ball', Icons.delete_outline),
+          ])
+            ListTile(
+              key: Key('fix-${c.name}'),
+              leading: Icon(icon),
+              title: Text(text),
+              onTap: () => Navigator.of(ctx).pop(c),
+            ),
+        ],
+      ),
+    );

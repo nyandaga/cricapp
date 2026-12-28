@@ -113,6 +113,9 @@ The landing page after login.
 | SCR-2 | Score a ball | Runs, wide, no ball, bye, leg bye, penalty and the wicket types. A wide or no ball adds one run and is bowled again. | ✅ |
 | SCR-3 | Laws applied | Strike changes on odd runs and at the end of an over; no bowler bowls two overs running; a no ball gives a free hit; only bowled, caught, LBW, stumped and hit wicket count for the bowler. | ✅ |
 | SCR-4 | Corrections | Undo ball by ball, swap strike, change bowler, retire hurt or out, change overs, end innings | ✅ |
+| SCR-7 | Edit a ball | Tap a ball of the current over to change or remove it. Refused if later balls would no longer make sense. | ✅ |
+| SCR-8 | Where it went | Optional tap on one of eight areas, mirrored for left-handers; added to the commentary line | ✅ |
+| SCR-9 | Saved on the phone | Scores and all other changes survive a restart | ✅ |
 | SCR-5 | Match centre | Summary, Scorecard and Commentary while the match is on and after; share on WhatsApp | ◐ on the scorer's phone only |
 | SCR-6 | Result | Won, lost or tied with the margin; our players' figures feed Stats and Records | ✅ |
 

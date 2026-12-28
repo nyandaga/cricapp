@@ -3,7 +3,7 @@
 Status: v0.2 · 2026-12-28 · Audience: developers working on the CricNation app
 Related: [Functional Guide](functional-guide.md) · [Architecture (HTML)](architecture.html) · [Prototype brief](../prototype/prototype-brief.md) · [Data model](../first_week_research/03-data-model.md)
 
-> **Where we are:** the app is at the **clickable prototype** stage. All data is fake and in memory. This guide describes both the prototype and the target (Phase 1) setup. Sections marked **(Target)** describe what we build next, not what exists today.
+> **Where we are:** the app is at the **clickable prototype** stage. All data is fake and stays on the phone. This guide describes both the prototype and the target (Phase 1) setup. Sections marked **(Target)** describe what we build next, not what exists today.
 
 ---
 
@@ -14,7 +14,7 @@ Related: [Functional Guide](functional-guide.md) · [Architecture (HTML)](archit
 | Mobile app (players + owners) | Flutter, Material 3 | Same |
 | Navigation | `go_router` | Same |
 | State management | `flutter_riverpod` (Notifier / AsyncNotifier) | Same |
-| Data | In-memory fake repositories with seed data | Supabase (Postgres, Auth, Storage, Realtime, Edge Functions) |
+| Data | Fake repositories with seed data, saved to a JSON file | Supabase (Postgres, Auth, Storage, Realtime, Edge Functions) |
 | Auth | Fake phone + OTP (`123456`) | Supabase phone OTP (SMS provider, e.g. MSG91) |
 | Payments | Simulated payment sheet | Razorpay (UPI, cards) + Razorpay Route for owner payouts |
 | Push / messaging | No push. Messages are pre-filled and opened in WhatsApp (`url_launcher`) | Firebase Cloud Messaging; SMS/WhatsApp via MSG91 / Gupshup / Twilio |
@@ -82,6 +82,7 @@ lib/
     models/         immutable data classes
     repositories/   abstract interfaces (Ground, Booking, Team, Fixture, Fee, Player, Scoring, Preference, Payout)
     fake/           in-memory implementations + seed_data.dart
+    local/          saves the fake store to a JSON file
     supabase/       (Target) Supabase implementations
   domain/      pure business rules: availability, pricing, refunds, owner stats,
                fixtures, fees, team rules, team sheet, team messages, links,
@@ -107,6 +108,7 @@ Screen (widget)  →  Riverpod provider / controller  →  Repository interface 
 - `AppActions` bumps `dataRevisionProvider` after each mutation so the data providers refresh.
 - Pictures are chosen with `image_picker` through `imagePickerProvider`, and a logo's colour is read by `logoColourProvider` (override both in tests). Only the file path is kept.
 - A scored match stores only its events (`MatchScoring`); `domain/scoring.dart` replays them into the score, so undo is removing events. `AppActions.saveScoring` writes the result and player figures when the match finishes.
+- `AppActions` writes the whole store to disk after every change (`data/local/store_codec.dart`). A new model or field must be added there, or it is lost on restart; bump `_version` if old files can no longer be read. Tests run without storage.
 - Links to other apps go through `linkOpenerProvider` (override it in tests); `core/widgets/open_link.dart` copies the text to the clipboard if nothing can open it.
 - Always render all three `AsyncValue` states: loading, error (with retry), data.
 
@@ -202,7 +204,7 @@ Rule: any change to a business rule needs a unit test in the same commit.
 | Gradle build fails after updating Flutter | `flutter clean`, `flutter pub get`, then rebuild; check Android Studio's JDK setting (use the bundled JDK) |
 | Device not shown | `flutter devices`; on a phone, re-enable USB debugging and accept the RSA prompt |
 | `flutter analyze` warnings about unused imports | Remove them; the bar is zero issues |
-| Data "disappeared" | Expected in the prototype: fake data resets on every app restart |
+| Data "disappeared" | Data is in `cricnation.json` in the app's documents folder. Reset demo data, uninstalling or clearing storage removes it; an unreadable or older-version file falls back to the sample data |
 | Booking shows as unavailable | Check for an overlapping booking (Full day blocks Morning and Afternoon) or a blocked session in Owner mode |
 
 ## 12. Glossary

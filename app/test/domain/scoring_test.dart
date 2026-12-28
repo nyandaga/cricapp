@@ -156,4 +156,54 @@ void main() {
     expect(s.wickets, 0);
     expect(s.strikerId, 'a');
   });
+
+  test('change and remove a ball in the over', () {
+    final m = _match(innings: [
+      [..._start, const Delivery(runs: 1), const Delivery(runs: 4)]
+    ]);
+    final edited = MatchState(editBall(m, 3, const Delivery(runs: 2))!).current;
+    expect(edited.total, 6);
+    // With two runs instead of one, A kept the strike and hit the four.
+    expect(edited.batters['a']!.runs, 6);
+    expect(edited.batters['b']!.runs, 0);
+    expect(MatchState(editBall(m, 3, null)!).current.total, 4);
+  });
+
+  test('removing a wicket ignores the batter who came in', () {
+    final m = _match(innings: [
+      [
+        ..._start,
+        const Delivery(wicket: Wicket(WicketType.bowled, 'a')),
+        const SetStriker('c'),
+        const Delivery(runs: 4),
+      ]
+    ]);
+    final s = MatchState(editBall(m, 3, const Delivery())!).current;
+    expect(s.wickets, 0);
+    expect(s.strikerId, 'a');
+    expect(s.batters.containsKey('c'), isFalse);
+  });
+
+  test('a wicket added to a ball needs a replacement', () {
+    final m = _match(innings: [
+      [..._start, const Delivery(), const Delivery(runs: 4)]
+    ]);
+    const out = Delivery(wicket: Wicket(WicketType.bowled, 'a'));
+    expect(editBall(m, 3, out), isNull);
+    final s = MatchState(editBall(m, 3, out, newBatter: 'c')!).current;
+    expect((s.wickets, s.batters['c']!.runs), (1, 4));
+  });
+
+  test('a finished over can be edited until the next bowler', () {
+    final s = _play(List.filled(6, const Delivery()));
+    expect(s.thisOver, hasLength(6));
+    expect(_play([...List.filled(6, const Delivery()), const SetBowler('y')])
+        .thisOver, isEmpty);
+  });
+
+  test('where the ball went is in the commentary', () {
+    final s = _play(const [Delivery(runs: 4, area: FieldArea.cover)]);
+    expect(s.commentary.single.text,
+        'X to A, FOUR, through cover to the boundary');
+  });
 }

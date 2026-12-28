@@ -6,6 +6,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/section_header.dart';
 import '../../../data/models/app_user.dart';
+import '../../../providers/actions_provider.dart';
 import '../../../providers/booking_draft_provider.dart';
 import '../../../providers/session_provider.dart';
 
@@ -99,6 +100,15 @@ class ProfileScreen extends ConsumerWidget {
                   ref.read(sessionProvider.notifier).setMode(AppMode.owner),
             ),
           ),
+          Card(
+            child: ListTile(
+              key: const Key('reset-data'),
+              leading: const Icon(Icons.restart_alt),
+              title: const Text('Reset demo data'),
+              subtitle: const Text('Erase everything saved on this phone'),
+              onTap: () => _confirmReset(context, ref),
+            ),
+          ),
           const SizedBox(height: 24),
           OutlinedButton.icon(
             key: const Key('logout'),
@@ -118,5 +128,33 @@ class ProfileScreen extends ConsumerWidget {
         ],
       ),
     );
+  }
+
+  Future<void> _confirmReset(BuildContext context, WidgetRef ref) async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Reset demo data?'),
+        content: const Text(
+            'Your details, teams, matches, scores and bookings on this phone '
+            'are erased. This cannot be undone.'),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: const Text('Keep')),
+          TextButton(
+              key: const Key('confirm-reset'),
+              onPressed: () => Navigator.of(ctx).pop(true),
+              style: TextButton.styleFrom(foregroundColor: AppColors.red),
+              child: const Text('Erase')),
+        ],
+      ),
+    );
+    if (yes != true || !context.mounted) return;
+    await ref.read(appActionsProvider).resetData();
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Demo data restored.')));
+    }
   }
 }

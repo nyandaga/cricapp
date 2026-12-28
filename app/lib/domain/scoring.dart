@@ -67,8 +67,13 @@ class InningsState {
   bool freeHit = false;
   bool ended = false;
 
-  /// Balls of the over being bowled.
+  /// Balls of the current over, and where each is in the events. A finished
+  /// over stays here until the next bowler is chosen.
   final List<String> thisOver = [];
+  final List<int> thisOverEvents = [];
+
+  /// Balls the events hold that could not have been bowled as recorded.
+  int invalid = 0;
   final List<FallOfWicket> fallOfWickets = [];
   final List<Partnership> partnerships = [];
   final List<CommentLine> commentary = [];
@@ -134,6 +139,19 @@ String ballLabel(Delivery d) {
     if (d.wicket != null) 'W',
   ];
   return parts.where((p) => p.isNotEmpty).join(' ');
+}
+
+/// "through cover", "over long on" and so on.
+String areaPhrase(Delivery d) {
+  final area = d.area;
+  if (area == null) return '';
+  final offBat = d.runKind == RunKind.bat && d.kind != BallKind.wide;
+  return switch (d.wicket?.type) {
+    WicketType.caught => 'in the air to ${area.label}',
+    _ when offBat && d.runs == 6 => 'over ${area.label}',
+    _ when offBat && d.runs == 4 => 'through ${area.label} to the boundary',
+    _ => 'towards ${area.label}',
+  };
 }
 
 String _ballText(Delivery d) {
@@ -209,18 +227,37 @@ InningsState replayInnings(MatchScoring m, int index, {int? target}) {
     s.fallOfWickets.add(FallOfWicket(s.wickets, s.total, s.legalBalls, id));
   }
 
-  for (final e in m.innings[index]) {
+  // Takes the named end if free, else the other: after a ball is edited the
+  // ends may not be where they were when the batter came in.
+  void comeIn(String id, {required bool onStrike}) {
+    final there = s.strikerId == id || s.nonStrikerId == id;
+    if (there || (s.batters[id]?.isOut ?? false)) return;
+    if (s.strikerId != null && s.nonStrikerId != null) return;
+    batter(id).retiredHurt = false;
+    if ((onStrike && s.strikerId == null) || s.nonStrikerId != null) {
+      s.strikerId = id;
+    } else {
+      s.nonStrikerId = id;
+    }
+    startPartnership();
+  }
+
+  var overDone = false;
+  final events = m.innings[index];
+  for (var at = 0; at < events.length; at++) {
+    final e = events[at];
     switch (e) {
       case SetStriker(:final playerId):
-        batter(playerId).retiredHurt = false;
-        s.strikerId = playerId;
-        startPartnership();
+        comeIn(playerId, onStrike: true);
       case SetNonStriker(:final playerId):
-        batter(playerId).retiredHurt = false;
-        s.nonStrikerId = playerId;
-        startPartnership();
+        comeIn(playerId, onStrike: false);
       case SetBowler(:final playerId):
         s.bowlerId = playerId;
+        if (overDone) {
+          s.thisOver.clear();
+          s.thisOverEvents.clear();
+          overDone = false;
+        }
       case SwapStrike():
         swap();
       case Retire(:final playerId, :final out):
@@ -246,7 +283,15 @@ InningsState replayInnings(MatchScoring m, int index, {int? target}) {
         s.ended = true;
       case final Delivery d:
         final strikerId = s.strikerId, bowlerId = s.bowlerId;
-        if (strikerId == null || bowlerId == null) continue;
+        if (strikerId == null || s.nonStrikerId == null || bowlerId == null) {
+          s.invalid++;
+          continue;
+        }
+        if (d.wicket != null &&
+            !wicketsAllowed(d.kind, freeHit: s.freeHit)
+                .contains(d.wicket!.type)) {
+          s.invalid++;
+        }
         final striker = batter(strikerId);
         final bowler = s.bowlers.putIfAbsent(
           bowlerId,
@@ -294,15 +339,26 @@ InningsState replayInnings(MatchScoring m, int index, {int? target}) {
           bowler.balls++;
         }
         s.thisOver.add(ballLabel(d));
+        s.thisOverEvents.add(at);
         // A wide does not use up a free hit.
         if (d.kind != BallKind.wide) s.freeHit = d.kind == BallKind.noBall;
 
         if (d.runs.isOdd) swap();
         final w = d.wicket;
-        var text = '${name(bowlerId)} to ${name(strikerId)}, ${_ballText(d)}';
+        final where = areaPhrase(d);
+        var text = '${name(bowlerId)} to ${name(strikerId)}, ${_ballText(d)}'
+            '${where.isEmpty ? '' : ', $where'}';
         if (w != null) {
           final fielder = w.fielderId == null ? null : name(w.fielderId);
-          final card = batter(w.outId);
+          // Only a run out or obstruction can take the batter at either end;
+          // otherwise it is whoever faced, even if an edit changed who that is.
+          final eitherEnd = w.type == WicketType.runOut ||
+              w.type == WicketType.obstructing;
+          final outId = eitherEnd &&
+                  (w.outId == s.strikerId || w.outId == s.nonStrikerId)
+              ? w.outId
+              : strikerId;
+          final card = batter(outId);
           card.dismissal = _dismissal(w, name(bowlerId), fielder);
           if (bowlerGetsWicket(w.type)) bowler.wickets++;
           final by = w.type == WicketType.caught && w.fielderId == null
@@ -317,9 +373,9 @@ InningsState replayInnings(MatchScoring m, int index, {int? target}) {
             };
             tally?[by] = (tally[by] ?? 0) + 1;
           }
-          fall(w.outId);
-          leaveCrease(w.outId);
-          text += '. OUT! ${name(w.outId)} ${card.dismissal}';
+          fall(outId);
+          leaveCrease(outId);
+          text += '. OUT! ${name(outId)} ${card.dismissal}';
         }
         s.commentary.add(
           CommentLine(
@@ -344,7 +400,7 @@ InningsState replayInnings(MatchScoring m, int index, {int? target}) {
           overConceded = 0;
           overRuns = 0;
           overBowlers.clear();
-          s.thisOver.clear();
+          overDone = true;
           s.previousBowlerId = bowlerId;
           s.bowlerId = null;
           swap();
@@ -473,6 +529,31 @@ MatchScoring addEvents(MatchScoring m, List<ScoreEvent> events) => m.copyWith(
     [...m.innings.last, ...events],
   ],
 );
+
+/// Changes the ball at [at] in the current innings, or removes it when [ball]
+/// is null. [newBatter] comes in after it, for a wicket added by the change.
+/// Returns null if later balls would no longer make sense.
+MatchScoring? editBall(MatchScoring m, int at, Delivery? ball,
+    {String? newBatter}) {
+  final events = [...m.innings.last];
+  if (ball == null) {
+    events.removeAt(at);
+  } else {
+    events[at] = ball;
+    if (newBatter != null) events.insert(at + 1, SetStriker(newBatter));
+  }
+  final next = m.copyWith(
+      innings: [...m.innings.sublist(0, m.innings.length - 1), events]);
+  return MatchState(next).current.invalid == 0 ? next : null;
+}
+
+/// The score just before the event at [at] of the current innings.
+InningsState stateBefore(MatchScoring m, int at) => MatchState(m.copyWith(
+      innings: [
+        ...m.innings.sublist(0, m.innings.length - 1),
+        m.innings.last.sublist(0, at),
+      ],
+    )).current;
 
 /// "124/5 (18.2)".
 String scoreText(InningsState s) =>

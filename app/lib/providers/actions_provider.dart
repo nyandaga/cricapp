@@ -25,7 +25,17 @@ class AppActions {
   AppActions(this._ref);
   final Ref _ref;
 
-  void _changed() => _ref.read(dataRevisionProvider.notifier).bump();
+  void _changed() {
+    _ref.read(dataRevisionProvider.notifier).bump();
+    // Not awaited: the screen need not wait for the disk.
+    _ref.read(persistProvider)();
+  }
+
+  Future<void> resetData() async {
+    await _ref.read(resetDataProvider)();
+    _ref.read(sessionProvider.notifier).rename(demoPlayerUser.name);
+    _ref.read(dataRevisionProvider.notifier).bump();
+  }
 
   T _done<T>(T value) {
     _changed();

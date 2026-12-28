@@ -2,8 +2,8 @@
 
 Flutter prototype of the CricNation MVP: players and captains find and book
 cricket grounds in Hyderabad, and ground owners manage sessions and bookings.
-Everything runs on **dummy data in memory** (no backend, no network, no API
-keys). It is also the starting skeleton of the real app.
+Everything runs on **dummy data kept on the phone** (no backend, no network, no
+API keys). It is also the starting skeleton of the real app.
 
 - Spec: `docs/prototype/prototype-brief.md`
 - Deviations from the brief: `docs/prototype/DEVIATIONS.md`
@@ -72,8 +72,9 @@ You can also switch between the two sides without logging out:
 - **Fees**: Gladiators → Fees → **Pay** opens a UPI app (demo IDs end `@demo`,
   so no real payment can go through).
 
-Data lives in memory and resets when the app restarts. Dates are generated
-relative to today, so the seed data always looks current.
+Changes are saved on the phone and survive a restart; **Profile → Reset demo
+data** goes back to the sample data. Sample dates are generated relative to the
+day the data was first saved, so reset if the upcoming matches have passed.
 
 ## Architecture
 
@@ -88,6 +89,7 @@ lib/
     models/                      plain immutable classes (money is integer paise)
     repositories/                abstract interfaces only
     fake/                        in-memory Fake* repositories + seed_data.dart
+    local/                       saving the store to a JSON file on the phone
   domain/                        pure Dart rules: availability, pricing, commission,
                                  refunds, owner and player stats (all unit-tested)
   providers/                     Riverpod: repositories, data, session, booking draft, actions

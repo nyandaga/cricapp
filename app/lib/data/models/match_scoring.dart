@@ -1,7 +1,9 @@
 /// Ball-by-ball record of one match. The score is never stored: it is worked
 /// out from the events, so that undo is just removing them.
 class ScorePlayer {
-  const ScorePlayer(this.id, this.name);
+  const ScorePlayer(this.id, this.name, {this.leftHanded = false});
+
+  final bool leftHanded;
 
   final String id;
   final String name;
@@ -32,6 +34,22 @@ class Wicket {
   final WicketType type;
   final String outId;
   final String? fielderId;
+}
+
+/// Where a hit ball went, clockwise from long off with the bowler at the top and
+/// a right-hander at the crease. Mirrored for a left-hander.
+enum FieldArea {
+  longOff('long off'),
+  cover('cover'),
+  point('point'),
+  thirdMan('third man'),
+  fineLeg('fine leg'),
+  squareLeg('square leg'),
+  midWicket('mid-wicket'),
+  longOn('long on');
+
+  const FieldArea(this.label);
+  final String label;
 }
 
 sealed class ScoreEvent {
@@ -79,6 +97,7 @@ class Delivery extends ScoreEvent {
     this.kind = BallKind.fair,
     this.runKind = RunKind.bat,
     this.wicket,
+    this.area,
   });
 
   /// Runs hit or run, not counting the run for a wide or no ball.
@@ -86,6 +105,10 @@ class Delivery extends ScoreEvent {
   final BallKind kind;
   final RunKind runKind;
   final Wicket? wicket;
+  final FieldArea? area;
+
+  Delivery withArea(FieldArea? value) => Delivery(
+      runs: runs, kind: kind, runKind: runKind, wicket: wicket, area: value);
 }
 
 class MatchScoring {

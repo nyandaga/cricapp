@@ -10,6 +10,7 @@ import '../../../data/models/team.dart';
 import '../../../domain/scoring.dart';
 import '../../../providers/actions_provider.dart';
 import '../../../providers/session_provider.dart';
+import '../widgets/field_picker.dart';
 import '../widgets/match_data.dart';
 import '../widgets/scoring_dialogs.dart';
 import '../widgets/summary_tab.dart';
@@ -80,6 +81,99 @@ class _PadState extends ConsumerState<_Pad> {
 
   Future<void> _add(ScoreEvent event) => _save(addEvents(_scoring, [event]));
 
+  bool _askArea = true;
+
+  /// Whether the bat met the ball in a way worth placing.
+  bool _wasHit(Delivery d) =>
+      d.kind != BallKind.wide &&
+      d.runKind == RunKind.bat &&
+      (d.runs > 0 || d.wicket?.type == WicketType.caught);
+
+  Future<Delivery> _placed(Delivery d, ScorePlayer striker) async {
+    if (!_askArea || !_wasHit(d) || !mounted) return d;
+    return d.withArea(await pickArea(context,
+        batter: striker.name, leftHanded: striker.leftHanded));
+  }
+
+  /// Change or remove one ball of the current over.
+  Future<void> _editBall(int at, String label) async {
+    final m = _scoring;
+    final before = stateBefore(m, at);
+    final homeBats = m.homeBats(m.innings.length - 1);
+    final batting = homeBats ? m.home : m.away;
+    final bowling = homeBats ? m.away : m.home;
+    final old = m.innings.last[at] as Delivery;
+    ScorePlayer player(String id) =>
+        [...m.home, ...m.away].firstWhere((p) => p.id == id);
+    final striker = player(before.strikerId!);
+
+    final choice = await pickCorrection(context, label: label, old: old);
+    if (choice == null || !mounted) return;
+    Delivery? ball;
+    String? newBatter;
+    switch (choice) {
+      case Correction.remove:
+        break;
+      case Correction.area:
+        final area = await pickArea(context,
+            batter: striker.name, leftHanded: striker.leftHanded);
+        if (area == null) return;
+        ball = old.withArea(area);
+      case Correction.wide:
+        final r = await pickRuns(context, 'Wide: extra runs taken', to: 4);
+        if (r == null) return;
+        ball = Delivery(runs: r, kind: BallKind.wide);
+      case Correction.noBall:
+        ball = await pickNoBall(context);
+        if (ball == null) return;
+      case Correction.bye || Correction.legBye:
+        final r = await pickRuns(context, 'Runs', from: 1);
+        if (r == null) return;
+        ball = Delivery(
+            runs: r,
+            runKind: choice == Correction.bye ? RunKind.bye : RunKind.legBye);
+      case Correction.runs:
+        final r = await pickRuns(context, 'Runs off the bat');
+        if (r == null) return;
+        ball = Delivery(runs: r);
+      case Correction.wicket:
+        ball = await pickWicket(
+          context,
+          freeHit: before.freeHit,
+          striker: striker,
+          nonStriker: player(before.nonStrikerId!),
+          bowler: player(before.bowlerId!),
+          fielders: bowling,
+        );
+        if (ball == null || !mounted) return;
+        if (old.wicket == null) {
+          final waiting = [
+            for (final p in batting)
+              if (p.id != before.strikerId &&
+                  p.id != before.nonStrikerId &&
+                  !(before.batters[p.id]?.isOut ?? false))
+                p
+          ];
+          if (waiting.isNotEmpty) {
+            newBatter = await pickPlayer(context, 'Who came in?', waiting);
+            if (newBatter == null) return;
+          }
+        }
+    }
+    if (ball != null && choice != Correction.area) {
+      ball = await _placed(ball, striker);
+    }
+    if (!mounted) return;
+    final next = editBall(m, at, ball, newBatter: newBatter);
+    if (next == null) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+          content: Text('Later balls would not make sense after that change. '
+              'Use Undo to go back to it.')));
+      return;
+    }
+    await _save(next);
+  }
+
   @override
   Widget build(BuildContext context) {
     final m = _scoring;
@@ -142,13 +236,16 @@ class _PadState extends ConsumerState<_Pad> {
       ),
     );
 
-    Future<void> runs(int r) => _add(Delivery(runs: r));
+    ScorePlayer player(String id) =>
+        [...m.home, ...m.away].firstWhere((p) => p.id == id);
+
+    Future<void> bowled(Delivery d) async =>
+        _add(await _placed(d, player(s.strikerId!)));
+    Future<void> runs(int r) => bowled(Delivery(runs: r));
     Future<void> extra(RunKind kind, String title) async {
       final r = await pickRuns(context, title, from: 1);
       if (r != null) await _add(Delivery(runs: r, runKind: kind));
     }
-
-    ScorePlayer player(String id) => ScorePlayer(id, names[id]!);
 
     return ListView(
       padding: const EdgeInsets.all(12),
@@ -158,6 +255,7 @@ class _PadState extends ConsumerState<_Pad> {
           state: state,
           homeName: widget.team.name,
           awayName: widget.fixture.opponent,
+          onBallTap: (i) => _editBall(s.thisOverEvents[i], s.thisOver[i]),
         ),
         if (result != null) ...[
           const SizedBox(height: 12),
@@ -215,7 +313,14 @@ class _PadState extends ConsumerState<_Pad> {
                 ),
               ),
             ),
-          const SizedBox(height: 8),
+          SwitchListTile(
+            key: const Key('ask-area'),
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Ask where the ball went'),
+            value: _askArea,
+            onChanged: (v) => setState(() => _askArea = v),
+          ),
           Wrap(
             spacing: 6,
             runSpacing: 6,
@@ -235,7 +340,7 @@ class _PadState extends ConsumerState<_Pad> {
                   bowler: player(s.bowlerId!),
                   fielders: bowling,
                 );
-                if (d != null) await _add(d);
+                if (d != null) await bowled(d);
               }, colour: AppColors.red),
               key('wide', 'WD', () async {
                 final r = await pickRuns(
@@ -249,7 +354,7 @@ class _PadState extends ConsumerState<_Pad> {
               }, colour: AppColors.amber),
               key('noball', 'NB', () async {
                 final d = await pickNoBall(context);
-                if (d != null) await _add(d);
+                if (d != null) await bowled(d);
               }, colour: AppColors.amber),
               key(
                 'bye',

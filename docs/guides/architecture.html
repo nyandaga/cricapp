@@ -91,7 +91,7 @@
         <li><b>Money:</b> Razorpay for UPI/card payments, Razorpay Route to pay owners.</li>
         <li><b>Messages:</b> Firebase Cloud Messaging push, plus SMS/WhatsApp through a provider.</li>
       </ul>
-      <div class="callout"><b>Current stage:</b> clickable prototype. Every screen works, but data is fake and lives in memory. The architecture is set up so the fake data layer can be swapped for Supabase without rewriting screens.</div>
+      <div class="callout"><b>Current stage:</b> clickable prototype. Every screen works, but data is fake and stays on the phone. The architecture is set up so the fake data layer can be swapped for Supabase without rewriting screens.</div>
     </section>
 
     <!-- 2 -->
@@ -161,7 +161,7 @@
       <h2>3. Prototype vs target</h2>
       <table>
         <tr><th>Concern</th><th><span class="pill now">NOW</span> Prototype</th><th><span class="pill target">NEXT</span> Phase 1 MVP</th></tr>
-        <tr><td>Data</td><td>In-memory fake repositories, seed data relative to today, resets on restart</td><td>Supabase Postgres via <code>data/supabase/</code> repositories</td></tr>
+        <tr><td>Data</td><td>Fake repositories and seed data, saved to a JSON file on the phone</td><td>Supabase Postgres via <code>data/supabase/</code> repositories</td></tr>
         <tr><td>Login</td><td>Any phone, OTP <code>123456</code>; <code>9000000002</code> = owner</td><td>Supabase phone OTP</td></tr>
         <tr><td>Availability / double booking</td><td>Checked in Dart (<code>domain/availability.dart</code>)</td><td>Same check in UI, <b>enforced</b> by a Postgres exclusion constraint</td></tr>
         <tr><td>Pricing, commission, refunds</td><td>Dart <code>domain/</code> functions + constants</td><td>Recalculated on the server in Edge Functions; app values are display-only</td></tr>
@@ -196,7 +196,7 @@
 
             <rect x="40" y="306" width="300" height="70" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
             <text x="60" y="334" font-weight="700" fill="#0B1F3A" font-size="15">data/fake/ <tspan fill="#2E8B57" font-size="12">NOW</tspan></text>
-            <text x="60" y="356" fill="#5b6475">in-memory + seed_data.dart</text>
+            <text x="60" y="356" fill="#5b6475">seed_data.dart + JSON file</text>
 
             <rect x="380" y="306" width="300" height="70" rx="10" fill="#fff" stroke="#8892a3" stroke-width="1.5" stroke-dasharray="6 4"/>
             <text x="400" y="334" font-weight="700" fill="#0B1F3A" font-size="15">data/supabase/ <tspan fill="#0B1F3A" font-size="12">NEXT</tspan></text>
@@ -586,7 +586,7 @@
         <li>Read this page, then <code>docs/guides/functional-guide.md</code> (what the app does and its rules).</li>
         <li>Install Flutter + Android Studio, run <code>flutter doctor</code> (see <code>technical-guide.md</code> §3).</li>
         <li><code>cd app && flutter pub get && flutter run</code>. Log in with any number and OTP <code>123456</code>.</li>
-        <li>Book a ground end to end, then log out and log in with <code>9000000002</code>. Find your booking in Owner mode. <i>(Prototype data resets when the app restarts, so do both in one run using "Switch to Owner mode" in Profile → Demo tools.)</i></li>
+        <li>Book a ground end to end, then log out and log in with <code>9000000002</code>. Find your booking in Owner mode. <i>(Both accounts share the data saved on the phone, or switch using "Switch to Owner mode" in Profile → Demo tools.)</i></li>
         <li>Open <code>lib/domain/</code> and its tests in <code>test/domain/</code>. These are the business rules.</li>
         <li>Open <code>lib/providers/repository_providers.dart</code>. This is where fake data is wired in.</li>
         <li>Run <code>flutter analyze</code> and <code>flutter test</code>; both must be clean before any commit.</li>

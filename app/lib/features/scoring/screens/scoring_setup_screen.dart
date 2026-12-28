@@ -128,7 +128,9 @@ class _FormState extends ConsumerState<_Form> {
             overs: overs,
             home: [
               for (final m in team.members)
-                if (_playing.contains(m.userId)) ScorePlayer(m.userId, m.name),
+                if (_playing.contains(m.userId))
+                  ScorePlayer(m.userId, m.name,
+                      leftHanded: m.battingStyle.startsWith('Left')),
             ],
             away: away,
             homeWonToss: _weWonToss,

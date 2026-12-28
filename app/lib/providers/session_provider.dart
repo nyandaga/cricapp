@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/models/app_user.dart';
+import 'repository_providers.dart';
 
 /// Which side of the app is currently showing.
 enum AppMode { player, owner }
@@ -35,14 +36,10 @@ const demoOwnerUser = AppUser(
 );
 
 class SessionNotifier extends Notifier<SessionState> {
-  /// The name the demo player saved, kept across logouts.
-  String? _playerName;
-
   @override
   SessionState build() => const SessionState();
 
   void rename(String name) {
-    _playerName = name;
     state = state.copyWith(user: state.user?.copyWith(name: name));
   }
 
@@ -52,7 +49,7 @@ class SessionNotifier extends Notifier<SessionState> {
       state = const SessionState(user: demoOwnerUser, mode: AppMode.owner);
     } else {
       state = SessionState(
-        user: demoPlayerUser.copyWith(phone: phone, name: _playerName),
+        user: demoPlayerUser.copyWith(phone: phone, name: ref.read(savedNameProvider)(demoPlayerUser.id)),
         mode: AppMode.player,
       );
     }

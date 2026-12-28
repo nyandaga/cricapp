@@ -63,3 +63,11 @@ result and player figures.
 - Tried on Emu_Pixel_6a: setup, choosing players, runs, wide, no ball, a wicket
   and the three tabs mid-innings. The second innings and result are covered by
   the widget test, not tried on the emulator.
+
+## Ball editing, shot areas and saving (2026-12-28)
+
+- Edit or remove any ball of the current over; optional ground tap that adds to
+  the commentary; all data saved to a file, with Reset demo data in Profile.
+- `flutter analyze`: no issues. `flutter test`: 96 tests pass.
+- Tried on Emu_Pixel_6a: placing a shot, changing a four to a six, and the
+  match surviving a force-stop. Photos surviving a restart were not tried.
