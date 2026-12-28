@@ -61,6 +61,12 @@ You can also switch between the two sides without logging out:
 - **Offline booking**: Owner → Dashboard → Add offline booking (no platform
   fee, no commission).
 
+- **Teams**: Gladiators → Matches → *Jubilee Hills Warriors*: set
+  availability, **Pick XI**, **Send to group**, **Collect match fee**.
+- **Join a team**: Teams → Join with code → `MIYA24`.
+- **Fees**: Gladiators → Fees → **Pay** opens a UPI app (demo IDs end `@demo`,
+  so no real payment can go through).
+
 Data lives in memory and resets when the app restarts. Dates are generated
 relative to today, so the seed data always looks current.
 
@@ -99,8 +105,14 @@ Rules of the road:
 - State management is Riverpod `Notifier` / `FutureProvider` (no code
   generation). Models are plain Dart classes (no freezed, no build_runner).
 
+## Team features
+
+Join codes, matches, availability, per-match XI, match fees and team grounds are
+described in `docs/prototype/team-features-spec.md`. WhatsApp, UPI and maps open
+in other apps through `url_launcher`.
+
 ## Not in the prototype
 
-Backend, real payments (Razorpay is simulated), real OTP, real maps (a
+Backend, real invitations, real payments (Razorpay is simulated), real OTP, real maps (a
 placeholder panel is shown), scoring, stats, streaming, social, tournaments,
 store and the admin portal.

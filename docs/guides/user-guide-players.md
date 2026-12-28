@@ -46,7 +46,7 @@ The bar at the bottom of the screen has five tabs:
 | **Home** | Your next booking, a **Book a ground** button, grounds recommended for you, your teams |
 | **Grounds** | Search and filter all grounds |
 | **Bookings** | Your upcoming, past and cancelled bookings |
-| **Teams** | Your teams, squads and Playing XI |
+| **Teams** | Your teams, squads, matches, fees and Playing XI |
 | **Profile** | Your details, preferences, and log out |
 
 ## 3. Set your preferences
@@ -66,22 +66,34 @@ When you search, you'll see **"Using your preferences"** at the top. Tap **Clear
 
 ## 4. Teams and your Playing XI
 
-### Create a team (captains)
-1. Go to **Teams → Create team**.
-2. Enter the team name and home area, then tap **Create**.
-You become the **captain** of the team.
+Open a team to see four tabs: **Overview**, **Squad**, **Matches** and **Fees**. The captain and vice-captain manage the team; other players can view it and set their own availability.
 
-### Invite players
-1. Open your team and tap **Invite player**.
-2. Enter the player's mobile number (or share the invite link).
-3. They show as **Invited** until they accept.
+### Create or join a team
+- **Create:** go to **Teams → Create team**, enter the name, and optionally a short name, home area and the treasurer's UPI ID. You become the captain. Change these later with the pencil icon.
+- **Join:** go to **Teams → Join with code** and enter the 6-character code your captain shared.
+
+### Manage the squad (captains)
+- On **Overview**, tap the share icon next to the join code to send it on WhatsApp.
+- On **Squad**, tap **Invite player** to add someone by name and mobile number, with an optional jersey number.
+- Filter by role, tap the chat icon to message a player, or use **⋮** to remove them.
+
+### Matches and availability
+1. On **Matches**, tap **Add match**. A confirmed ground booking also has **Add match for this booking**.
+2. Open the match. Each player marks **Available**, **Maybe** or **Out**.
+3. Captains can **Post poll to group** and **Nudge** players who have not replied.
 
 ### Set your Playing XI
-1. Open your team and tap **Playing XI**.
-2. **Drag** players to set the batting order (1 to 11).
-3. Mark **one captain** and **one wicket-keeper**.
-4. Move up to **4 players** to **Substitutes**.
-5. Tap **Save**. The app tells you if something is missing, for example if you have only 10 starters or no keeper.
+- **Default XI:** on **Overview**, tap **Edit** next to Default playing XI.
+- **Match XI:** open a match and tap **Pick XI**. It starts from the default, without players marked Out.
+
+Drag to set the batting order, mark **one captain** and **one wicket-keeper**, choose up to **4 substitutes**, and save. From the match you can then **Send to group**.
+
+### Match fees
+- Captains tap **Raise a fee** (or **Collect match fee** on a match), then **Remind** and **Mark paid**.
+- To pay your own fee, tap **Pay** to open a UPI app. CricNation cannot see the payment, so your captain marks it paid.
+
+### Team grounds
+On **Overview → Team grounds**, save the places you play. Use **Directions** or **Share location**.
 
 You can be part of more than one team. When you book, the app asks which team the booking is for.
 

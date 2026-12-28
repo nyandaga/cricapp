@@ -24,3 +24,23 @@ Branch: `prototype/clickable-mvp`. Updated after every step.
 - `app/README.md` explains how to run it and lists the demo logins.
 - **Push failed:** `git push -u origin prototype/clickable-mvp` stopped with `could not read Username for 'https://github.com'`: this machine has no GitHub credentials configured for HTTPS. All work is committed locally on `prototype/clickable-mvp`. Run the push from a signed-in shell.
 - **Pull request not opened:** the GitHub CLI (`gh`) is not installed on this machine. After the push, open a PR from `prototype/clickable-mvp` into `develop` titled "Clickable MVP prototype" (suggested body: the summary in `app/README.md` plus the numbers above). Do not merge until reviewed.
+
+## Team features (2026-12-28)
+
+Branch: `prototype/nandu-lovable-features`. Spec: `team-features-spec.md`.
+
+| Phase | Status |
+|---|---|
+| 1. Team and squad | done |
+| 2. Matches and availability | done |
+| 3. Team sheet | done |
+| 4. Match fees | done |
+| 5. Team grounds | done |
+
+- `flutter analyze`: no issues. `flutter test`: 69 tests pass. `flutter build apk --debug`: succeeds.
+- Tried on Emu_Pixel_6a: each phase's main path. The emulator has no WhatsApp or
+  UPI app, so WhatsApp links opened in the browser and "Pay" showed the copy
+  fallback. Still to check on a real phone: handover to WhatsApp and a UPI app.
+  Directions opened Google Maps.
+- `docs/guides/architecture.html`, `technical-guide.md` and `functional-guide.md`
+  do not describe these features yet.
