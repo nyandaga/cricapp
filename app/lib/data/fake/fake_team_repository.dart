@@ -128,6 +128,8 @@ class FakeTeamRepository implements TeamRepository {
     if (xi != null) _s.playingXis[teamId] = xi.without(userId);
     for (final f in _s.fixtures.where((f) => f.teamId == teamId)) {
       _s.availability[f.id]?.remove(userId);
+      final matchXi = _s.matchXis[f.id];
+      if (matchXi != null) _s.matchXis[f.id] = matchXi.without(userId);
     }
     return _s.teams[i] =
         t.copyWith(members: t.members.where((m) => m.userId != userId).toList());
@@ -143,6 +145,12 @@ class FakeTeamRepository implements TeamRepository {
   Future<PlayingXi> getPlayingXi(String teamId) async {
     await _s.wait(0.5);
     return _s.playingXis[teamId] ?? PlayingXi(teamId: teamId, entries: const []);
+  }
+
+  @override
+  Future<PlayingXi?> getMatchXi(String fixtureId) async {
+    await _s.wait(0.5);
+    return _s.matchXis[fixtureId];
   }
 
   @override
@@ -162,6 +170,11 @@ class FakeTeamRepository implements TeamRepository {
     if (starters.where((e) => e.isKeeper).length != 1) {
       throw const RuleViolationException('Pick exactly one wicket-keeper.');
     }
-    _s.playingXis[xi.teamId] = xi;
+    final fixtureId = xi.fixtureId;
+    if (fixtureId == null) {
+      _s.playingXis[xi.teamId] = xi;
+    } else {
+      _s.matchXis[fixtureId] = xi;
+    }
   }
 }

@@ -40,5 +40,10 @@ abstract class TeamRepository {
   /// removed.
   Future<Team> removeMember(String teamId, String userId);
   Future<PlayingXi> getPlayingXi(String teamId);
+
+  /// The XI saved for one match, if any.
+  Future<PlayingXi?> getMatchXi(String fixtureId);
+
+  /// Saves the default XI, or the match XI when `xi.fixtureId` is set.
   Future<void> savePlayingXi(PlayingXi xi);
 }

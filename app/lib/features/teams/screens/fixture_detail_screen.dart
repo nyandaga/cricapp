@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/dates.dart';
 import '../../../core/utils/money.dart';
@@ -142,7 +143,9 @@ class _Body extends ConsumerWidget {
                   fixtureStatusColor(f.status).withValues(alpha: 0.12),
             ),
           ),
-        SectionHeader('Availability'),
+        _TeamSheet(
+            team: team, fixture: f, answers: answers, canManage: canManage),
+        const SectionHeader('Availability'),
         Text(
           '${counts.available} available · ${counts.maybe} maybe · '
           '${counts.out} out · ${counts.noReply} no reply',
@@ -179,6 +182,76 @@ class _Body extends ConsumerWidget {
             icon: const Icon(Icons.delete_outline),
             label: const Text('Delete match'),
           ),
+        ],
+      ],
+    );
+  }
+}
+
+class _TeamSheet extends ConsumerWidget {
+  const _TeamSheet({
+    required this.team,
+    required this.fixture,
+    required this.answers,
+    required this.canManage,
+  });
+
+  final Team team;
+  final Fixture fixture;
+  final Map<String, Rsvp> answers;
+  final bool canManage;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final saved = ref.watch(matchXiProvider(fixture.id)).asData?.value;
+    final complete = saved != null && saved.starters.length == 11;
+    final outButPicked = [
+      for (final e in saved?.entries ?? const [])
+        if (answers[e.userId] == Rsvp.out) team.memberById(e.userId)?.name
+    ].nonNulls;
+    final message =
+        complete ? teamSheetMessage(team, fixture, saved) : null;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SectionHeader('Team sheet'),
+        if (message == null)
+          Text(saved == null
+              ? 'No XI picked for this match yet.'
+              : 'The XI has ${saved.starters.length} of 11 players.')
+        else
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Text(message, key: const Key('team-sheet')),
+            ),
+          ),
+        if (outButPicked.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text('Picked but marked Out: ${outButPicked.join(', ')}',
+                style: const TextStyle(color: AppColors.red)),
+          ),
+        if (canManage) ...[
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const Key('pick-xi'),
+            onPressed: () =>
+                context.push(AppRoutes.matchXi(team.id, fixture.id)),
+            icon: const Icon(Icons.format_list_numbered),
+            label: Text(saved == null ? 'Pick XI' : 'Edit XI'),
+          ),
+          if (message != null) ...[
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              key: const Key('send-sheet'),
+              onPressed: () => openLink(context, ref, whatsAppUri(message),
+                  fallbackText: message),
+              icon: const Icon(Icons.send),
+              label: const Text('Send to group'),
+            ),
+          ],
         ],
       ],
     );

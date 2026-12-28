@@ -31,9 +31,13 @@ class PlayingXiEntry {
 }
 
 class PlayingXi {
-  const PlayingXi({required this.teamId, required this.entries});
+  const PlayingXi(
+      {required this.teamId, required this.entries, this.fixtureId});
 
   final String teamId;
+
+  /// Null for the team's default XI.
+  final String? fixtureId;
   final List<PlayingXiEntry> entries;
 
   /// Copy without one player; the batting order is renumbered.
@@ -42,6 +46,7 @@ class PlayingXi {
     var order = 0;
     return PlayingXi(
       teamId: teamId,
+      fixtureId: fixtureId,
       entries: [for (final e in rest) e.copyWith(battingOrder: ++order)],
     );
   }

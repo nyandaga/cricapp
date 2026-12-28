@@ -46,6 +46,7 @@ class FakeFixtureRepository implements FixtureRepository {
     await _s.wait();
     _s.fixtures.removeAt(_indexOf(fixtureId));
     _s.availability.remove(fixtureId);
+    _s.matchXis.remove(fixtureId);
   }
 
   @override

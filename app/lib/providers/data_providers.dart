@@ -136,6 +136,12 @@ final availabilityProvider =
   return ref.watch(fixtureRepositoryProvider).getAvailability(fixtureId);
 });
 
+final matchXiProvider =
+    FutureProvider.family<PlayingXi?, String>((ref, fixtureId) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(teamRepositoryProvider).getMatchXi(fixtureId);
+});
+
 final preferenceProvider = FutureProvider<Preference>((ref) {
   ref.watch(dataRevisionProvider);
   final user = ref.watch(sessionProvider).user;

@@ -35,6 +35,24 @@ void main() {
     expect(opened.last.path, startsWith('/9190000'));
   });
 
+  testWidgets('pick a match XI from the default and send it', (tester) async {
+    final opened = <Uri>[];
+    await pumpApp(tester, opened: opened);
+    await login(tester);
+    await openGladiators(tester);
+    await tapKey(tester, 'match-match-next');
+    await tapKey(tester, 'pick-xi');
+    // Mohammed Faisal is Out, so the draft has ten starters.
+    expect(find.text('Starting XI (10/11)'), findsOneWidget);
+    await tapKey(tester, 'bench-u-faisal-add');
+    await tapKey(tester, 'save-xi');
+    expect(find.text('Picked but marked Out: Mohammed Faisal'), findsOneWidget);
+    await tapKey(tester, 'send-sheet');
+    final text = opened.last.queryParameters['text']!;
+    expect(text, contains('Ravi Kumar (C)'));
+    expect(text, contains('11. Mohammed Faisal'));
+  });
+
   testWidgets('add a match, change status and delete it', (tester) async {
     await pumpApp(tester);
     await login(tester);
@@ -69,6 +87,9 @@ void main() {
     await tester.enterText(
         find.byKey(const Key('match-opponent')), 'Uppal Titans');
     await tapKey(tester, 'match-save');
+    // Let the team sheet's simulated load finish.
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpAndSettle();
     expect(find.text('vs Uppal Titans'), findsOneWidget);
   });
 

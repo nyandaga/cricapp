@@ -5,31 +5,52 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/status_chip.dart';
+import '../../../data/models/fixture.dart';
 import '../../../data/models/playing_xi.dart';
 import '../../../data/models/team.dart';
 import '../../../data/models/team_member.dart';
 import '../../../data/repositories/exceptions.dart';
+import '../../../domain/team_sheet.dart';
 import '../../../providers/actions_provider.dart';
 import '../../../providers/data_providers.dart';
 
 class PlayingXiEditorScreen extends ConsumerWidget {
-  const PlayingXiEditorScreen({super.key, required this.teamId});
+  const PlayingXiEditorScreen(
+      {super.key, required this.teamId, this.fixtureId});
 
   final String teamId;
+
+  /// Set to edit the XI for one match instead of the default.
+  final String? fixtureId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final team = ref.watch(teamProvider(teamId));
     final xi = ref.watch(playingXiProvider(teamId));
+    final id = fixtureId;
     return Scaffold(
-      appBar: AppBar(title: const Text('Playing XI')),
+      appBar: AppBar(title: Text(id == null ? 'Playing XI' : 'Match XI')),
       body: AsyncValueView(
         value: team,
         onRetry: () => ref.invalidate(teamProvider(teamId)),
         data: (t) => AsyncValueView(
           value: xi,
           onRetry: () => ref.invalidate(playingXiProvider(teamId)),
-          data: (x) => _Editor(team: t, xi: x),
+          data: (x) => id == null
+              ? _Editor(team: t, xi: x)
+              : AsyncValueView(
+                  value: ref.watch(matchXiProvider(id)),
+                  onRetry: () => ref.invalidate(matchXiProvider(id)),
+                  data: (saved) => AsyncValueView(
+                    value: ref.watch(availabilityProvider(id)),
+                    onRetry: () => ref.invalidate(availabilityProvider(id)),
+                    data: (answers) => _Editor(
+                      team: t,
+                      xi: saved ?? draftMatchXi(x, id, answers),
+                      answers: answers,
+                    ),
+                  ),
+                ),
         ),
       ),
     );
@@ -37,10 +58,13 @@ class PlayingXiEditorScreen extends ConsumerWidget {
 }
 
 class _Editor extends ConsumerStatefulWidget {
-  const _Editor({required this.team, required this.xi});
+  const _Editor({required this.team, required this.xi, this.answers});
 
   final Team team;
   final PlayingXi xi;
+
+  /// Replies for the match; null when editing the default XI.
+  final Map<String, Rsvp>? answers;
 
   @override
   ConsumerState<_Editor> createState() => _EditorState();
@@ -67,10 +91,25 @@ class _EditorState extends ConsumerState<_Editor> {
 
   TeamMember _member(String id) => widget.team.memberById(id)!;
 
-  List<String> get _bench => widget.team.members
-      .map((m) => m.userId)
-      .where((id) => !_starters.contains(id) && !_subs.contains(id))
-      .toList();
+  List<String> get _bench {
+    final ids = widget.team.members
+        .map((m) => m.userId)
+        .where((id) => !_starters.contains(id) && !_subs.contains(id))
+        .toList();
+    final answers = widget.answers;
+    if (answers != null) {
+      ids.sort((a, b) =>
+          replyRank(answers[a]).compareTo(replyRank(answers[b])));
+    }
+    return ids;
+  }
+
+  /// Role, plus the reply when picking for a match.
+  String _describe(TeamMember m) {
+    final answers = widget.answers;
+    if (answers == null) return m.primaryRole.label;
+    return '${m.primaryRole.label} · ${answers[m.userId]?.label ?? 'No reply'}';
+  }
 
   List<String> get _errors {
     final e = <String>[];
@@ -127,7 +166,11 @@ class _EditorState extends ConsumerState<_Editor> {
     try {
       await ref
           .read(appActionsProvider)
-          .savePlayingXi(PlayingXi(teamId: widget.team.id, entries: entries));
+          .savePlayingXi(PlayingXi(
+            teamId: widget.team.id,
+            fixtureId: widget.xi.fixtureId,
+            entries: entries,
+          ));
       if (!mounted) return;
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('Playing XI saved')));
@@ -201,7 +244,7 @@ class _EditorState extends ConsumerState<_Editor> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(m.name, style: theme.textTheme.titleSmall),
-                            Text(m.primaryRole.label, style: theme.textTheme.bodySmall),
+                            Text(_describe(m), style: theme.textTheme.bodySmall),
                           ],
                         ),
                       ),
@@ -245,6 +288,7 @@ class _EditorState extends ConsumerState<_Editor> {
                 for (final id in _subs)
                   _PlayerRow(
                     member: _member(id),
+                    detail: _describe(_member(id)),
                     actions: [
                       TextButton(
                           onPressed: () => _toStarters(id),
@@ -266,8 +310,10 @@ class _EditorState extends ConsumerState<_Editor> {
                   _PlayerRow(
                     key: Key('bench-$id'),
                     member: _member(id),
+                    detail: _describe(_member(id)),
                     actions: [
                       TextButton(
+                          key: Key('bench-$id-add'),
                           onPressed: () => _toStarters(id),
                           child: const Text('Add to XI')),
                       TextButton(
@@ -331,9 +377,15 @@ class _Toggle extends StatelessWidget {
 }
 
 class _PlayerRow extends StatelessWidget {
-  const _PlayerRow({super.key, required this.member, required this.actions});
+  const _PlayerRow({
+    super.key,
+    required this.member,
+    required this.detail,
+    required this.actions,
+  });
 
   final TeamMember member;
+  final String detail;
   final List<Widget> actions;
 
   @override
@@ -349,8 +401,7 @@ class _PlayerRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(member.name, style: Theme.of(context).textTheme.titleSmall),
-                  Text(member.primaryRole.label,
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(detail, style: Theme.of(context).textTheme.bodySmall),
                 ],
               ),
             ),

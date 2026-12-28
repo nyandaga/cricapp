@@ -56,6 +56,8 @@ class AppRoutes {
   static String matchNew(String teamId, {String? bookingId}) =>
       '/teams/$teamId/matches/new${bookingId == null ? '' : '?booking=$bookingId'}';
   static String match(String teamId, String id) => '/teams/$teamId/matches/$id';
+  static String matchXi(String teamId, String id) =>
+      '/teams/$teamId/matches/$id/xi';
   static String teamSquad(String id) => '/teams/$id?tab=squad';
   static String team(String id) => '/teams/$id';
   static String teamXi(String id) => '/teams/$id/xi';
@@ -227,6 +229,15 @@ final routerProvider = Provider<GoRouter>((ref) {
                         teamId: s.pathParameters['teamId']!,
                         fixtureId: s.pathParameters['matchId']!,
                       ),
+                      routes: [
+                        GoRoute(
+                          path: 'xi',
+                          builder: (_, s) => PlayingXiEditorScreen(
+                            teamId: s.pathParameters['teamId']!,
+                            fixtureId: s.pathParameters['matchId']!,
+                          ),
+                        ),
+                      ],
                     ),
                     GoRoute(
                       path: 'xi',

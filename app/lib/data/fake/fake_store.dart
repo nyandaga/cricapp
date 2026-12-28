@@ -42,6 +42,7 @@ class FakeStore {
   final List<Team> teams = [];
   final Map<String, PlayingXi> playingXis = {};
   final List<Fixture> fixtures = [];
+  final Map<String, PlayingXi> matchXis = {};
 
   /// fixtureId -> userId -> answer.
   final Map<String, Map<String, Rsvp>> availability = {};

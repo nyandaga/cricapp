@@ -1,5 +1,6 @@
 import '../core/utils/dates.dart';
 import '../data/models/fixture.dart';
+import '../data/models/playing_xi.dart';
 import '../data/models/team.dart';
 
 /// Text of every WhatsApp message the team screens send.
@@ -20,3 +21,21 @@ String pollMessage(Team team, Fixture f) => '${_matchLine(team, f)} (${f.format}
 String nudgeMessage(Team team, Fixture f, String playerName) =>
     'Hi ${playerName.split(' ').first}, are you available for '
     '${_matchLine(team, f)}? Reply YES, NO or MAYBE.';
+
+String teamSheetMessage(Team team, Fixture f, PlayingXi xi) {
+  String name(PlayingXiEntry e) =>
+      team.memberById(e.userId)?.name ?? 'Unknown player';
+  String tags(PlayingXiEntry e) =>
+      '${e.isCaptain ? ' (C)' : ''}${e.isKeeper ? ' (WK)' : ''}';
+  return [
+    '${_matchLine(team, f)} (${f.format}).',
+    '',
+    'Playing XI:',
+    for (final e in xi.starters) '${e.battingOrder}. ${name(e)}${tags(e)}',
+    if (xi.substitutes.isNotEmpty)
+      'Substitutes: ${xi.substitutes.map(name).join(', ')}',
+    '',
+    'Please report 45 minutes before the start.',
+    if (f.mapLink.isNotEmpty) f.mapLink,
+  ].join('\n');
+}
