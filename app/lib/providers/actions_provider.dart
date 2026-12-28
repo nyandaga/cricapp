@@ -4,6 +4,8 @@ import '../data/models/booking.dart';
 import '../data/models/fixture.dart';
 import '../data/models/ground.dart';
 import '../data/models/ground_addon.dart';
+import '../data/models/match_performance.dart';
+import '../data/models/player_profile.dart';
 import '../data/models/pricing_rule.dart';
 import '../data/models/playing_xi.dart';
 import '../data/models/preference.dart';
@@ -13,6 +15,7 @@ import '../data/models/team_member.dart';
 import '../data/repositories/booking_repository.dart';
 import 'data_providers.dart';
 import 'repository_providers.dart';
+import 'session_provider.dart';
 
 /// All writes go through here so every mutation refreshes the data providers
 /// (which keeps the player and owner views of the same booking in sync).
@@ -219,6 +222,22 @@ class AppActions {
 
   Future<void> removeTeamGround(String id) async {
     await _ref.read(teamRepositoryProvider).removeGround(id);
+    _changed();
+  }
+
+  Future<void> saveProfile(PlayerProfile profile) async {
+    await _ref.read(playerRepositoryProvider).saveProfile(profile);
+    _ref.read(sessionProvider.notifier).rename(profile.name);
+    _changed();
+  }
+
+  Future<void> savePerformance(MatchPerformance performance) async {
+    await _ref.read(playerRepositoryProvider).savePerformance(performance);
+    _changed();
+  }
+
+  Future<void> setMatchResult(String fixtureId, MatchResult result) async {
+    await _ref.read(fixtureRepositoryProvider).setResult(fixtureId, result);
     _changed();
   }
 

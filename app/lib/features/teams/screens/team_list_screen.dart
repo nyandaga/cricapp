@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_placeholder_image.dart';
 import '../../../core/widgets/async_value_view.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/picture.dart';
 import '../../../core/widgets/status_chip.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/session_provider.dart';
@@ -68,13 +69,21 @@ class TeamListScreen extends ConsumerWidget {
                     padding: const EdgeInsets.all(14),
                     child: Row(
                       children: [
-                        AppPlaceholderImage(
+                        if (t.logoPath != null)
+                          RoundPicture(
+                            path: t.logoPath,
+                            fallback: t.name,
+                            radius: 28,
+                          )
+                        else
+                          AppPlaceholderImage(
                             name: t.name,
                             height: 56,
                             width: 56,
                             showName: false,
                             iconSize: 26,
-                            borderRadius: 28),
+                            borderRadius: 28,
+                          ),
                         const SizedBox(width: 12),
                         Expanded(
                           child: Column(
@@ -82,9 +91,10 @@ class TeamListScreen extends ConsumerWidget {
                             children: [
                               Text(t.name, style: theme.textTheme.titleMedium),
                               Text(
-                                  '${t.members.length} players'
-                                  '${t.homeArea.isEmpty ? '' : ' · ${t.homeArea}'}',
-                                  style: theme.textTheme.bodySmall),
+                                '${t.members.length} players'
+                                '${t.homeArea.isEmpty ? '' : ' · ${t.homeArea}'}',
+                                style: theme.textTheme.bodySmall,
+                              ),
                             ],
                           ),
                         ),

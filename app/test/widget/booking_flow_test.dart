@@ -9,7 +9,7 @@ void main() {
       (tester) async {
     await pumpApp(tester);
     await login(tester);
-    expect(find.text('Hi Ravi'), findsOneWidget);
+    expect(find.byKey(const Key('player-header')), findsOneWidget);
 
     // Grounds -> Greenfield (matches Ravi's saved preferences).
     await tapKey(tester, 'home-book-ground');

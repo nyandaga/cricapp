@@ -61,6 +61,9 @@ You can also switch between the two sides without logging out:
 - **Offline booking**: Owner → Dashboard → Add offline booking (no platform
   fee, no commission).
 
+- **Player page** (Home): tap the pencil to add a photo, age and primary team.
+  For stats, open Gladiators → Matches → *Manikonda Royals* → Scorecard → Add.
+  Spec: `docs/prototype/player-page-spec.md`.
 - **Teams**: Gladiators → Matches → *Jubilee Hills Warriors*: set
   availability, **Pick XI**, **Send to group**, **Collect match fee**.
 - **Join a team**: Teams → Join with code → `MIYA24`.
@@ -84,7 +87,7 @@ lib/
     repositories/                abstract interfaces only
     fake/                        in-memory Fake* repositories + seed_data.dart
   domain/                        pure Dart rules: availability, pricing, commission,
-                                 refunds, owner stats (all unit-tested)
+                                 refunds, owner and player stats (all unit-tested)
   providers/                     Riverpod: repositories, data, session, booking draft, actions
   features/                      auth, home, grounds, booking, teams, profile, owner, shell
 test/                            domain + data unit tests, widget flow tests

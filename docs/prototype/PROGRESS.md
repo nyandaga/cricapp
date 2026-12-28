@@ -42,5 +42,13 @@ Branch: `prototype/nandu-lovable-features`. Spec: `team-features-spec.md`.
   UPI app, so WhatsApp links opened in the browser and "Pay" showed the copy
   fallback. Still to check on a real phone: handover to WhatsApp and a UPI app.
   Directions opened Google Maps.
-- `docs/guides/architecture.html`, `technical-guide.md` and `functional-guide.md`
-  do not describe these features yet.
+
+## Player page (2026-12-28)
+
+Spec: `player-page-spec.md`. Done: player details and photo, Home as player page
+(Overview, Stats, Records), team logo and colours, match figures.
+
+- `flutter analyze`: no issues. `flutter test`: 78 tests pass. Debug APK builds.
+- Tried on Emu_Pixel_6a: photo from gallery, age, primary team, logo upload
+  (colour picked from it), batting figures reaching Stats and Records. Not tried
+  there: camera capture, bowling entry (covered by widget test).

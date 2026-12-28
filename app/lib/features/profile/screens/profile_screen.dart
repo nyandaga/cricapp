@@ -50,6 +50,15 @@ class ProfileScreen extends ConsumerWidget {
             child: Column(
               children: [
                 ListTile(
+                  key: const Key('profile-details'),
+                  leading: const Icon(Icons.badge_outlined),
+                  title: const Text('My details'),
+                  subtitle: const Text('Photo, age, role, primary team'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push(AppRoutes.profileEdit),
+                ),
+                const Divider(height: 1),
+                ListTile(
                   key: const Key('profile-preferences'),
                   leading: const Icon(Icons.tune),
                   title: const Text('Preferences'),

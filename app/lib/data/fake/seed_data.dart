@@ -459,6 +459,8 @@ class SeedData {
       homeArea: 'Gachibowli',
       shortName: 'GG',
       joinCode: 'GLAD24',
+      colour: 0xFF7A1F2B,
+      accent: 0xFFE1A035,
       // "@demo" is not a real UPI handle, so nobody can be paid by mistake.
       upiId: 'gladiators@demo',
       upiPayeeName: ravisName,
@@ -471,6 +473,8 @@ class SeedData {
       homeArea: 'Kondapur',
       shortName: 'KS',
       joinCode: 'KOND24',
+      colour: 0xFF253A6C,
+      accent: 0xFFE8682C,
       upiId: 'strikers@demo',
       upiPayeeName: 'Rahul Varma',
       members: strikers,
@@ -483,6 +487,8 @@ class SeedData {
       homeArea: 'Miyapur',
       shortName: 'MM',
       joinCode: 'MIYA24',
+      colour: 0xFF0F6E6E,
+      accent: 0xFFF1E5CC,
       upiId: 'mavericks@demo',
       upiPayeeName: 'Sandeep Kulkarni',
       members: [

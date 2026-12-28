@@ -43,11 +43,17 @@ The bar at the bottom of the screen has five tabs:
 
 | Tab | What's there |
 |---|---|
-| **Home** | Your next booking, a **Book a ground** button, grounds recommended for you, your teams |
+| **Home** | Your player page: photo and details, with **Overview** (upcoming matches, next booking, **Book a ground**), **Stats** and **Records** |
 | **Grounds** | Search and filter all grounds |
 | **Bookings** | Your upcoming, past and cancelled bookings |
 | **Teams** | Your teams, squads, matches, fees and Playing XI |
 | **Profile** | Your details, preferences, and log out |
+
+### Your player page
+- **Add your details:** tap the pencil on Home (or **Profile → My details**). Enter your name, age, playing role, batting and bowling style, add a photo and choose your **primary team**. Your page takes that team's colours.
+- **Add your figures:** after a match has started, open it under **Teams → your team → Matches** and use **Scorecard → Add**. Captains can set the result and enter anyone's figures; you can enter your own.
+- **Stats** adds them up, with filters for format, year, team, opponent and ground. **Records** shows your best score and figures, milestones and your team's leaders.
+- Stats are only as accurate as what is typed in. In this prototype they stay on your phone and reset when the app restarts.
 
 ## 3. Set your preferences
 
@@ -71,6 +77,8 @@ Open a team to see four tabs: **Overview**, **Squad**, **Matches** and **Fees**.
 ### Create or join a team
 - **Create:** go to **Teams → Create team**, enter the name, and optionally a short name, home area and the treasurer's UPI ID. You become the captain. Change these later with the pencil icon.
 - **Join:** go to **Teams → Join with code** and enter the 6-character code your captain shared.
+
+- **Logo and colours (captains):** tap the pencil on the team page to upload a logo. The team colour is picked from it, and you can change the team and accent colours.
 
 ### Manage the squad (captains)
 - On **Overview**, tap the share icon next to the join code to send it on WhatsApp.

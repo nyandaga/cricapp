@@ -11,7 +11,13 @@ class Team {
     this.shortName = '',
     this.upiId = '',
     this.upiPayeeName = '',
+    this.logoPath,
+    this.colour = defaultColour,
+    this.accent = defaultAccent,
   });
+
+  static const defaultColour = 0xFF135C30;
+  static const defaultAccent = 0xFFE1A035;
 
   final String id;
   final String name;
@@ -27,6 +33,13 @@ class Team {
   final String upiId;
   final String upiPayeeName;
 
+  /// Image file on this phone.
+  final String? logoPath;
+
+  /// Team colours as 0xAARRGGBB.
+  final int colour;
+  final int accent;
+
   Team copyWith({
     String? name,
     List<TeamMember>? members,
@@ -34,6 +47,9 @@ class Team {
     String? shortName,
     String? upiId,
     String? upiPayeeName,
+    String? logoPath,
+    int? colour,
+    int? accent,
   }) =>
       Team(
         id: id,
@@ -45,6 +61,9 @@ class Team {
         shortName: shortName ?? this.shortName,
         upiId: upiId ?? this.upiId,
         upiPayeeName: upiPayeeName ?? this.upiPayeeName,
+        logoPath: logoPath ?? this.logoPath,
+        colour: colour ?? this.colour,
+        accent: accent ?? this.accent,
       );
 
   TeamMember? memberById(String userId) {

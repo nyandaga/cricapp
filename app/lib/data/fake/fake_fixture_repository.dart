@@ -42,11 +42,19 @@ class FakeFixtureRepository implements FixtureRepository {
   }
 
   @override
+  Future<void> setResult(String fixtureId, MatchResult result) async {
+    await _s.wait(0.5);
+    final i = _indexOf(fixtureId);
+    _s.fixtures[i] = _s.fixtures[i].copyWith(result: result);
+  }
+
+  @override
   Future<void> deleteFixture(String fixtureId) async {
     await _s.wait();
     _s.fixtures.removeAt(_indexOf(fixtureId));
     _s.availability.remove(fixtureId);
     _s.matchXis.remove(fixtureId);
+    _s.performances.removeWhere((p) => p.fixtureId == fixtureId);
   }
 
   @override

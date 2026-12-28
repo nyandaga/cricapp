@@ -5,11 +5,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/router/app_router.dart';
 import '../../../core/widgets/async_value_view.dart';
+import '../../../core/widgets/picture.dart';
 import '../../../data/models/team.dart';
 import '../../../domain/team_rules.dart';
 import '../../../providers/actions_provider.dart';
 import '../../../providers/data_providers.dart';
+import '../../../providers/image_provider.dart';
 import '../../../providers/session_provider.dart';
+import '../widgets/team_identity.dart';
 
 /// Create a team, or edit one when [teamId] is given.
 class TeamFormScreen extends ConsumerWidget {
@@ -49,6 +52,9 @@ class _FormState extends ConsumerState<_Form> {
   late final _payee = TextEditingController(text: widget.team?.upiPayeeName);
   late String? _area =
       (widget.team?.homeArea ?? '').isEmpty ? null : widget.team!.homeArea;
+  late String? _logo = widget.team?.logoPath;
+  late int _colour = widget.team?.colour ?? Team.defaultColour;
+  late int _accent = widget.team?.accent ?? Team.defaultAccent;
   String? _nameError;
   String? _upiError;
   bool _busy = false;
@@ -60,6 +66,18 @@ class _FormState extends ConsumerState<_Form> {
     _upi.dispose();
     _payee.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickLogo() async {
+    final colourOf = ref.read(logoColourProvider);
+    final path = await choosePicture(context, ref);
+    if (path == null) return;
+    final colour = await colourOf(path);
+    if (!mounted) return;
+    setState(() {
+      _logo = path;
+      _colour = colour ?? _colour;
+    });
   }
 
   Future<void> _submit() async {
@@ -81,7 +99,8 @@ class _FormState extends ConsumerState<_Form> {
     final payeeName = payee.isEmpty && upi.isNotEmpty ? user.name : payee;
     final existing = widget.team;
     if (existing == null) {
-      final team = await ref.read(appActionsProvider).createTeam(
+      final actions = ref.read(appActionsProvider);
+      var team = await actions.createTeam(
             name: name,
             homeArea: _area ?? '',
             captainId: user.id,
@@ -91,6 +110,8 @@ class _FormState extends ConsumerState<_Form> {
             upiId: upi,
             upiPayeeName: payeeName,
           );
+      team = await actions.updateTeam(
+          team.copyWith(logoPath: _logo, colour: _colour, accent: _accent));
       if (!mounted) return;
       context.pushReplacement(AppRoutes.team(team.id));
     } else {
@@ -100,6 +121,9 @@ class _FormState extends ConsumerState<_Form> {
             shortName: short.isEmpty ? suggestShortName(name) : short,
             upiId: upi,
             upiPayeeName: payeeName,
+            logoPath: _logo,
+            colour: _colour,
+            accent: _accent,
           ));
       if (!mounted) return;
       context.pop();
@@ -161,6 +185,33 @@ class _FormState extends ConsumerState<_Form> {
           textCapitalization: TextCapitalization.words,
           decoration:
               const InputDecoration(labelText: 'Name on the UPI account'),
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            RoundPicture(path: _logo, fallback: _name.text, radius: 28),
+            const SizedBox(width: 12),
+            TextButton.icon(
+              key: const Key('team-logo'),
+              onPressed: _pickLogo,
+              icon: const Icon(Icons.add_photo_alternate_outlined),
+              label: Text(_logo == null ? 'Add team logo' : 'Change logo'),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        ColourRow(
+          name: 'colour',
+          label: 'Team colour',
+          selected: _colour,
+          onSelected: (c) => setState(() => _colour = c),
+        ),
+        const SizedBox(height: 12),
+        ColourRow(
+          name: 'accent',
+          label: 'Accent colour',
+          selected: _accent,
+          onSelected: (c) => setState(() => _accent = c),
         ),
         const SizedBox(height: 16),
         if (widget.team == null) ...[

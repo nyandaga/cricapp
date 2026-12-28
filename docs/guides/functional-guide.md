@@ -94,6 +94,18 @@ Legend for **Prototype**: ✅ implemented with dummy data · ◐ partly (UI only
 | GRD-T1 | Team grounds | Name, address, map link, notes; usable as a match venue | ✅ no map pin picker |
 | GRD-T2 | Directions and sharing | Opens the maps app; location can be shared on WhatsApp | ✅ |
 
+### 4.3.2 Player page
+The landing page after login.
+
+| ID | Feature | Rules | Prototype |
+|---|---|---|---|
+| PLY-1 | Player details | Name, age (5–90), playing role, batting and bowling style, photo, primary team. Name and styles also update squads. | ✅ |
+| PLY-2 | Overview | Header in the primary team's colours, upcoming matches from all teams, next booking | ✅ |
+| PLY-3 | Match figures | Entered after a match starts. Managers set the result and anyone's figures; players set their own. | ◐ self-reported |
+| PLY-4 | Stats | Batting, bowling and fielding totals and averages; filters by format, year, team, opponent, ground | ✅ starts empty |
+| PLY-5 | Records | Best score and figures, milestones, leaders of the primary team | ✅ starts empty |
+| TEAM-8 | Logo and colours | Captain or vice-captain uploads a logo (colour picked from it) or chooses team and accent colours | ✅ |
+
 ### 4.4 Ground discovery
 | ID | Feature | Rules | Prototype |
 |---|---|---|---|

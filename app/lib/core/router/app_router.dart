@@ -23,8 +23,10 @@ import '../../features/owner/screens/owner_ground_screen.dart';
 import '../../features/owner/screens/owner_payouts_screen.dart';
 import '../../features/profile/screens/help_screen.dart';
 import '../../features/profile/screens/preferences_screen.dart';
+import '../../features/profile/screens/profile_edit_screen.dart';
 import '../../features/profile/screens/profile_screen.dart';
 import '../../features/teams/screens/create_team_screen.dart';
+import '../../features/teams/screens/figures_screen.dart';
 import '../../features/teams/screens/fixture_detail_screen.dart';
 import '../../features/teams/screens/fixture_form_screen.dart';
 import '../../features/teams/screens/join_team_screen.dart';
@@ -68,6 +70,12 @@ class AppRoutes {
   static String teamXi(String id) => '/teams/$id/xi';
   static const profile = '/profile';
   static const preferences = '/profile/preferences';
+  static const profileEdit = '/profile/edit';
+
+  /// The same screen opened from Home, so that saving returns there.
+  static const homeDetails = '/home/details';
+  static String matchFigures(String teamId, String id, String userId) =>
+      '/teams/$teamId/matches/$id/figures/$userId';
   static const help = '/profile/help';
 
   static const owner = '/owner';
@@ -135,6 +143,12 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(
               path: AppRoutes.home,
               builder: (_, _) => const HomeScreen(),
+              routes: [
+                GoRoute(
+                  path: 'details',
+                  builder: (_, _) => const ProfileEditScreen(),
+                ),
+              ],
             ),
           ]),
           StatefulShellBranch(routes: [
@@ -248,6 +262,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                       ),
                       routes: [
                         GoRoute(
+                          path: 'figures/:userId',
+                          builder: (_, s) => FiguresScreen(
+                            teamId: s.pathParameters['teamId']!,
+                            fixtureId: s.pathParameters['matchId']!,
+                            userId: s.pathParameters['userId']!,
+                          ),
+                        ),
+                        GoRoute(
                           path: 'xi',
                           builder: (_, s) => PlayingXiEditorScreen(
                             teamId: s.pathParameters['teamId']!,
@@ -271,6 +293,10 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: AppRoutes.profile,
               builder: (_, _) => const ProfileScreen(),
               routes: [
+                GoRoute(
+                  path: 'edit',
+                  builder: (_, _) => const ProfileEditScreen(),
+                ),
                 GoRoute(
                   path: 'preferences',
                   builder: (_, _) => const PreferencesScreen(),

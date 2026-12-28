@@ -35,8 +35,16 @@ const demoOwnerUser = AppUser(
 );
 
 class SessionNotifier extends Notifier<SessionState> {
+  /// The name the demo player saved, kept across logouts.
+  String? _playerName;
+
   @override
   SessionState build() => const SessionState();
+
+  void rename(String name) {
+    _playerName = name;
+    state = state.copyWith(user: state.user?.copyWith(name: name));
+  }
 
   /// Called after a correct OTP. Owner demo number lands in owner mode.
   void login(String phone) {
@@ -44,7 +52,7 @@ class SessionNotifier extends Notifier<SessionState> {
       state = const SessionState(user: demoOwnerUser, mode: AppMode.owner);
     } else {
       state = SessionState(
-        user: demoPlayerUser.copyWith(phone: phone),
+        user: demoPlayerUser.copyWith(phone: phone, name: _playerName),
         mode: AppMode.player,
       );
     }

@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:cricnation/app.dart';
 
+import 'helpers.dart';
+
 void main() {
   testWidgets('wrong OTP shows an error, right OTP reaches Home, then browse grounds',
       (tester) async {
@@ -26,11 +28,9 @@ void main() {
     await tester.enterText(find.byKey(const Key('otp-field')), '123456');
     await tester.tap(find.byKey(const Key('otp-verify')));
     await tester.pumpAndSettle();
-    expect(find.text('Hi Ravi'), findsOneWidget);
-    expect(find.byKey(const Key('next-booking-card')), findsOneWidget);
+    expect(find.byKey(const Key('player-header')), findsOneWidget);
 
-    await tester.tap(find.byKey(const Key('home-book-ground')));
-    await tester.pumpAndSettle();
+    await tapKey(tester, 'home-book-ground');
     expect(find.text('Using your preferences'), findsOneWidget);
     expect(find.text('Greenfield Cricket Ground'), findsWidgets);
 

@@ -83,7 +83,7 @@
     <!-- 1 -->
     <section id="overview">
       <h2>1. Overview</h2>
-      <p class="lead">CricNation is a ground-booking marketplace for amateur cricket, launching in Hyderabad, with team management: squad, matches, availability, team sheets, match fees and team grounds.</p>
+      <p class="lead">CricNation is a ground-booking marketplace for amateur cricket, launching in Hyderabad, with team management: squad, matches, availability, team sheets, match fees and team grounds. Players land on their own page with stats and records.</p>
       <p><b>Two sides of the marketplace, one app.</b> Players and captains find and book full-size cricket grounds; ground owners manage sessions, prices and bookings in <b>Owner mode</b> of the same Flutter app. CricNation staff use a separate <b>admin web portal</b>.</p>
       <ul class="tight">
         <li><b>Front end:</b> Flutter (Android first, iOS later), Riverpod for state, go_router for navigation.</li>
@@ -192,7 +192,7 @@
 
             <rect x="40" y="208" width="640" height="64" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
             <text x="60" y="234" font-weight="700" fill="#0B1F3A" font-size="15">Contracts: data/repositories/ (abstract)</text>
-            <text x="60" y="256" fill="#5b6475">Ground · Booking · Team · Fixture · Fee · Preference · Payout repositories</text>
+            <text x="60" y="256" fill="#5b6475">Ground · Booking · Team · Fixture · Fee · Player · Preference · Payout</text>
 
             <rect x="40" y="306" width="300" height="70" rx="10" fill="#e6f3ec" stroke="#2E8B57" stroke-width="1.5"/>
             <text x="60" y="334" font-weight="700" fill="#0B1F3A" font-size="15">data/fake/ <tspan fill="#2E8B57" font-size="12">NOW</tspan></text>
@@ -208,7 +208,7 @@
             <text x="830" y="192" text-anchor="middle">availability · pricing</text>
             <text x="830" y="212" text-anchor="middle">refunds · owner stats</text>
             <text x="830" y="232" text-anchor="middle">fixtures · fees · team rules</text>
-            <text x="830" y="252" text-anchor="middle">team sheet · messages · links</text>
+            <text x="830" y="252" text-anchor="middle">team sheet · messages · stats</text>
           </g>
           <path d="M360 84 L360 112" stroke="#5b6475" marker-end="url(#arr2)"/>
           <path d="M360 178 L360 206" stroke="#5b6475" marker-end="url(#arr2)"/>
@@ -356,6 +356,8 @@
         <tr><td><code>/teams/:teamId/xi</code></td><td>Default playing XI</td></tr>
         <tr><td><code>/teams/:teamId/matches/new</code></td><td>Add a match (<code>?booking=</code> prefills from a ground booking)</td></tr>
         <tr><td><code>/teams/:teamId/matches/:matchId</code> · <code>…/xi</code></td><td>Match and availability · XI for that match</td></tr>
+        <tr><td><code>…/matches/:matchId/figures/:userId</code></td><td>Enter a player's match figures</td></tr>
+        <tr><td><code>/home</code> · <code>/home/details</code> · <code>/profile/edit</code></td><td>Player page (Overview, Stats, Records) · player details, from Home or Profile</td></tr>
         <tr><td><code>/teams/:teamId/fees/new</code></td><td>Raise a match fee</td></tr>
         <tr><td><code>/teams/:teamId/grounds</code></td><td>Saved team grounds</td></tr>
       </table>
@@ -458,10 +460,12 @@
       <p>These exist as Dart models in the prototype and are not yet in <code>03-data-model.md</code>.</p>
       <table>
         <tr><th>Model</th><th>Holds</th><th>Linked to</th></tr>
-        <tr><td><code>Team</code>, <code>TeamMember</code></td><td>Join code, short name, treasurer UPI ID; role, phone, jersey</td><td>Team has members</td></tr>
+        <tr><td><code>Team</code>, <code>TeamMember</code></td><td>Join code, short name, treasurer UPI ID, logo and colours; role, phone, jersey</td><td>Team has members</td></tr>
         <tr><td><code>Fixture</code></td><td>Opponent, time, venue, format, fee, home/away, status; availability is stored per player</td><td>Team; optionally a booking</td></tr>
         <tr><td><code>PlayingXi</code></td><td>Starters, substitutes, captain, keeper</td><td>Team (default) or one fixture</td></tr>
         <tr><td><code>FeeDue</code></td><td>Player, amount in paise, paid or due</td><td>Team; optionally a fixture</td></tr>
+        <tr><td><code>PlayerProfile</code></td><td>Age, role, styles, photo, primary team</td><td>User; a team</td></tr>
+        <tr><td><code>MatchPerformance</code></td><td>One player's batting, bowling and fielding figures</td><td>Fixture and player</td></tr>
         <tr><td><code>TeamGround</code></td><td>Name, address, map link, notes</td><td>Team</td></tr>
       </table>
     </section>
@@ -599,6 +603,7 @@
         <tr><td><a href="user-guide-ground-owners.md">user-guide-ground-owners.md</a></td><td>End users: ground owners</td></tr>
         <tr><td><a href="../prototype/prototype-brief.md">prototype/prototype-brief.md</a></td><td>Exact spec the prototype was built from (routes, seed data)</td></tr>
         <tr><td><a href="../prototype/team-features-spec.md">prototype/team-features-spec.md</a></td><td>Team management features and who can do what</td></tr>
+        <tr><td><a href="../prototype/player-page-spec.md">prototype/player-page-spec.md</a></td><td>Player page, stats and records</td></tr>
         <tr><td><a href="../first_week_research/">first_week_research/</a></td><td>MVP scope, roadmap, data model, tech stack, commission review</td></tr>
       </table>
     </section>

@@ -15,12 +15,14 @@ import '../../../data/models/team.dart';
 import '../../../data/models/team_member.dart';
 import '../../../domain/fixtures.dart';
 import '../../../domain/links.dart';
+import '../../../domain/stats.dart';
 import '../../../domain/team_messages.dart';
 import '../../../providers/actions_provider.dart';
 import '../../../providers/data_providers.dart';
 import '../../../providers/session_provider.dart';
 import '../widgets/location_buttons.dart';
 import '../widgets/matches_tab.dart';
+import '../widgets/scorecard.dart';
 
 class FixtureDetailScreen extends ConsumerWidget {
   const FixtureDetailScreen(
@@ -157,6 +159,8 @@ class _Body extends ConsumerWidget {
             icon: const Icon(Icons.currency_rupee),
             label: const Text('Collect match fee'),
           ),
+        if (canRecordFigures(f, ref.watch(nowProvider)))
+          Scorecard(team: team, fixture: f, userId: userId),
         _TeamSheet(
             team: team, fixture: f, answers: answers, canManage: canManage),
         const SectionHeader('Availability'),

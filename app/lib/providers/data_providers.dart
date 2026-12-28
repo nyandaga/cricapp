@@ -7,6 +7,8 @@ import '../data/models/fee_due.dart';
 import '../data/models/fixture.dart';
 import '../data/models/ground.dart';
 import '../data/models/ground_addon.dart';
+import '../data/models/match_performance.dart';
+import '../data/models/player_profile.dart';
 import '../data/models/payout.dart';
 import '../data/models/playing_xi.dart';
 import '../data/models/preference.dart';
@@ -15,6 +17,7 @@ import '../data/models/review.dart';
 import '../data/models/session_template.dart';
 import '../data/models/team.dart';
 import '../data/models/team_ground.dart';
+import '../domain/stats.dart';
 import 'repository_providers.dart';
 import 'session_provider.dart';
 
@@ -154,6 +157,54 @@ final teamGroundsProvider =
     FutureProvider.family<List<TeamGround>, String>((ref, teamId) {
   ref.watch(dataRevisionProvider);
   return ref.watch(teamRepositoryProvider).getGrounds(teamId);
+});
+
+final myProfileProvider = FutureProvider<PlayerProfile>((ref) {
+  ref.watch(dataRevisionProvider);
+  final user = ref.watch(sessionProvider).user;
+  if (user == null) return const PlayerProfile(userId: '');
+  return ref
+      .watch(playerRepositoryProvider)
+      .getProfile(user.id, name: user.name);
+});
+
+/// The logged-in player's figures, each with its match.
+final myStatLinesProvider = FutureProvider<List<StatLine>>((ref) async {
+  ref.watch(dataRevisionProvider);
+  final user = ref.watch(sessionProvider).user;
+  if (user == null) return const [];
+  final players = ref.watch(playerRepositoryProvider);
+  final fixtures = ref.watch(fixtureRepositoryProvider);
+  final performances = await players.getPerformances(user.id);
+  return Future.wait([
+    for (final p in performances)
+      fixtures.getFixture(p.fixtureId).then((f) => StatLine(p, f)),
+  ]);
+});
+
+/// Every player's figures in one team's matches, keyed by user id.
+final teamStatLinesProvider =
+    FutureProvider.family<Map<String, List<StatLine>>, String>(
+        (ref, teamId) async {
+  ref.watch(dataRevisionProvider);
+  final players = ref.watch(playerRepositoryProvider);
+  final fixtures =
+      await ref.watch(fixtureRepositoryProvider).getFixtures(teamId);
+  final perMatch = await Future.wait(
+      [for (final f in fixtures) players.getMatchPerformances(f.id)]);
+  final result = <String, List<StatLine>>{};
+  for (var i = 0; i < fixtures.length; i++) {
+    for (final p in perMatch[i]) {
+      result.putIfAbsent(p.userId, () => []).add(StatLine(p, fixtures[i]));
+    }
+  }
+  return result;
+});
+
+final matchPerformancesProvider =
+    FutureProvider.family<List<MatchPerformance>, String>((ref, fixtureId) {
+  ref.watch(dataRevisionProvider);
+  return ref.watch(playerRepositoryProvider).getMatchPerformances(fixtureId);
 });
 
 final preferenceProvider = FutureProvider<Preference>((ref) {

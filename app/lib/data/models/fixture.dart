@@ -17,6 +17,16 @@ enum Rsvp {
   final String label;
 }
 
+enum MatchResult {
+  won('Won'),
+  lost('Lost'),
+  tied('Tied'),
+  noResult('No result');
+
+  const MatchResult(this.label);
+  final String label;
+}
+
 /// A team's match. Named "fixture" because `Match` is taken by `dart:core`.
 class Fixture {
   const Fixture({
@@ -33,6 +43,7 @@ class Fixture {
     this.status = FixtureStatus.confirmed,
     this.venueId,
     this.bookingId,
+    this.result,
   });
 
   final String id;
@@ -55,7 +66,11 @@ class Fixture {
   /// The ground booking this match was created from.
   final String? bookingId;
 
-  Fixture copyWith({String? id, FixtureStatus? status}) => Fixture(
+  /// Set after the match is played.
+  final MatchResult? result;
+
+  Fixture copyWith({String? id, FixtureStatus? status, MatchResult? result}) =>
+      Fixture(
         id: id ?? this.id,
         teamId: teamId,
         opponent: opponent,
@@ -69,5 +84,6 @@ class Fixture {
         status: status ?? this.status,
         venueId: venueId,
         bookingId: bookingId,
+        result: result ?? this.result,
       );
 }

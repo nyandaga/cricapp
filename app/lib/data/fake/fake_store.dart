@@ -8,7 +8,9 @@ import '../models/fee_due.dart';
 import '../models/fixture.dart';
 import '../models/ground.dart';
 import '../models/ground_addon.dart';
+import '../models/match_performance.dart';
 import '../models/payout.dart';
+import '../models/player_profile.dart';
 import '../models/playing_xi.dart';
 import '../models/preference.dart';
 import '../models/pricing_rule.dart';
@@ -51,6 +53,8 @@ class FakeStore {
   /// fixtureId -> userId -> answer.
   final Map<String, Map<String, Rsvp>> availability = {};
   final Map<String, Preference> preferences = {};
+  final Map<String, PlayerProfile> profiles = {};
+  final List<MatchPerformance> performances = [];
 
   int _bookingSeq = 100;
   int _idSeq = 0;
