@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground owner · CricNation app screens</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Documents"><a href="index.html">Overview</a><a href="player.html">Player and captain</a><a href="owner.html" aria-current=page>Ground owner</a></nav>
+<h1>Ground owner</h1>
+<p>The ground owner screens, in the order they would use them. The green text above each screen is what was tapped to get there.</p>
+</div></header>
+<main>
+<section><div class="wrap"><dl class="facts"><dt>Demo user</dt><dd>Srinivas Rao, Greenfield Cricket Ground</dd><dt>Log in with</dt><dd>9000000002, OTP 123456</dd><dt>Tabs</dt><dd>Dashboard, Calendar, Bookings, Payouts, Ground</dd></dl><ul class="toc"><li><a href="#map">Screen map</a></li><li><a href="#login">Log in</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#newbooking">A team books the ground</a></li><li><a href="#calendar">Calendar and blocking a session</a></li><li><a href="#offline">Add an offline booking</a></li><li><a href="#bookings">Bookings</a></li><li><a href="#manage">Complete, no-show or cancel</a></li><li><a href="#payouts">Payouts</a></li><li><a href="#ground">Ground profile and prices</a></li><li><a href="#settings">Policy, blocked dates and account</a></li></ul></div></section>
+<section id="map"><div class="wrap"><h2>Screen map</h2><p>How the main screens connect. Select a screen to go to its steps. Scroll sideways to see all of it.</p><div class="map" tabindex="0" role="region" aria-label="Screen map, scrollable"><svg xmlns="http://www.w3.org/2000/svg" width="738" height="2550" viewBox="0 0 738 2550" role="img" aria-label="Ground owner screen map">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b97b12"/></marker></defs>
+<g fill="none" stroke="#b97b12" stroke-width="1.8">
+<path d="M406 105.0H433.0V105.0H466" marker-end="url(#a)"/>
+<path d="M406 337.0H433.0V337.0H466" marker-end="url(#a)"/>
+<path d="M256 105.0H283.0V105.0H316" marker-end="url(#a)"/>
+<path d="M256 105.0H283.0V337.0H316" marker-end="url(#a)"/>
+<path d="M556 569.0H583.0V569.0H616" marker-end="url(#a)"/>
+<path d="M406 569.0H433.0V569.0H466" marker-end="url(#a)"/>
+<path d="M256 569.0H283.0V569.0H316" marker-end="url(#a)"/>
+<path d="M406 801.0H433.0V801.0H466" marker-end="url(#a)"/>
+<path d="M406 801.0H433.0V1033.0H466" marker-end="url(#a)"/>
+<path d="M256 801.0H283.0V801.0H316" marker-end="url(#a)"/>
+<path d="M256 1265.0H283.0V1265.0H316" marker-end="url(#a)"/>
+<path d="M406 2193.0H433.0V2193.0H466" marker-end="url(#a)"/>
+<path d="M256 1497.0H283.0V1497.0H316" marker-end="url(#a)"/>
+<path d="M256 1497.0H283.0V1729.0H316" marker-end="url(#a)"/>
+<path d="M256 1497.0H283.0V1961.0H316" marker-end="url(#a)"/>
+<path d="M256 1497.0H283.0V2193.0H316" marker-end="url(#a)"/>
+<path d="M256 1497.0H283.0V2425.0H316" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V105.0H166" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V569.0H166" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V801.0H166" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V1265.0H166" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V1497.0H166" marker-end="url(#a)"/>
+</g>
+<a href="#manage"><title>Cancel</title><image href="img/o-booking-cancel.webp" x="470" y="14" width="84" height="182"/><rect x="470" y="14" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="214" text-anchor="middle">Cancel</text></a>
+<a href="#dashboard"><title>Booking details</title><image href="img/o-booking.webp" x="320" y="14" width="84" height="182"/><rect x="320" y="14" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="214" text-anchor="middle">Booking details</text></a>
+<a href="#offline"><title>Saved</title><image href="img/o-offline-saved.webp" x="470" y="246" width="84" height="182"/><rect x="470" y="246" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="446" text-anchor="middle">Saved</text></a>
+<a href="#offline"><title>Offline booking</title><image href="img/o-offline.webp" x="320" y="246" width="84" height="182"/><rect x="320" y="246" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="446" text-anchor="middle">Offline booking</text></a>
+<a href="#login"><title>Dashboard</title><image href="img/o-dashboard.webp" x="170" y="14" width="84" height="182"/><rect x="170" y="14" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="214" text-anchor="middle">Dashboard</text></a>
+<a href="#calendar"><title>Unblock</title><image href="img/o-unblock.webp" x="620" y="478" width="84" height="182"/><rect x="620" y="478" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="662.0" y="678" text-anchor="middle">Unblock</text></a>
+<a href="#calendar"><title>Blocked</title><image href="img/o-blocked.webp" x="470" y="478" width="84" height="182"/><rect x="470" y="478" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="678" text-anchor="middle">Blocked</text></a>
+<a href="#calendar"><title>Free session</title><image href="img/o-slot.webp" x="320" y="478" width="84" height="182"/><rect x="320" y="478" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="678" text-anchor="middle">Free session</text></a>
+<a href="#calendar"><title>Calendar</title><image href="img/o-calendar.webp" x="170" y="478" width="84" height="182"/><rect x="170" y="478" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="678" text-anchor="middle">Calendar</text></a>
+<a href="#manage"><title>Completed</title><image href="img/o-booking-completed.webp" x="470" y="710" width="84" height="182"/><rect x="470" y="710" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="910" text-anchor="middle">Completed</text></a>
+<a href="#manage"><title>No-show</title><image href="img/o-booking-noshow.webp" x="470" y="942" width="84" height="182"/><rect x="470" y="942" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="1142" text-anchor="middle">No-show</text></a>
+<a href="#manage"><title>Booking details</title><image href="img/o-booking-today.webp" x="320" y="710" width="84" height="182"/><rect x="320" y="710" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="910" text-anchor="middle">Booking details</text></a>
+<a href="#bookings"><title>Bookings</title><image href="img/o-bookings.webp" x="170" y="710" width="84" height="182"/><rect x="170" y="710" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="910" text-anchor="middle">Bookings</text></a>
+<a href="#payouts"><title>Payout details</title><image href="img/o-payout.webp" x="320" y="1174" width="84" height="182"/><rect x="320" y="1174" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="1374" text-anchor="middle">Payout details</text></a>
+<a href="#payouts"><title>Payouts</title><image href="img/o-payouts.webp" x="170" y="1174" width="84" height="182"/><rect x="170" y="1174" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="1374" text-anchor="middle">Payouts</text></a>
+<a href="#ground"><title>Edit prices</title><image href="img/o-price.webp" x="320" y="1406" width="84" height="182"/><rect x="320" y="1406" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="1606" text-anchor="middle">Edit prices</text></a>
+<a href="#ground"><title>Edit add-ons</title><image href="img/o-addon.webp" x="320" y="1638" width="84" height="182"/><rect x="320" y="1638" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="1838" text-anchor="middle">Edit add-ons</text></a>
+<a href="#settings"><title>Policy</title><image href="img/o-policy.webp" x="320" y="1870" width="84" height="182"/><rect x="320" y="1870" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="2070" text-anchor="middle">Policy</text></a>
+<a href="#settings"><title>Reason</title><image href="img/o-block-reason.webp" x="470" y="2102" width="84" height="182"/><rect x="470" y="2102" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="2302" text-anchor="middle">Reason</text></a>
+<a href="#settings"><title>Block dates</title><image href="img/o-block-dates.webp" x="320" y="2102" width="84" height="182"/><rect x="320" y="2102" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="2302" text-anchor="middle">Block dates</text></a>
+<a href="#settings"><title>Help</title><image href="img/o-help.webp" x="320" y="2334" width="84" height="182"/><rect x="320" y="2334" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="2534" text-anchor="middle">Help</text></a>
+<a href="#ground"><title>Ground</title><image href="img/o-ground.webp" x="170" y="1406" width="84" height="182"/><rect x="170" y="1406" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="1606" text-anchor="middle">Ground</text></a>
+<a href="#login"><title>Login</title><image href="img/o-login.webp" x="20" y="14" width="84" height="182"/><rect x="20" y="14" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="62.0" y="214" text-anchor="middle">Login</text></a>
+</svg></div></div></section>
+<section id="login"><div class="wrap"><h2>Log in</h2><p>The same login screen as players. The registered owner number opens the owner side.</p><ol class="flow">
+<li><span class="via">App opens</span><a class="shot" href="img/o-login.webp"><img src="img/o-login.webp" width="393" height="851" loading="lazy" alt="Login screen"></a><h3>1. Login</h3><p>Enter the registered number, 9000000002 in the demo.</p></li>
+<li><span class="via">Continue</span><a class="shot" href="img/o-otp.webp"><img src="img/o-otp.webp" width="393" height="851" loading="lazy" alt="Verify OTP screen"></a><h3>2. Verify OTP</h3><p>Enter 123456.</p></li>
+<li><span class="via">Verify &amp; continue</span><a class="shot" href="img/o-dashboard.webp"><img src="img/o-dashboard.webp" width="393" height="851" loading="lazy" alt="Dashboard screen"></a><h3>3. Dashboard</h3><p>The owner lands on the Dashboard, with the owner’s own five tabs.</p></li>
+</ol></div></section>
+<section id="dashboard"><div class="wrap"><h2>Dashboard</h2><p>Today at the ground and this week in numbers.</p><ol class="flow">
+<li><span class="via">Dashboard tab</span><a class="shot" href="img/o-dashboard.webp"><img src="img/o-dashboard.webp" width="393" height="851" loading="lazy" alt="Today screen"></a><h3>1. Today</h3><p>Bookings this week, net revenue after commission, occupancy and today’s sessions.</p></li>
+<li><span class="via">Scroll down</span><a class="shot" href="img/o-dashboard-alerts.webp"><img src="img/o-dashboard-alerts.webp" width="393" height="851" loading="lazy" alt="New booking alerts screen"></a><h3>2. New booking alerts</h3><p>Recent bookings from teams with the amount the owner receives.</p></li>
+<li><span class="via">Tap an alert</span><a class="shot" href="img/o-booking.webp"><img src="img/o-booking.webp" width="393" height="851" loading="lazy" alt="Booking details screen"></a><h3>3. Booking details</h3><p>Team, contact number and the split between commission and earnings.</p></li>
+</ol><p class="note">“All bookings” opens the Bookings tab. “Add offline booking” is always in reach.</p></div></section>
+<section id="newbooking"><div class="wrap"><h2>A team books the ground</h2><p>What the owner sees after a player pays in the app.</p><ol class="flow">
+<li><span class="via">Player: Pay</span><a class="shot" href="img/p-confirmed.webp"><img src="img/p-confirmed.webp" width="393" height="851" loading="lazy" alt="Player pays screen"></a><h3>1. Player pays</h3><p>Gachibowli Gladiators book Tuesday evening and pay ₹9,649.</p></li>
+<li><span class="via">Owner: Dashboard</span><a class="shot" href="img/o-new-booking-alert.webp"><img src="img/o-new-booking-alert.webp" width="393" height="851" loading="lazy" alt="Alert for the owner screen"></a><h3>2. Alert for the owner</h3><p>The booking is first in the alerts, marked NEW, and the weekly numbers go up. No approval is needed.</p></li>
+</ol></div></section>
+<section id="calendar"><div class="wrap"><h2>Calendar and blocking a session</h2><p>See the week, and close a session that should not be sold.</p><ol class="flow">
+<li><span class="via">Calendar tab</span><a class="shot" href="img/o-calendar.webp"><img src="img/o-calendar.webp" width="393" height="851" loading="lazy" alt="Calendar screen"></a><h3>1. Calendar</h3><p>Each session is free, booked or blocked. Arrows change the week.</p></li>
+<li><span class="via">Tap a free session</span><a class="shot" href="img/o-slot.webp"><img src="img/o-slot.webp" width="393" height="851" loading="lazy" alt="Free session screen"></a><h3>2. Free session</h3><p>Add an offline booking, block the session or block the whole day.</p></li>
+<li><span class="via">Type a reason</span><a class="shot" href="img/o-slot-reason.webp"><img src="img/o-slot-reason.webp" width="393" height="851" loading="lazy" alt="Reason screen"></a><h3>3. Reason</h3><p>For example, pitch maintenance.</p></li>
+<li><span class="via">Block this session</span><a class="shot" href="img/o-blocked.webp"><img src="img/o-blocked.webp" width="393" height="851" loading="lazy" alt="Blocked screen"></a><h3>4. Blocked</h3><p>The session is closed straight away.</p></li>
+<li><span class="via">Player: Book a session</span><a class="shot" href="img/o-player-view.webp"><img src="img/o-player-view.webp" width="393" height="851" loading="lazy" alt="What players see screen"></a><h3>5. What players see</h3><p>The same session shows as Unavailable and cannot be booked.</p></li>
+<li><span class="via">Tap the blocked session</span><a class="shot" href="img/o-unblock.webp"><img src="img/o-unblock.webp" width="393" height="851" loading="lazy" alt="Unblock screen"></a><h3>6. Unblock</h3><p>Confirm to put it back on sale.</p></li>
+</ol><p class="note">Tapping a booked session opens its booking.</p></div></section>
+<section id="offline"><div class="wrap"><h2>Add an offline booking</h2><p>For bookings taken by phone or in person. No commission is charged.</p><ol class="flow">
+<li><span class="via">Add offline booking</span><a class="shot" href="img/o-offline.webp"><img src="img/o-offline.webp" width="393" height="851" loading="lazy" alt="Offline booking screen"></a><h3>1. Offline booking</h3><p>Team, phone, date, session, amount and how it was paid. Taken sessions cannot be picked.</p></li>
+<li><span class="via">Save booking</span><a class="shot" href="img/o-offline-saved.webp"><img src="img/o-offline-saved.webp" width="393" height="851" loading="lazy" alt="Saved screen"></a><h3>2. Saved</h3><p>The booking is tagged Offline and the owner keeps the full amount.</p></li>
+<li><span class="via">Calendar tab, pick the day</span><a class="shot" href="img/o-calendar-day.webp"><img src="img/o-calendar-day.webp" width="393" height="851" loading="lazy" alt="In the calendar screen"></a><h3>3. In the calendar</h3><p>The session now shows as booked for that team.</p></li>
+</ol><p class="note">Also available from the + button on Bookings and from a free session in the Calendar.</p></div></section>
+<section id="bookings"><div class="wrap"><h2>Bookings</h2><p>All bookings, from the app and offline.</p><ol class="flow">
+<li><span class="via">Bookings tab</span><a class="shot" href="img/o-bookings.webp"><img src="img/o-bookings.webp" width="393" height="851" loading="lazy" alt="Upcoming screen"></a><h3>1. Upcoming</h3><p>Each row shows status, source and amount.</p></li>
+<li><span class="via">Today</span><a class="shot" href="img/o-bookings-today.webp"><img src="img/o-bookings-today.webp" width="393" height="851" loading="lazy" alt="Today screen"></a><h3>2. Today</h3><p>Only today’s sessions.</p></li>
+<li><span class="via">Past</span><a class="shot" href="img/o-bookings-past.webp"><img src="img/o-bookings-past.webp" width="393" height="851" loading="lazy" alt="Past screen"></a><h3>3. Past</h3><p>Completed bookings and no-shows.</p></li>
+<li><span class="via">Cancelled</span><a class="shot" href="img/o-bookings-cancelled.webp"><img src="img/o-bookings-cancelled.webp" width="393" height="851" loading="lazy" alt="Cancelled screen"></a><h3>4. Cancelled</h3><p>Bookings cancelled by either side.</p></li>
+</ol></div></section>
+<section id="manage"><div class="wrap"><h2>Complete, no-show or cancel</h2><p>What an owner can do with a booking depends on whether the session has started.</p><ol class="flow">
+<li><span class="via">Tap a booking that has started</span><a class="shot" href="img/o-booking-today.webp"><img src="img/o-booking-today.webp" width="393" height="851" loading="lazy" alt="Session started screen"></a><h3>1. Session started</h3><p>“Mark completed” and “Mark no-show” replace the cancel button.</p></li>
+<li><span class="via">Mark completed</span><a class="shot" href="img/o-booking-completed.webp"><img src="img/o-booking-completed.webp" width="393" height="851" loading="lazy" alt="Completed screen"></a><h3>2. Completed</h3><p>The phone number is partly hidden once a booking is no longer confirmed.</p></li>
+<li><span class="via">Mark no-show</span><a class="shot" href="img/o-booking-noshow.webp"><img src="img/o-booking-noshow.webp" width="393" height="851" loading="lazy" alt="No-show screen"></a><h3>3. No-show</h3><p>The owner still keeps the earnings.</p></li>
+<li><span class="via">Cancel booking, before the start</span><a class="shot" href="img/o-booking-cancel.webp"><img src="img/o-booking-cancel.webp" width="393" height="851" loading="lazy" alt="Cancel? screen"></a><h3>4. Cancel?</h3><p>The team gets a full refund, including the platform fee.</p></li>
+<li><span class="via">Cancel booking</span><a class="shot" href="img/o-booking-cancelled.webp"><img src="img/o-booking-cancelled.webp" width="393" height="851" loading="lazy" alt="Cancelled screen"></a><h3>5. Cancelled</h3><p>Status changes and the refund is shown.</p></li>
+</ol><p class="note">Known issue: after an owner cancels, the booking still shows “You earn ₹8,319”, although the dialog says nothing is earned. The screenshot shows this as the app does it today.</p></div></section>
+<section id="payouts"><div class="wrap"><h2>Payouts</h2><p>Weekly payments for completed app bookings.</p><ol class="flow">
+<li><span class="via">Payouts tab</span><a class="shot" href="img/o-payouts.webp"><img src="img/o-payouts.webp" width="393" height="851" loading="lazy" alt="Payouts screen"></a><h3>1. Payouts</h3><p>Gross, commission and net for each week, Pending or Paid.</p></li>
+<li><span class="via">Tap a week</span><a class="shot" href="img/o-payout.webp"><img src="img/o-payout.webp" width="393" height="851" loading="lazy" alt="Payout details screen"></a><h3>2. Payout details</h3><p>The bookings that make up the amount. Tap one to open it.</p></li>
+</ol><p class="note">Offline bookings are not included, because the owner has already collected them.</p></div></section>
+<section id="ground"><div class="wrap"><h2>Ground profile and prices</h2><p>What players see about the ground.</p><ol class="flow">
+<li><span class="via">Ground tab</span><a class="shot" href="img/o-ground.webp"><img src="img/o-ground.webp" width="393" height="851" loading="lazy" alt="My ground screen"></a><h3>1. My ground</h3><p>Name, description and amenities. Tap an amenity to switch it on or off.</p></li>
+<li><span class="via">Pencil icon</span><a class="shot" href="img/o-ground-name.webp"><img src="img/o-ground-name.webp" width="393" height="851" loading="lazy" alt="Edit name screen"></a><h3>2. Edit name</h3><p>Change the ground’s name.</p></li>
+<li><span class="via">Edit</span><a class="shot" href="img/o-ground-desc.webp"><img src="img/o-ground-desc.webp" width="393" height="851" loading="lazy" alt="Edit description screen"></a><h3>3. Edit description</h3><p>Change the text shown to players.</p></li>
+<li><span class="via">Scroll down</span><a class="shot" href="img/o-ground-sessions.webp"><img src="img/o-ground-sessions.webp" width="393" height="851" loading="lazy" alt="Sessions and prices screen"></a><h3>4. Sessions and prices</h3><p>A weekday and a weekend price for each session.</p></li>
+<li><span class="via">Tap a price</span><a class="shot" href="img/o-price.webp"><img src="img/o-price.webp" width="393" height="851" loading="lazy" alt="Edit a price screen"></a><h3>5. Edit a price</h3><p>Enter the new amount.</p></li>
+<li><span class="via">Save</span><a class="shot" href="img/o-price-saved.webp"><img src="img/o-price-saved.webp" width="393" height="851" loading="lazy" alt="Price updated screen"></a><h3>6. Price updated</h3><p>The new price shows at once.</p></li>
+<li><span class="via">Tap an add-on</span><a class="shot" href="img/o-addon.webp"><img src="img/o-addon.webp" width="393" height="851" loading="lazy" alt="Add-on price screen"></a><h3>7. Add-on price</h3><p>Set the price of balls, umpire, scorer or water.</p></li>
+</ol></div></section>
+<section id="settings"><div class="wrap"><h2>Policy, blocked dates and account</h2><p>The lower part of the Ground tab.</p><ol class="flow">
+<li><span class="via">Scroll to the end</span><a class="shot" href="img/o-ground-bottom.webp"><img src="img/o-ground-bottom.webp" width="393" height="851" loading="lazy" alt="Lower part of the page screen"></a><h3>1. Lower part of the page</h3><p>Cancellation policy, blocked dates, help, mode switch and log out.</p></li>
+<li><span class="via">Edit</span><a class="shot" href="img/o-policy.webp"><img src="img/o-policy.webp" width="393" height="851" loading="lazy" alt="Cancellation policy screen"></a><h3>2. Cancellation policy</h3><p>Free text that players see on the ground page.</p></li>
+<li><span class="via">Block dates</span><a class="shot" href="img/o-block-dates.webp"><img src="img/o-block-dates.webp" width="393" height="851" loading="lazy" alt="Block dates screen"></a><h3>3. Block dates</h3><p>Pick a start and end date to close several days.</p></li>
+<li><span class="via">Save</span><a class="shot" href="img/o-block-reason.webp"><img src="img/o-block-reason.webp" width="393" height="851" loading="lazy" alt="Reason screen"></a><h3>4. Reason</h3><p>Enter a reason. Days that already have a booking are skipped.</p></li>
+<li><span class="via">Help &amp; support</span><a class="shot" href="img/o-help.webp"><img src="img/o-help.webp" width="393" height="851" loading="lazy" alt="Help &amp; support screen"></a><h3>5. Help &amp; support</h3><p>The same help page players have.</p></li>
+</ol><p class="note">“Switch to Player mode” opens the player app without logging out. “Log out” returns to the login screen.</p></div></section>
+</main>
+</body>
+</html>

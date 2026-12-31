@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player and captain · CricNation app screens</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+<nav aria-label="Documents"><a href="index.html">Overview</a><a href="player.html" aria-current=page>Player and captain</a><a href="owner.html">Ground owner</a></nav>
+<h1>Player and captain</h1>
+<p>The player and captain screens, in the order they would use them. The green text above each screen is what was tapped to get there.</p>
+</div></header>
+<main>
+<section><div class="wrap"><dl class="facts"><dt>Demo user</dt><dd>Ravi Kumar, captain of Gachibowli Gladiators</dd><dt>Log in with</dt><dd>Any 10-digit number (for example 9876543210), OTP 123456</dd><dt>Tabs</dt><dd>Home, Grounds, Bookings, Teams, Profile</dd></dl><ul class="toc"><li><a href="#map">Screen map</a></li><li><a href="#login">Log in</a></li><li><a href="#home">Home and player page</a></li><li><a href="#find">Find a ground</a></li><li><a href="#book">Book and pay</a></li><li><a href="#payfail">When payment fails</a></li><li><a href="#bookings">Manage and cancel bookings</a></li><li><a href="#review">Rate a ground</a></li><li><a href="#teams">Create or join a team</a></li><li><a href="#manage">Run a team</a></li><li><a href="#match">Plan a match</a></li><li><a href="#score">Score a match</a></li><li><a href="#figures">Add match figures by hand</a></li><li><a href="#fees">Match fees</a></li><li><a href="#profile">Profile and settings</a></li></ul></div></section>
+<section id="map"><div class="wrap"><h2>Screen map</h2><p>How the main screens connect. Select a screen to go to its steps. Scroll sideways to see all of it.</p><div class="map" tabindex="0" role="region" aria-label="Screen map, scrollable"><svg xmlns="http://www.w3.org/2000/svg" width="1188" height="4406" viewBox="0 0 1188 4406" role="img" aria-label="Player and captain screen map">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b97b12"/></marker></defs>
+<g fill="none" stroke="#b97b12" stroke-width="1.8">
+<path d="M256 105.0H283.0V105.0H316" marker-end="url(#a)"/>
+<path d="M256 105.0H283.0V337.0H316" marker-end="url(#a)"/>
+<path d="M256 105.0H283.0V569.0H316" marker-end="url(#a)"/>
+<path d="M1006 1033.0H1033.0V1033.0H1066" marker-end="url(#a)"/>
+<path d="M856 1033.0H883.0V1033.0H916" marker-end="url(#a)"/>
+<path d="M706 1033.0H733.0V1033.0H766" marker-end="url(#a)"/>
+<path d="M556 1033.0H583.0V1033.0H616" marker-end="url(#a)"/>
+<path d="M406 1033.0H433.0V1033.0H466" marker-end="url(#a)"/>
+<path d="M256 801.0H283.0V801.0H316" marker-end="url(#a)"/>
+<path d="M256 801.0H283.0V1033.0H316" marker-end="url(#a)"/>
+<path d="M406 1265.0H433.0V1265.0H466" marker-end="url(#a)"/>
+<path d="M406 1265.0H433.0V1497.0H466" marker-end="url(#a)"/>
+<path d="M406 1729.0H433.0V1729.0H466" marker-end="url(#a)"/>
+<path d="M256 1265.0H283.0V1265.0H316" marker-end="url(#a)"/>
+<path d="M256 1265.0H283.0V1729.0H316" marker-end="url(#a)"/>
+<path d="M556 2889.0H583.0V2889.0H616" marker-end="url(#a)"/>
+<path d="M1006 3353.0H1033.0V3353.0H1066" marker-end="url(#a)"/>
+<path d="M856 3353.0H883.0V3353.0H916" marker-end="url(#a)"/>
+<path d="M706 3121.0H733.0V3121.0H766" marker-end="url(#a)"/>
+<path d="M706 3121.0H733.0V3353.0H766" marker-end="url(#a)"/>
+<path d="M556 3121.0H583.0V3121.0H616" marker-end="url(#a)"/>
+<path d="M556 3585.0H583.0V3585.0H616" marker-end="url(#a)"/>
+<path d="M406 2425.0H433.0V2425.0H466" marker-end="url(#a)"/>
+<path d="M406 2425.0H433.0V2657.0H466" marker-end="url(#a)"/>
+<path d="M406 2425.0H433.0V2889.0H466" marker-end="url(#a)"/>
+<path d="M406 2425.0H433.0V3121.0H466" marker-end="url(#a)"/>
+<path d="M406 2425.0H433.0V3585.0H466" marker-end="url(#a)"/>
+<path d="M256 1961.0H283.0V1961.0H316" marker-end="url(#a)"/>
+<path d="M256 1961.0H283.0V2193.0H316" marker-end="url(#a)"/>
+<path d="M256 1961.0H283.0V2425.0H316" marker-end="url(#a)"/>
+<path d="M256 3817.0H283.0V3817.0H316" marker-end="url(#a)"/>
+<path d="M256 3817.0H283.0V4049.0H316" marker-end="url(#a)"/>
+<path d="M256 3817.0H283.0V4281.0H316" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V105.0H166" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V801.0H166" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V1265.0H166" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V1961.0H166" marker-end="url(#a)"/>
+<path d="M106 105.0H133.0V3817.0H166" marker-end="url(#a)"/>
+</g>
+<a href="#home"><title>My details</title><image href="img/p-details.webp" x="320" y="14" width="84" height="182"/><rect x="320" y="14" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="214" text-anchor="middle">My details</text></a>
+<a href="#home"><title>Stats</title><image href="img/p-home-stats.webp" x="320" y="246" width="84" height="182"/><rect x="320" y="246" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="446" text-anchor="middle">Stats</text></a>
+<a href="#home"><title>Records</title><image href="img/p-home-records.webp" x="320" y="478" width="84" height="182"/><rect x="320" y="478" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="678" text-anchor="middle">Records</text></a>
+<a href="#login"><title>Home</title><image href="img/p-home.webp" x="170" y="14" width="84" height="182"/><rect x="170" y="14" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="214" text-anchor="middle">Home</text></a>
+<a href="#find"><title>Filters</title><image href="img/p-grounds-filter.webp" x="320" y="710" width="84" height="182"/><rect x="320" y="710" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="910" text-anchor="middle">Filters</text></a>
+<a href="#book"><title>Confirmed</title><image href="img/p-confirmed.webp" x="1070" y="942" width="84" height="182"/><rect x="1070" y="942" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="1112.0" y="1142" text-anchor="middle">Confirmed</text></a>
+<a href="#book"><title>Payment</title><image href="img/p-payment.webp" x="920" y="942" width="84" height="182"/><rect x="920" y="942" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="962.0" y="1142" text-anchor="middle">Payment</text></a>
+<a href="#book"><title>Checkout</title><image href="img/p-checkout.webp" x="770" y="942" width="84" height="182"/><rect x="770" y="942" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="812.0" y="1142" text-anchor="middle">Checkout</text></a>
+<a href="#book"><title>Add-ons</title><image href="img/p-addons-chosen.webp" x="620" y="942" width="84" height="182"/><rect x="620" y="942" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="662.0" y="1142" text-anchor="middle">Add-ons</text></a>
+<a href="#book"><title>Choose session</title><image href="img/p-book-session.webp" x="470" y="942" width="84" height="182"/><rect x="470" y="942" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="1142" text-anchor="middle">Choose session</text></a>
+<a href="#find"><title>Ground details</title><image href="img/p-ground.webp" x="320" y="942" width="84" height="182"/><rect x="320" y="942" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="1142" text-anchor="middle">Ground details</text></a>
+<a href="#find"><title>Grounds</title><image href="img/p-grounds.webp" x="170" y="710" width="84" height="182"/><rect x="170" y="710" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="910" text-anchor="middle">Grounds</text></a>
+<a href="#bookings"><title>Cancel</title><image href="img/p-cancel.webp" x="470" y="1174" width="84" height="182"/><rect x="470" y="1174" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="1374" text-anchor="middle">Cancel</text></a>
+<a href="#match"><title>Add match</title><image href="img/p-match-new.webp" x="470" y="1406" width="84" height="182"/><rect x="470" y="1406" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="1606" text-anchor="middle">Add match</text></a>
+<a href="#bookings"><title>Booking details</title><image href="img/p-booking.webp" x="320" y="1174" width="84" height="182"/><rect x="320" y="1174" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="1374" text-anchor="middle">Booking details</text></a>
+<a href="#review"><title>Rate ground</title><image href="img/p-review.webp" x="470" y="1638" width="84" height="182"/><rect x="470" y="1638" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="1838" text-anchor="middle">Rate ground</text></a>
+<a href="#review"><title>Past booking</title><image href="img/p-booking-past.webp" x="320" y="1638" width="84" height="182"/><rect x="320" y="1638" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="1838" text-anchor="middle">Past booking</text></a>
+<a href="#bookings"><title>Bookings</title><image href="img/p-bookings.webp" x="170" y="1174" width="84" height="182"/><rect x="170" y="1174" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="1374" text-anchor="middle">Bookings</text></a>
+<a href="#teams"><title>Create team</title><image href="img/p-team-create.webp" x="320" y="1870" width="84" height="182"/><rect x="320" y="1870" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="2070" text-anchor="middle">Create team</text></a>
+<a href="#teams"><title>Join with code</title><image href="img/p-team-join.webp" x="320" y="2102" width="84" height="182"/><rect x="320" y="2102" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="2302" text-anchor="middle">Join with code</text></a>
+<a href="#manage"><title>Playing XI</title><image href="img/p-xi.webp" x="470" y="2334" width="84" height="182"/><rect x="470" y="2334" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="2534" text-anchor="middle">Playing XI</text></a>
+<a href="#manage"><title>Team grounds</title><image href="img/p-team-grounds.webp" x="470" y="2566" width="84" height="182"/><rect x="470" y="2566" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="2766" text-anchor="middle">Team grounds</text></a>
+<a href="#manage"><title>Invite player</title><image href="img/p-invite.webp" x="620" y="2798" width="84" height="182"/><rect x="620" y="2798" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="662.0" y="2998" text-anchor="middle">Invite player</text></a>
+<a href="#manage"><title>Squad</title><image href="img/p-squad.webp" x="470" y="2798" width="84" height="182"/><rect x="470" y="2798" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="2998" text-anchor="middle">Squad</text></a>
+<a href="#match"><title>Pick XI</title><image href="img/p-match-xi.webp" x="770" y="3030" width="84" height="182"/><rect x="770" y="3030" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="812.0" y="3230" text-anchor="middle">Pick XI</text></a>
+<a href="#score"><title>Result</title><image href="img/p-match-result.webp" x="1070" y="3262" width="84" height="182"/><rect x="1070" y="3262" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="1112.0" y="3462" text-anchor="middle">Result</text></a>
+<a href="#score"><title>Scoring pad</title><image href="img/p-scorer.webp" x="920" y="3262" width="84" height="182"/><rect x="920" y="3262" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="962.0" y="3462" text-anchor="middle">Scoring pad</text></a>
+<a href="#score"><title>Set up scoring</title><image href="img/p-score-setup.webp" x="770" y="3262" width="84" height="182"/><rect x="770" y="3262" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="812.0" y="3462" text-anchor="middle">Set up scoring</text></a>
+<a href="#match"><title>Match page</title><image href="img/p-match.webp" x="620" y="3030" width="84" height="182"/><rect x="620" y="3030" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="662.0" y="3230" text-anchor="middle">Match page</text></a>
+<a href="#match"><title>Matches</title><image href="img/p-matches.webp" x="470" y="3030" width="84" height="182"/><rect x="470" y="3030" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="3230" text-anchor="middle">Matches</text></a>
+<a href="#fees"><title>Raise a fee</title><image href="img/p-fee-raise.webp" x="620" y="3494" width="84" height="182"/><rect x="620" y="3494" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="662.0" y="3694" text-anchor="middle">Raise a fee</text></a>
+<a href="#fees"><title>Fees</title><image href="img/p-fees.webp" x="470" y="3494" width="84" height="182"/><rect x="470" y="3494" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="512.0" y="3694" text-anchor="middle">Fees</text></a>
+<a href="#manage"><title>Team overview</title><image href="img/p-team.webp" x="320" y="2334" width="84" height="182"/><rect x="320" y="2334" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="2534" text-anchor="middle">Team overview</text></a>
+<a href="#teams"><title>Teams</title><image href="img/p-teams.webp" x="170" y="1870" width="84" height="182"/><rect x="170" y="1870" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="2070" text-anchor="middle">Teams</text></a>
+<a href="#profile"><title>Preferences</title><image href="img/p-preferences.webp" x="320" y="3726" width="84" height="182"/><rect x="320" y="3726" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="3926" text-anchor="middle">Preferences</text></a>
+<a href="#profile"><title>Help</title><image href="img/p-help.webp" x="320" y="3958" width="84" height="182"/><rect x="320" y="3958" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="4158" text-anchor="middle">Help</text></a>
+<a href="#profile"><title>Owner mode</title><image href="img/p-switched-owner.webp" x="320" y="4190" width="84" height="182"/><rect x="320" y="4190" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="362.0" y="4390" text-anchor="middle">Owner mode</text></a>
+<a href="#profile"><title>Profile</title><image href="img/p-profile.webp" x="170" y="3726" width="84" height="182"/><rect x="170" y="3726" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="212.0" y="3926" text-anchor="middle">Profile</text></a>
+<a href="#login"><title>Login</title><image href="img/p-login.webp" x="20" y="14" width="84" height="182"/><rect x="20" y="14" width="84" height="182" rx="4" fill="none" stroke="#145c30"/><text x="62.0" y="214" text-anchor="middle">Login</text></a>
+</svg></div></div></section>
+<section id="login"><div class="wrap"><h2>Log in</h2><p>Phone number and one-time code. New numbers do not need to register.</p><ol class="flow">
+<li><span class="via">App opens</span><a class="shot" href="img/p-login.webp"><img src="img/p-login.webp" width="393" height="851" loading="lazy" alt="Login screen"></a><h3>1. Login</h3><p>Enter a 10-digit mobile number. The demo numbers are printed on the screen.</p></li>
+<li><span class="via">Continue with a short number</span><a class="shot" href="img/p-login-error.webp"><img src="img/p-login-error.webp" width="393" height="851" loading="lazy" alt="Number not valid screen"></a><h3>2. Number not valid</h3><p>“Enter a valid 10-digit mobile number” appears under the field.</p></li>
+<li><span class="via">Continue</span><a class="shot" href="img/p-otp.webp"><img src="img/p-otp.webp" width="393" height="851" loading="lazy" alt="Verify OTP screen"></a><h3>3. Verify OTP</h3><p>Enter the 6-digit code. In the prototype it is always 123456.</p></li>
+<li><span class="via">Verify &amp; continue with another code</span><a class="shot" href="img/p-otp-error.webp"><img src="img/p-otp-error.webp" width="393" height="851" loading="lazy" alt="Wrong code screen"></a><h3>4. Wrong code</h3><p>“Incorrect OTP” appears. Correct the code and try again.</p></li>
+<li><span class="via">Verify &amp; continue</span><a class="shot" href="img/p-home.webp"><img src="img/p-home.webp" width="393" height="851" loading="lazy" alt="Home screen"></a><h3>5. Home</h3><p>The player lands on Home. The five tabs stay at the bottom of every screen from here on.</p></li>
+</ol></div></section>
+<section id="home"><div class="wrap"><h2>Home and player page</h2><p>The Home tab is the player’s own page: what is coming up, career stats and records.</p><ol class="flow">
+<li><span class="via">Home tab</span><a class="shot" href="img/p-home.webp"><img src="img/p-home.webp" width="393" height="851" loading="lazy" alt="Overview screen"></a><h3>1. Overview</h3><p>Upcoming matches, the next booking and a “Book a ground” button.</p></li>
+<li><span class="via">Scroll down</span><a class="shot" href="img/p-home-more.webp"><img src="img/p-home-more.webp" width="393" height="851" loading="lazy" alt="Overview, scrolled screen"></a><h3>2. Overview, scrolled</h3><p>Team shortcuts and recommended grounds.</p></li>
+<li><span class="via">Stats tab</span><a class="shot" href="img/p-home-stats.webp"><img src="img/p-home-stats.webp" width="393" height="851" loading="lazy" alt="Stats, empty screen"></a><h3>3. Stats, empty</h3><p>Batting, bowling and fielding totals. They stay at zero until match figures exist.</p></li>
+<li><span class="via">Records tab</span><a class="shot" href="img/p-home-records.webp"><img src="img/p-home-records.webp" width="393" height="851" loading="lazy" alt="Records, empty screen"></a><h3>4. Records, empty</h3><p>Personal bests, milestones and team leaders.</p></li>
+<li><span class="via">Pencil icon</span><a class="shot" href="img/p-details.webp"><img src="img/p-details.webp" width="393" height="851" loading="lazy" alt="My details screen"></a><h3>5. My details</h3><p>Name, age, playing role, batting and bowling style, and teams.</p></li>
+<li><span class="via">Add photo</span><a class="shot" href="img/p-details-photo.webp"><img src="img/p-details-photo.webp" width="393" height="851" loading="lazy" alt="Photo source screen"></a><h3>6. Photo source</h3><p>Choose from the gallery or take a photo.</p></li>
+<li><span class="via">Primary team</span><a class="shot" href="img/p-details-team.webp"><img src="img/p-details-team.webp" width="393" height="851" loading="lazy" alt="Primary team chosen screen"></a><h3>7. Primary team chosen</h3><p>Pick the team whose colours the page should use.</p></li>
+<li><span class="via">Save</span><a class="shot" href="img/p-home-themed.webp"><img src="img/p-home-themed.webp" width="393" height="851" loading="lazy" alt="Home in team colours screen"></a><h3>8. Home in team colours</h3><p>The header changes to the team’s colours and shows its name.</p></li>
+</ol><p class="note">Upcoming match, next booking, team and recommended ground cards each open that item in its own tab.</p></div></section>
+<section id="find"><div class="wrap"><h2>Find a ground</h2><p>Search, filters, and the details a captain needs before booking.</p><ol class="flow">
+<li><span class="via">Grounds tab</span><a class="shot" href="img/p-grounds.webp"><img src="img/p-grounds.webp" width="393" height="851" loading="lazy" alt="Grounds, using preferences screen"></a><h3>1. Grounds, using preferences</h3><p>The list starts filtered by saved preferences. “Clear” shows every ground.</p></li>
+<li><span class="via">Map icon</span><a class="shot" href="img/p-grounds-map.webp"><img src="img/p-grounds-map.webp" width="393" height="851" loading="lazy" alt="Map preview screen"></a><h3>2. Map preview</h3><p>A placeholder. The real app will use Google Maps.</p></li>
+<li><span class="via">Filters</span><a class="shot" href="img/p-grounds-filter.webp"><img src="img/p-grounds-filter.webp" width="393" height="851" loading="lazy" alt="Filters screen"></a><h3>3. Filters</h3><p>Area, ball type, starting price, pitch type and floodlights.</p></li>
+<li><span class="via">Clear</span><a class="shot" href="img/p-grounds-all.webp"><img src="img/p-grounds-all.webp" width="393" height="851" loading="lazy" alt="All grounds screen"></a><h3>4. All grounds</h3><p>Each card shows rating, area, pitch, amenities and starting price.</p></li>
+<li><span class="via">Search with no match</span><a class="shot" href="img/p-grounds-empty.webp"><img src="img/p-grounds-empty.webp" width="393" height="851" loading="lazy" alt="No results screen"></a><h3>5. No results</h3><p>Suggests removing a filter, with a “Clear filters” button.</p></li>
+<li><span class="via">Tap a ground</span><a class="shot" href="img/p-ground.webp"><img src="img/p-ground.webp" width="393" height="851" loading="lazy" alt="Ground details screen"></a><h3>6. Ground details</h3><p>Address, rating, description, pitch and amenities.</p></li>
+<li><span class="via">Scroll down</span><a class="shot" href="img/p-ground-sessions.webp"><img src="img/p-ground-sessions.webp" width="393" height="851" loading="lazy" alt="Sessions and prices screen"></a><h3>7. Sessions and prices</h3><p>Weekday and weekend price for each session.</p></li>
+<li><span class="via">Scroll down</span><a class="shot" href="img/p-ground-reviews.webp"><img src="img/p-ground-reviews.webp" width="393" height="851" loading="lazy" alt="Policy and reviews screen"></a><h3>8. Policy and reviews</h3><p>Add-ons, cancellation policy and reviews. “Book a session” is always in reach.</p></li>
+</ol></div></section>
+<section id="book"><div class="wrap"><h2>Book and pay</h2><p>From choosing a date to a confirmed booking. The example books Tuesday evening with two balls and an umpire.</p><ol class="flow">
+<li><span class="via">Book a session</span><a class="shot" href="img/p-book-date.webp"><img src="img/p-book-date.webp" width="393" height="851" loading="lazy" alt="Choose date screen"></a><h3>1. Choose date</h3><p>Two weeks of dates. Sessions that are booked or have started cannot be picked.</p></li>
+<li><span class="via">Pick a date, then a session</span><a class="shot" href="img/p-book-session.webp"><img src="img/p-book-session.webp" width="393" height="851" loading="lazy" alt="Choose session screen"></a><h3>2. Choose session</h3><p>Free sessions show their price. Choose leather or tennis ball here too.</p></li>
+<li><span class="via">Continue</span><a class="shot" href="img/p-addons.webp"><img src="img/p-addons.webp" width="393" height="851" loading="lazy" alt="Add-ons screen"></a><h3>3. Add-ons</h3><p>Balls, umpire, scorer and drinking water, each with a maximum. “Skip” leaves them out.</p></li>
+<li><span class="via">+ and −</span><a class="shot" href="img/p-addons-chosen.webp"><img src="img/p-addons-chosen.webp" width="393" height="851" loading="lazy" alt="Add-ons chosen screen"></a><h3>4. Add-ons chosen</h3><p>The running total updates at the bottom.</p></li>
+<li><span class="via">Continue</span><a class="shot" href="img/p-checkout.webp"><img src="img/p-checkout.webp" width="393" height="851" loading="lazy" alt="Checkout screen"></a><h3>5. Checkout</h3><p>Choose the team, then check the summary, price and refund policy.</p></li>
+<li><span class="via">Pay now</span><a class="shot" href="img/p-payment.webp"><img src="img/p-payment.webp" width="393" height="851" loading="lazy" alt="Payment screen"></a><h3>6. Payment</h3><p>UPI or card. Payment is simulated, so no money moves.</p></li>
+<li><span class="via">Pay</span><a class="shot" href="img/p-confirmed.webp"><img src="img/p-confirmed.webp" width="393" height="851" loading="lazy" alt="Booking confirmed screen"></a><h3>7. Booking confirmed</h3><p>A booking ID is issued. “Add to calendar” and “Share on WhatsApp” say “Coming soon”.</p></li>
+<li><span class="via">View booking</span><a class="shot" href="img/p-booking-new.webp"><img src="img/p-booking-new.webp" width="393" height="851" loading="lazy" alt="Booking details screen"></a><h3>8. Booking details</h3><p>The booking is now in the Bookings tab.</p></li>
+</ol></div></section>
+<section id="payfail"><div class="wrap"><h2>When payment fails</h2><p>The prototype has a switch to try the failure path.</p><ol class="flow">
+<li><span class="via">Simulate failure</span><a class="shot" href="img/p-payment-sim.webp"><img src="img/p-payment-sim.webp" width="393" height="851" loading="lazy" alt="Simulate failure on screen"></a><h3>1. Simulate failure on</h3><p>A prototype-only switch in the payment sheet.</p></li>
+<li><span class="via">Pay</span><a class="shot" href="img/p-payment-failed.webp"><img src="img/p-payment-failed.webp" width="393" height="851" loading="lazy" alt="Payment failed screen"></a><h3>2. Payment failed</h3><p>A message appears on Checkout. The choices made so far are kept.</p></li>
+<li><span class="via">Retry payment</span><a class="shot" href="img/p-payment-retry.webp"><img src="img/p-payment-retry.webp" width="393" height="851" loading="lazy" alt="Try again screen"></a><h3>3. Try again</h3><p>The payment sheet reopens with the switch off.</p></li>
+<li><span class="via">Pay</span><a class="shot" href="img/p-confirmed.webp"><img src="img/p-confirmed.webp" width="393" height="851" loading="lazy" alt="Booking confirmed screen"></a><h3>4. Booking confirmed</h3><p>The second attempt goes through.</p></li>
+</ol></div></section>
+<section id="bookings"><div class="wrap"><h2>Manage and cancel bookings</h2><p>Everything booked, played or cancelled.</p><ol class="flow">
+<li><span class="via">Bookings tab</span><a class="shot" href="img/p-bookings.webp"><img src="img/p-bookings.webp" width="393" height="851" loading="lazy" alt="Upcoming screen"></a><h3>1. Upcoming</h3><p>Confirmed bookings, soonest first.</p></li>
+<li><span class="via">Tap a booking</span><a class="shot" href="img/p-booking.webp"><img src="img/p-booking.webp" width="393" height="851" loading="lazy" alt="Booking details screen"></a><h3>2. Booking details</h3><p>Session, add-ons, payment, and links to the ground or a new match.</p></li>
+<li><span class="via">Cancel booking</span><a class="shot" href="img/p-cancel.webp"><img src="img/p-cancel.webp" width="393" height="851" loading="lazy" alt="Cancel? screen"></a><h3>3. Cancel?</h3><p>Shows the exact refund before anything happens. “Keep booking” backs out.</p></li>
+<li><span class="via">Cancel booking</span><a class="shot" href="img/p-booking-cancelled.webp"><img src="img/p-booking-cancelled.webp" width="393" height="851" loading="lazy" alt="Cancelled screen"></a><h3>4. Cancelled</h3><p>Status and refund amount are shown on the booking.</p></li>
+<li><span class="via">Past tab</span><a class="shot" href="img/p-bookings-past.webp"><img src="img/p-bookings-past.webp" width="393" height="851" loading="lazy" alt="Past screen"></a><h3>5. Past</h3><p>Completed bookings.</p></li>
+<li><span class="via">Cancelled tab</span><a class="shot" href="img/p-bookings-cancelled.webp"><img src="img/p-bookings-cancelled.webp" width="393" height="851" loading="lazy" alt="Cancelled list screen"></a><h3>6. Cancelled list</h3><p>Cancelled bookings stay here for reference.</p></li>
+</ol></div></section>
+<section id="review"><div class="wrap"><h2>Rate a ground</h2><p>Only for bookings that have been played, once each.</p><ol class="flow">
+<li><span class="via">Past tab, tap a booking</span><a class="shot" href="img/p-booking-past.webp"><img src="img/p-booking-past.webp" width="393" height="851" loading="lazy" alt="Completed booking screen"></a><h3>1. Completed booking</h3><p>“Rate ground” appears if it has not been reviewed yet.</p></li>
+<li><span class="via">Rate ground</span><a class="shot" href="img/p-review.webp"><img src="img/p-review.webp" width="393" height="851" loading="lazy" alt="Rate ground screen"></a><h3>2. Rate ground</h3><p>Give 1 to 5 stars (required) and an optional comment.</p></li>
+<li><span class="via">Submit review</span><a class="shot" href="img/p-review-done.webp"><img src="img/p-review-done.webp" width="393" height="851" loading="lazy" alt="Review saved screen"></a><h3>3. Review saved</h3><p>The review now shows on the booking.</p></li>
+</ol></div></section>
+<section id="teams"><div class="wrap"><h2>Create or join a team</h2><p>A player can belong to several teams. Whoever creates a team is its captain.</p><ol class="flow">
+<li><span class="via">Teams tab</span><a class="shot" href="img/p-teams.webp"><img src="img/p-teams.webp" width="393" height="851" loading="lazy" alt="My teams screen"></a><h3>1. My teams</h3><p>Each card shows squad size and whether the player is captain.</p></li>
+<li><span class="via">Create team</span><a class="shot" href="img/p-team-create.webp"><img src="img/p-team-create.webp" width="393" height="851" loading="lazy" alt="Create team screen"></a><h3>2. Create team</h3><p>Only the name is required. UPI ID, logo and colours are optional.</p></li>
+<li><span class="via">Create team</span><a class="shot" href="img/p-team-created.webp"><img src="img/p-team-created.webp" width="393" height="851" loading="lazy" alt="New team screen"></a><h3>3. New team</h3><p>The team opens with its own join code to share.</p></li>
+<li><span class="via">Join with code</span><a class="shot" href="img/p-team-join.webp"><img src="img/p-team-join.webp" width="393" height="851" loading="lazy" alt="Join with code screen"></a><h3>4. Join with code</h3><p>Enter the code from the captain. The demo code is MIYA24.</p></li>
+<li><span class="via">Join team</span><a class="shot" href="img/p-team-joined.webp"><img src="img/p-team-joined.webp" width="393" height="851" loading="lazy" alt="Joined screen"></a><h3>5. Joined</h3><p>The team opens. Without captain rights there is no edit icon.</p></li>
+</ol></div></section>
+<section id="manage"><div class="wrap"><h2>Run a team</h2><p>Overview, Squad, Matches and Fees tabs, as a captain sees them.</p><ol class="flow">
+<li><span class="via">Tap a team</span><a class="shot" href="img/p-team.webp"><img src="img/p-team.webp" width="393" height="851" loading="lazy" alt="Team overview screen"></a><h3>1. Team overview</h3><p>Join code, next match, fees summary and team grounds.</p></li>
+<li><span class="via">Scroll down</span><a class="shot" href="img/p-team-xi-view.webp"><img src="img/p-team-xi-view.webp" width="393" height="851" loading="lazy" alt="Default playing XI screen"></a><h3>2. Default playing XI</h3><p>The usual line-up, used as the start for each match.</p></li>
+<li><span class="via">Edit</span><a class="shot" href="img/p-xi.webp"><img src="img/p-xi.webp" width="393" height="851" loading="lazy" alt="Edit playing XI screen"></a><h3>3. Edit playing XI</h3><p>Drag to set the order, mark captain and keeper, and choose up to 4 substitutes.</p></li>
+<li><span class="via">Pencil icon</span><a class="shot" href="img/p-team-edit.webp"><img src="img/p-team-edit.webp" width="393" height="851" loading="lazy" alt="Edit team screen"></a><h3>4. Edit team</h3><p>Name, home area, UPI ID, logo and colours.</p></li>
+<li><span class="via">Team grounds</span><a class="shot" href="img/p-team-grounds.webp"><img src="img/p-team-grounds.webp" width="393" height="851" loading="lazy" alt="Team grounds screen"></a><h3>5. Team grounds</h3><p>Saved places with directions and location sharing.</p></li>
+<li><span class="via">Add ground</span><a class="shot" href="img/p-team-ground-add.webp"><img src="img/p-team-ground-add.webp" width="393" height="851" loading="lazy" alt="Add a ground screen"></a><h3>6. Add a ground</h3><p>Name, address, optional map link and notes.</p></li>
+<li><span class="via">Squad tab</span><a class="shot" href="img/p-squad.webp"><img src="img/p-squad.webp" width="393" height="851" loading="lazy" alt="Squad screen"></a><h3>7. Squad</h3><p>Filter by role, or message a player on WhatsApp.</p></li>
+<li><span class="via">⋮ menu</span><a class="shot" href="img/p-squad-menu.webp"><img src="img/p-squad-menu.webp" width="393" height="851" loading="lazy" alt="Remove a player screen"></a><h3>8. Remove a player</h3><p>Captains can remove a player.</p></li>
+<li><span class="via">Invite player</span><a class="shot" href="img/p-invite.webp"><img src="img/p-invite.webp" width="393" height="851" loading="lazy" alt="Invite player screen"></a><h3>9. Invite player</h3><p>Name, mobile number, jersey number and role.</p></li>
+</ol><p class="note">The share icon beside the join code opens WhatsApp with a ready-made invitation.</p></div></section>
+<section id="match"><div class="wrap"><h2>Plan a match</h2><p>Set up a match, collect availability and pick the side.</p><ol class="flow">
+<li><span class="via">Matches tab</span><a class="shot" href="img/p-matches.webp"><img src="img/p-matches.webp" width="393" height="851" loading="lazy" alt="Matches screen"></a><h3>1. Matches</h3><p>Upcoming and played matches.</p></li>
+<li><span class="via">Add match</span><a class="shot" href="img/p-match-new.webp"><img src="img/p-match-new.webp" width="393" height="851" loading="lazy" alt="Add match screen"></a><h3>2. Add match</h3><p>Opponent, date, venue, format and fee per player.</p></li>
+<li><span class="via">Venue</span><a class="shot" href="img/p-match-venue.webp"><img src="img/p-match-venue.webp" width="393" height="851" loading="lazy" alt="Choose venue screen"></a><h3>3. Choose venue</h3><p>Team grounds, listed grounds or somewhere else.</p></li>
+<li><span class="via">Save match</span><a class="shot" href="img/p-match-created.webp"><img src="img/p-match-created.webp" width="393" height="851" loading="lazy" alt="Match created screen"></a><h3>4. Match created</h3><p>The new match opens, with nobody’s availability set yet.</p></li>
+<li><span class="via">Tap a match</span><a class="shot" href="img/p-match.webp"><img src="img/p-match.webp" width="393" height="851" loading="lazy" alt="Match page screen"></a><h3>5. Match page</h3><p>Directions, opponent status, fees, scoring, team sheet and availability.</p></li>
+<li><span class="via">Available, Maybe or Out</span><a class="shot" href="img/p-match-availability.webp"><img src="img/p-match-availability.webp" width="393" height="851" loading="lazy" alt="Availability screen"></a><h3>6. Availability</h3><p>Players answer for themselves. Captains can post a poll or nudge.</p></li>
+<li><span class="via">Pick XI</span><a class="shot" href="img/p-match-xi.webp"><img src="img/p-match-xi.webp" width="393" height="851" loading="lazy" alt="Pick XI screen"></a><h3>7. Pick XI</h3><p>Starts from the default XI without players marked Out, and says what is missing.</p></li>
+<li><span class="via">Add to XI</span><a class="shot" href="img/p-match-xi-full.webp"><img src="img/p-match-xi-full.webp" width="393" height="851" loading="lazy" alt="XI complete screen"></a><h3>8. XI complete</h3><p>With 11 starters the Save button becomes active.</p></li>
+<li><span class="via">Save playing XI</span><a class="shot" href="img/p-match-xi-saved.webp"><img src="img/p-match-xi-saved.webp" width="393" height="851" loading="lazy" alt="Team sheet screen"></a><h3>9. Team sheet</h3><p>“Send to group” shares the team sheet on WhatsApp.</p></li>
+</ol><p class="note">A match can also be started from a booking with “Add match for this booking”; the date and time are then filled in and locked.</p></div></section>
+<section id="score"><div class="wrap"><h2>Score a match</h2><p>Ball-by-ball scoring for the captain or vice-captain. The example is a two-over match.</p><ol class="flow">
+<li><span class="via">Start scoring</span><a class="shot" href="img/p-score-setup.webp"><img src="img/p-score-setup.webp" width="393" height="851" loading="lazy" alt="Set up screen"></a><h3>1. Set up</h3><p>Overs, toss and who is playing. Opponent names are optional.</p></li>
+<li><span class="via">Choose striker</span><a class="shot" href="img/p-score-pick.webp"><img src="img/p-score-pick.webp" width="393" height="851" loading="lazy" alt="Choose players screen"></a><h3>2. Choose players</h3><p>Pick striker, non-striker and bowler before the first ball.</p></li>
+<li><span class="via">Tap a run button</span><a class="shot" href="img/p-score-field.webp"><img src="img/p-score-field.webp" width="393" height="851" loading="lazy" alt="Where did it go? screen"></a><h3>3. Where did it go?</h3><p>Tap the area of the ground, or Skip. This can be turned off.</p></li>
+<li><span class="via">Tap each ball</span><a class="shot" href="img/p-scorer.webp"><img src="img/p-scorer.webp" width="393" height="851" loading="lazy" alt="Scoring pad screen"></a><h3>4. Scoring pad</h3><p>The score, batters and bowler update after every ball.</p></li>
+<li><span class="via">OUT</span><a class="shot" href="img/p-score-out.webp"><img src="img/p-score-out.webp" width="393" height="851" loading="lazy" alt="Wicket screen"></a><h3>5. Wicket</h3><p>Choose how the batter was out.</p></li>
+<li><span class="via">Out</span><a class="shot" href="img/p-score-wicket.webp"><img src="img/p-score-wicket.webp" width="393" height="851" loading="lazy" alt="Next batter screen"></a><h3>6. Next batter</h3><p>Scoring waits until a new batter is chosen.</p></li>
+<li><span class="via">Sixth ball</span><a class="shot" href="img/p-score-over.webp"><img src="img/p-score-over.webp" width="393" height="851" loading="lazy" alt="End of over screen"></a><h3>7. End of over</h3><p>Choose the next bowler to carry on.</p></li>
+<li><span class="via">Last ball of the innings</span><a class="shot" href="img/p-score-innings.webp"><img src="img/p-score-innings.webp" width="393" height="851" loading="lazy" alt="Innings break screen"></a><h3>8. Innings break</h3><p>Shows the target and starts the second innings.</p></li>
+<li><span class="via">Last ball of the match</span><a class="shot" href="img/p-score-end.webp"><img src="img/p-score-end.webp" width="393" height="851" loading="lazy" alt="Match over screen"></a><h3>9. Match over</h3><p>The result is worked out automatically.</p></li>
+<li><span class="via">Done</span><a class="shot" href="img/p-match-result.webp"><img src="img/p-match-result.webp" width="393" height="851" loading="lazy" alt="Summary screen"></a><h3>10. Summary</h3><p>“Correct score” reopens scoring. The share icon sends the score to WhatsApp.</p></li>
+<li><span class="via">Scorecard tab</span><a class="shot" href="img/p-scorecard.webp"><img src="img/p-scorecard.webp" width="393" height="851" loading="lazy" alt="Scorecard screen"></a><h3>11. Scorecard</h3><p>Full batting and bowling card.</p></li>
+<li><span class="via">Commentary tab</span><a class="shot" href="img/p-commentary.webp"><img src="img/p-commentary.webp" width="393" height="851" loading="lazy" alt="Commentary screen"></a><h3>12. Commentary</h3><p>A line for every ball.</p></li>
+</ol><p class="note">Tap a ball under “This over” to change or remove it. Undo takes back the last ball.</p></div></section>
+<section id="figures"><div class="wrap"><h2>Add match figures by hand</h2><p>For matches that were not scored ball by ball.</p><ol class="flow">
+<li><span class="via">Matches tab, tap a played match</span><a class="shot" href="img/p-match-played.webp"><img src="img/p-match-played.webp" width="393" height="851" loading="lazy" alt="Played match screen"></a><h3>1. Played match</h3><p>Set the result, then add figures for each player.</p></li>
+<li><span class="via">Add</span><a class="shot" href="img/p-figures.webp"><img src="img/p-figures.webp" width="393" height="851" loading="lazy" alt="Match figures screen"></a><h3>2. Match figures</h3><p>Batting, bowling and fielding numbers.</p></li>
+<li><span class="via">Save figures</span><a class="shot" href="img/p-match-figures.webp"><img src="img/p-match-figures.webp" width="393" height="851" loading="lazy" alt="Figures saved screen"></a><h3>3. Figures saved</h3><p>The player’s line now shows on the match.</p></li>
+<li><span class="via">Home, then Stats</span><a class="shot" href="img/p-stats-filled.webp"><img src="img/p-stats-filled.webp" width="393" height="851" loading="lazy" alt="Stats updated screen"></a><h3>4. Stats updated</h3><p>Totals now include the match, with filters.</p></li>
+<li><span class="via">Records tab</span><a class="shot" href="img/p-records-filled.webp"><img src="img/p-records-filled.webp" width="393" height="851" loading="lazy" alt="Records updated screen"></a><h3>5. Records updated</h3><p>Best score, milestones and team leaders fill in.</p></li>
+</ol></div></section>
+<section id="fees"><div class="wrap"><h2>Match fees</h2><p>Raise a fee, remind players and record payments.</p><ol class="flow">
+<li><span class="via">Fees tab</span><a class="shot" href="img/p-fees.webp"><img src="img/p-fees.webp" width="393" height="851" loading="lazy" alt="Fees screen"></a><h3>1. Fees</h3><p>Collected and outstanding totals, and who still owes.</p></li>
+<li><span class="via">Raise a fee</span><a class="shot" href="img/p-fee-raise.webp"><img src="img/p-fee-raise.webp" width="393" height="851" loading="lazy" alt="Raise a fee screen"></a><h3>2. Raise a fee</h3><p>Who pays, what for and how much each.</p></li>
+<li><span class="via">Raise fee</span><a class="shot" href="img/p-fee-raised.webp"><img src="img/p-fee-raised.webp" width="393" height="851" loading="lazy" alt="Fee raised screen"></a><h3>3. Fee raised</h3><p>One entry is created for each player.</p></li>
+<li><span class="via">Mark paid</span><a class="shot" href="img/p-fee-paid.webp"><img src="img/p-fee-paid.webp" width="393" height="851" loading="lazy" alt="Marked paid screen"></a><h3>4. Marked paid</h3><p>The captain marks payments, because the app cannot see them.</p></li>
+</ol><p class="note">“Remind” opens WhatsApp with a message. “Pay”, on your own fee, opens a UPI app.</p></div></section>
+<section id="profile"><div class="wrap"><h2>Profile and settings</h2><p>Account details, search preferences, help and the demo tools.</p><ol class="flow">
+<li><span class="via">Profile tab</span><a class="shot" href="img/p-profile.webp"><img src="img/p-profile.webp" width="393" height="851" loading="lazy" alt="Profile screen"></a><h3>1. Profile</h3><p>Links to details, preferences and help, plus demo tools.</p></li>
+<li><span class="via">Preferences</span><a class="shot" href="img/p-preferences.webp"><img src="img/p-preferences.webp" width="393" height="851" loading="lazy" alt="Preferences screen"></a><h3>2. Preferences</h3><p>Ball type, time, days, budget and areas. They pre-fill the ground search.</p></li>
+<li><span class="via">Help &amp; support</span><a class="shot" href="img/p-help.webp"><img src="img/p-help.webp" width="393" height="851" loading="lazy" alt="Help &amp; support screen"></a><h3>3. Help &amp; support</h3><p>Placeholder contact details.</p></li>
+<li><span class="via">Reset demo data</span><a class="shot" href="img/p-reset.webp"><img src="img/p-reset.webp" width="393" height="851" loading="lazy" alt="Reset demo data screen"></a><h3>4. Reset demo data</h3><p>Returns the app to its sample data after a confirmation.</p></li>
+<li><span class="via">Switch to Owner mode</span><a class="shot" href="img/p-switched-owner.webp"><img src="img/p-switched-owner.webp" width="393" height="851" loading="lazy" alt="Owner mode screen"></a><h3>5. Owner mode</h3><p>Shows the ground owner’s side without logging out.</p></li>
+<li><span class="via">Log out</span><a class="shot" href="img/p-loggedout.webp"><img src="img/p-loggedout.webp" width="393" height="851" loading="lazy" alt="Logged out screen"></a><h3>6. Logged out</h3><p>Back to the login screen.</p></li>
+</ol></div></section>
+</main>
+</body>
+</html>
